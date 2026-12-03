@@ -95,14 +95,30 @@
     <main class="page mm-home">
       <section class="mm-hero mm-hero--painting" id="mm-hero">
         <div class="mm-hero-inner">
-          <h1>Productivity apps<br /><span>Reimagined.</span></h1>
-          <div class="actions mm-actions">
-            <a class="btn primary mm-cta" href="/products/">Browse apps</a>
-            <a class="btn bmc" href="https://buymeacoffee.com/free.erapps" target="_blank" rel="noopener"><span class="bmc-label">Support my work</span></a>
+          <div class="mm-hero-copy">
+            <p class="painting-kicker">Independent software, thoughtfully made</p>
+            <h1>Productivity apps<br /><span>Reimagined.</span></h1>
+            <p class="painting-lede">A calmer way to plan your day and grow your vocabulary. Free to use, with your privacy built in.</p>
+            <div class="actions mm-actions">
+              <a class="btn primary mm-cta" href="/products/">Explore the apps <span aria-hidden="true">→</span></a>
+              <a class="btn bmc" href="https://buymeacoffee.com/free.erapps" target="_blank" rel="noopener"><span class="bmc-label">Support my work</span></a>
+            </div>
+          </div>
+          <div class="mm-hero-showcase" role="img" aria-label="Illustration of a Split Task daily plan with completed and upcoming tasks">
+            <div class="mm-showcase-top"><span class="mm-showcase-mark" aria-hidden="true">M</span><span>Split Task</span><span class="mm-showcase-menu" aria-hidden="true">•••</span></div>
+            <div class="mm-showcase-body">
+              <div class="mm-showcase-date">MONDAY <span>12 JAN</span></div>
+              <h2>A little progress<br />goes a long way.</h2>
+              <div class="mm-showcase-progress"><span>Today’s plan</span><strong>2 of 3 done</strong><i><b></b></i></div>
+              <div class="mm-showcase-task mm-showcase-task--done"><span class="mm-task-check" aria-hidden="true">✓</span><span><strong>Write the outline</strong><small>Project · 3 small steps</small></span></div>
+              <div class="mm-showcase-task mm-showcase-task--done"><span class="mm-task-check" aria-hidden="true">✓</span><span><strong>Take a proper break</strong><small>Personal · Done for today</small></span></div>
+              <div class="mm-showcase-task"><span class="mm-task-check" aria-hidden="true"></span><span><strong>Choose the next small step</strong><small>Project · Whenever you’re ready</small></span></div>
+            </div>
+            <div class="mm-showcase-foot"><span class="mm-showcase-spark" aria-hidden="true">✳</span> Your plan stays yours.</div>
           </div>
         </div>
       </section>
-      <section class="goals mm-pillars" id="goals">
+      <section class="goals mm-pillars" id="goals" aria-label="Our principles"' id="goals">
         <div class="section-head">
           <h2>Software built on principle</h2>
           <p>Everything we develop follows the same three rules</p>
@@ -124,19 +140,51 @@
       </section>
 
       <section class="mm-featured" id="our-apps" aria-labelledby="mm-featured-title">
-        <div class="mm-featured-copy">
-          <p class="mm-featured-label">Our apps</p>
-          <h2 id="mm-featured-title">Split Task</h2>
-          <p>A free planner for tasks and events, available in your browser and on Android.</p>
-          <div class="mm-featured-actions">
-            <a class="btn primary" href="/products/split-task/app/">Open in browser</a>
-            <a class="btn secondary" href="/products/split-task/">About Split Task</a>
-          </div>
+        <div class="mm-featured-intro">
+          <p class="mm-featured-label">Made for real days</p>
+          <h2 id="mm-featured-title">Small tools. More headspace.</h2>
+          <p>Pick up where you left off, learn at your own pace, and keep your data to yourself.</p>
         </div>
-
+        <div class="mm-product-grid">
+          <a class="mm-product-card mm-product-card--planner" href="/products/split-task/" aria-label="Explore Split Task">
+            <div class="mm-product-art mm-product-art--planner" aria-hidden="true">
+              <div class="mm-mini-window">
+                <div class="mm-mini-toolbar"><i></i><i></i><i></i><span>My day</span><b>+</b></div>
+                <div class="mm-mini-date">Today <span>Tuesday, 12</span></div>
+                <div class="mm-mini-row mm-mini-row--checked"><i>✓</i><span>Send the first draft</span><em>DONE</em></div>
+                <div class="mm-mini-row"><i></i><span>Review your notes</span><em>3 STEPS</em></div>
+                <div class="mm-mini-row"><i></i><span>Take a screen break</span><em>PERSONAL</em></div>
+              </div>
+            </div>
+            <div class="mm-product-copy">
+              <span class="mm-product-kind">A thoughtful planner <span>Web + Android</span></span>
+              <h3>Split Task</h3>
+              <p>Turn big intentions into small steps you can actually begin.</p>
+              <span class="mm-product-link">Get to know Split Task <span aria-hidden="true">→</span></span>
+            </div>
+          </a>
+          <a class="mm-product-card mm-product-card--syllable" href="/products/syllable/" aria-label="Explore Syllable">
+            <div class="mm-product-art mm-product-art--syllable" aria-hidden="true">
+              <div class="mm-word-card">
+                <span class="mm-word-label">TODAY’S WORD <i>01 / 05</i></span>
+                <strong>sonder</strong>
+                <span class="mm-word-pronunciation">noun <span>/ ˈsän-dər /</span> <b>◖))</b></span>
+                <span class="mm-word-rule"></span>
+                <span class="mm-word-definition">The quiet realization that everyone has a life as vivid as your own.</span>
+              </div>
+              <span class="mm-word-orbit mm-word-orbit--one"></span><span class="mm-word-orbit mm-word-orbit--two"></span>
+            </div>
+            <div class="mm-product-copy">
+              <span class="mm-product-kind">A daily word ritual <span>Free to learn</span></span>
+              <h3>Syllable</h3>
+              <p>Build a vocabulary that sticks with short, adaptive daily practice.</p>
+              <span class="mm-product-link">Get to know Syllable <span aria-hidden="true">→</span></span>
+            </div>
+          </a>
+        </div>
       </section>
 
-      <section class="stack mm-layers" id="tech-stack">
+      <section class="stack mm-layers"' id="tech-stack">
         <div class="section-head mm-layers-head">
           <h2>Every layer, in the open</h2>
           <p>What runs the backend, what ships to your device, and what you touch. Read the policies for each layer.</p>
