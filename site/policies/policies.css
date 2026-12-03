@@ -271,3 +271,12 @@
 }
 Product cards use the original app artwork with a softly rounded frame.
 .prod-redesign .product-card-heading .product-logo { width: 56px; height: 56px; object-fit: cover; border: 0; border-radius: 14px; background: transparent; }
+/* The agreement remains readable beside a persistent section index. */
+.eula-layout { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 36px; align-items: start; max-width: 1120px; margin: 28px auto 72px; }
+.eula-toc { position: sticky; top: 88px; display: grid; gap: 0; max-height: calc(100vh - 110px); overflow: auto; border: 1px solid var(--border); background: var(--surface); }
+.eula-toc-title { margin: 0; padding: 14px; color: var(--text-light); font: 11px 'JetBrains Mono', monospace; text-transform: uppercase; border-bottom: 1px solid var(--border); }
+.eula-toc a { padding: 10px 14px; color: var(--text-light); font-size: 12px; border-bottom: 1px solid var(--border); }
+.eula-toc a:hover, .eula-toc a:focus-visible { color: var(--brand); background: #eeebe4; }
+.eula-layout .policy-article { min-width: 0; }
+.eula-layout .policy-block h2 { scroll-margin-top: 90px; }
+@media (max-width: 800px) { .eula-layout { grid-template-columns: 1fr; gap: 18px; margin: 18px auto 48px; } .eula-toc { position: static; grid-template-columns: repeat(2, minmax(0,1fr)); max-height: 220px; } .eula-toc-title { grid-column: 1/-1; } }

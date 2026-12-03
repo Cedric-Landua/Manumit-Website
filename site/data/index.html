@@ -51,6 +51,32 @@
         <p class="lede">A clear guide to what stays on your devices, what syncs with a Manumit account, and how to delete that account.</p>
       </div>
 
+      
+
+      <section class="data-demonstration" aria-labelledby="data-demo-title">
+        <p class="page-kicker">Data path / 01-03</p>
+        <h2 id="data-demo-title">From device to sync</h2>
+        <p class="data-flow-intro">Local app data stays on your device. If you choose account sync, the account service stores the fields listed below.</p>
+        <div class="data-flow" role="group" aria-label="Three stages of account data handling">
+          <button type="button" data-flow-step="device" aria-pressed="true"><span>01</span><strong>Device storage</strong><small>App data stays local until account sync is used.</small></button>
+          <span class="data-flow-arrow" aria-hidden="true">→</span>
+          <button type="button" data-flow-step="hash" aria-pressed="false"><span>02</span><strong>Client-side SHA-256</strong><small>The password hash is created in the browser.</small></button>
+          <span class="data-flow-arrow" aria-hidden="true">→</span>
+          <button type="button" data-flow-step="sync" aria-pressed="false"><span>03</span><strong>Cloudflare D1</strong><small>Account and chosen sync data are stored for account use.</small></button>
+        </div>
+        <p class="data-flow-detail" id="data-flow-detail" aria-live="polite">Without account sync, app content remains in local storage on that device or browser.</p>
+        <div class="hash-demonstrator">
+          <div>
+            <p class="page-kicker">Local demonstrator / Web Crypto</p>
+            <h3>See a SHA-256 digest</h3>
+            <p>Type a sample phrase. This demonstration hashes it in your browser and does not send or save the text.</p>
+            <label for="hash-sample">Sample phrase</label>
+            <input id="hash-sample" type="text" maxlength="180" autocomplete="off" placeholder="Type a sample phrase" />
+            <p class="hash-state" id="hash-state" aria-live="polite">Waiting for sample text</p>
+          </div>
+          <output class="hash-output" id="hash-output" aria-label="SHA-256 hash">Enter text to see its 64-character hash.</output>
+        </div>
+      </section>
       <article class="policy-article">
         <section class="policy-block">
           <h2>Using apps without an account</h2>
@@ -93,7 +119,7 @@
         <div class="col">
           <h2>Manumit</h2>
           <div class="blurb">Independent development where free, quality, and privacy are the priorities.</div>
-          <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=freeerapps.dev%40gmail.com" target="_blank" rel="noopener">freeerapps.dev@gmail.com</a>
+          <a href="mailto:support@manumit.studio" target="_blank" rel="noopener">support@manumit.studio</a>
         </div>
         <div class="col">
           <h2>Products</h2>
@@ -116,6 +142,7 @@
       </div>
       <div class="bottom">© 2026 Manumit · All rights reserved</div>
     </footer>
+    <script defer src="/data/data-demo.js"></script>
     <script defer src="/shared.js"></script>
     <script defer src="/nav.js"></script>
     <script defer src="/help-widget.js"></script>

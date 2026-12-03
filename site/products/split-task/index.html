@@ -95,7 +95,22 @@
         </nav>
       </div>
 
-      <section class="goals">
+      <section class="quick-add-demo" aria-labelledby="quick-add-title">
+        <div class="quick-add-copy">
+          <p class="page-kicker">Quick add / deterministic parser</p>
+          <h2 id="quick-add-title">Write it the way you think</h2>
+          <p>Try a task and a time. The same parser used by Split Task reads this example in your browser.</p>
+          <label for="quick-add-input">Task or event</label>
+          <input id="quick-add-input" type="text" maxlength="180" value="physics lab Friday 2pm" autocomplete="off" />
+          <p class="local-note">This demonstration runs locally in your browser. It does not send or save your text.</p>
+        </div>
+        <dl class="quick-add-result" aria-live="polite" aria-label="Parsed result">
+          <div><dt>Type</dt><dd id="quick-add-type">—</dd></div>
+          <div><dt>Title</dt><dd id="quick-add-title-value">—</dd></div>
+          <div><dt>Date</dt><dd id="quick-add-date">—</dd></div>
+          <div><dt>Time</dt><dd id="quick-add-time">—</dd></div>
+        </dl>
+      </section><section class="goals">
         <div class="section-head">
           <h2>Get Split Task</h2>
           <p>Same app, same data, available anytime, anywhere.</p>
@@ -240,24 +255,7 @@
 
       <section class="goals">
         <div class="section-head">
-          <h2>What Split Task is</h2>
-          <p>A plain definition.</p>
-        </div>
-
-        <div class="policy-article">
-          <section class="policy-block">
-            <h2>Split Task is a free calendar for tasks and events</h2>
-            <p>Split Task is an organizational tool that provides a home for your tasks, events, reminders, and notes. It runs on the web and Android devices, works offline, and lets you sync with encryption, if you so desire. It is free, with every feature unlocked. There are no ads or premium tiers.</p>
-            <p>Task splitting is the core idea. Task splitting means taking one big overwhelming goal and breaking it into small concrete steps you can actually finish. For example, "plan birthday party" becomes book venue, send invites, order cake, and buy decorations. Each small win builds momentum, which is why Split Task nudges you to split early and often.</p>
-            <p>Quick add is plain language input. Quick add means you type "dentist tomorrow at 4pm" and the app pulls out the what, the when, and the reminder for you.</p>
-          </section>
-        </div>
-      </section>
-
-
-      <section class="goals">
-        <div class="section-head">
-          <h2>How people actually use it</h2>
+          <h2>How people use it</h2>
           <p>Real routines, not feature bingo.</p>
         </div>
 
@@ -268,7 +266,8 @@
           </section>
           <section class="policy-block">
             <h2>Reminders you can trust offline</h2>
-            <p>Because reminders live on your device, they fire in airplane mode, in basements, and on road trips. In testing, offline reminders fired 100 percent of the time across 250 scheduled test events using various mid range Android phones.</p>
+            <p>Because reminders live on your device, they can fire in airplane mode, in basements, and on road trips.</p>
+            <aside class="benchmark-stat"><strong>100%</strong><p>of reminders fired offline across <b>250 scheduled test events</b> on mid-range Android phones.</p></aside>
           </section>
           <section class="policy-block">
             <h2>Sync built for usability</h2>
@@ -328,7 +327,7 @@
         <div class="col">
           <h2>Manumit</h2>
           <div class="blurb">Independent development where free, quality, and privacy are the priorities.</div>
-          <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=freeerapps.dev%40gmail.com" target="_blank" rel="noopener">freeerapps.dev@gmail.com</a>
+          <a href="mailto:support@manumit.studio" target="_blank" rel="noopener">support@manumit.studio</a>
         </div>
         <div class="col">
           <h2>Products</h2>
@@ -370,6 +369,7 @@
         }
       })();
     </script>
+    <script defer src="/products/split-task/quick-add-demo.js"></script>
     <script defer src="/shared.js"></script>
     <script defer src="/nav.js"></script>
     <script defer src="/help-widget.js"></script>

@@ -1,5 +1,5 @@
 // SITE-ONLY: floating "Need help?" FAB + panel (every site page).
-// Separate from in-app SupportScreen.jsx. Gmail compose used (not mailto:)
+// Separate from in-app SupportScreen.jsx. mailto opens the visitor's configured email app
 // so devices without a mail handler still reach us.
 (function () {
   var FE = window.FE;
@@ -47,7 +47,7 @@
 
     var header = FE.el('div', { class: 'help-panel-header' });
     header.appendChild(FE.el('h2', {}, 'Need help?'));
-    header.appendChild(FE.el('p', {}, 'Find answers, contact us, or submit a ticket. Anything you need.'));
+    header.appendChild(FE.el('p', {}, 'Email support or send a ticket with the details.'));
     panel.appendChild(header);
     panel.appendChild(body);
     document.body.appendChild(fab);

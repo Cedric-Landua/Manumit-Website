@@ -2,7 +2,7 @@
 // <script defer src="/shared.js"></script> → window.FE.
 (function () {
   var API_BASE = 'https://manumit-api.landua-cedric.workers.dev';
-  var CONTACT_EMAIL = 'freeerapps.dev@gmail.com';
+  var CONTACT_EMAIL = 'support@manumit.studio';
   function sha256(str) {
     return crypto.subtle.digest('SHA-256', new TextEncoder().encode(str)).then(function (buf) {
       return Array.from(new Uint8Array(buf)).map(function (b) { return b.toString(16).padStart(2, '0'); }).join('');
@@ -48,7 +48,7 @@
   }
   window.FE = {
     API_BASE: API_BASE, CONTACT_EMAIL: CONTACT_EMAIL,
-    MAIL_COMPOSE: 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(CONTACT_EMAIL),
+    MAIL_COMPOSE: 'mailto:' + CONTACT_EMAIL,
     sha256: sha256, isValidEmail: isValidEmail, api: api, el: el, esc: esc, setBusy: setBusy, onReady: onReady,
   };
 })();
