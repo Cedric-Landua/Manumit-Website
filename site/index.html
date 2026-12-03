@@ -93,36 +93,14 @@
     </header>
 
     <main class="page mm-home">
-      <section class="mm-hero mm-hero--painting" id="mm-hero">
-        <div class="mm-hero-inner">
-          <div class="mm-hero-copy">
-            <p class="painting-kicker">Manumit Studio / Local-first software</p>
-            <h1 class="monument-heading">Software built<br /><span>like stone.</span></h1>
-            <p class="painting-lede">Free tools for planning and learning. Your data stays on your device unless you choose account sync.</p>
-            <div class="actions mm-actions">
-              <a class="btn primary btn-pedestal mm-cta" href="/products/">Browse the apps</a>
-              <a class="btn secondary" href="/data/">How data works</a>
-            </div>
-          </div>
-          <section class="architecture-ledger" aria-labelledby="ledger-title">
-            <div class="ledger-heading">
-              <div><p class="ledger-kicker">Manumit / systems ledger</p><h2 id="ledger-title">Measured at the edge</h2></div>
-              <span class="ledger-status" id="hero-live-status"><i></i> Checking</span>
-            </div>
-            <div class="ledger-metrics">
-              <div><span>Uptime / 24h</span><strong id="hero-uptime">—</strong></div>
-              <div><span>Regions measured</span><strong id="hero-regions">—</strong></div>
-            </div>
-            <p class="ledger-label">Select a layer to trace the system</p>
-            <div class="ledger-layers" role="group" aria-label="Manumit system layers">
-              <button type="button" data-architecture-select="backend" aria-controls="mm-layer-backend" aria-pressed="true"><span class="ledger-number">01</span><span><strong>Backend</strong><small>Workers / D1 / mail</small></span><span class="ledger-arrow" aria-hidden="true">→</span></button>
-              <button type="button" data-architecture-select="device" aria-controls="mm-layer-device" aria-pressed="false"><span class="ledger-number">02</span><span><strong>On your device</strong><small>Local storage / Web Crypto</small></span><span class="ledger-arrow" aria-hidden="true">→</span></button>
-              <button type="button" data-architecture-select="interface" aria-controls="mm-layer-interface" aria-pressed="false"><span class="ledger-number">03</span><span><strong>Interface</strong><small>React / Vite / your browser</small></span><span class="ledger-arrow" aria-hidden="true">→</span></button>
-            </div>
-            <p class="ledger-foot">Account sync is optional. Local app data stays on your device.</p>
-          </section>
-        </div>
-      </section>
+      <section class="mm-hero mm-hero--painting monument-section" id="mm-hero">
+  <div class="mm-hero-inner"><div class="mm-hero-copy">
+    <h1 class="monument-heading">Software built<br />to endure.</h1>
+    <p class="painting-lede">Free, offline-capable tools engineered for privacy—never paywalls or tracking.</p>
+    <div class="actions mm-actions"><a class="btn primary mm-cta" href="/products/">Explore Apps</a><a class="btn secondary" href="#tech-stack">Read Architecture</a></div>
+  </div></div>
+</section>
+      <div class="stylobate-divider" aria-hidden="true"><i></i><i></i><i></i></div>
       <section class="goals mm-pillars" id="goals" aria-label="Our principles">
         <div class="section-head">
           <h2>Software built on principle</h2>
@@ -144,6 +122,7 @@
         </div>
       </section>
 
+      <div class="stylobate-divider" aria-hidden="true"><i></i><i></i><i></i></div>
       <section class="mm-featured" id="our-apps" aria-labelledby="mm-featured-title">
         <div class="mm-featured-intro">
           <p class="mm-featured-label">Products / 02 tools</p>
@@ -178,7 +157,7 @@
           <article class="mm-product-card mm-product-card--syllable">
             <div class="mm-product-art mm-product-art--syllable">
               <div class="mm-word-card">
-                <span class="mm-word-label">WORD SPECIMEN <i>01 / 01</i></span>
+                <span class="mm-word-label">WORD SPECIMEN <i>Sample</i></span>
                 <strong>ephemeral</strong>
                 <span class="mm-word-pronunciation">adjective <span>/ ɪˈfem.ə.rəl /</span></span>
                 <span class="mm-word-rule"></span>
@@ -199,6 +178,7 @@
         </div>
       </section>
 
+      <div class="stylobate-divider" aria-hidden="true"><i></i><i></i><i></i></div>
       <section class="stack mm-layers" id="tech-stack">
         <div class="section-head mm-layers-head">
           <h2>Every layer, in the open</h2>
@@ -316,19 +296,27 @@
         </div>
         </div>
 
-        <div class="portfolio-strip mm-cta">
-          <div class="portfolio-copy">
-            <h3>Independent software, maintained in the open.</h3>
-            <p>Read the project history, open-source work, and tools behind these releases.</p>
-          </div>
-          <div class="actions">
-            <a class="btn primary" href="https://cedric-landua.pages.dev/" target="_blank" rel="noopener">View my portfolio</a>
-          </div>
-        </div>
+        
         </div>
       </section>
 
-      <section class="mm-net mm-net--after" id="network-status" aria-label="Network status">
+      
+
+      <section class="contact-strip mm-contact">
+        <div class="contact-head">
+          <h2>Contact the studio</h2>
+          <p>For account help, product questions, or bug reports, write to support.</p>
+        </div>
+        <div class="actions">
+          <a class="btn primary" href="mailto:support@manumit.studio" target="_blank" rel="noopener">Email support</a>
+          <a class="btn secondary" href="/help/">Submit a ticket</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <details class="footer-status-drawer"><summary>System status <span>Uptime and regional latency</span></summary>
+<section class="mm-net mm-net--after" id="network-status" aria-label="Network status">
         <div class="mm-net-head">
           <span class="mm-live"><span class="mm-live-dot" id="mm-live-dot"></span><span id="mm-live-text">Checking status…</span></span>
           <h2>Access from anywhere.</h2>
@@ -408,20 +396,7 @@
           <ul class="mm-regions" id="mm-regions"></ul>
         </div>
       </section>
-
-      <section class="contact-strip mm-contact">
-        <div class="contact-head">
-          <h2>Contact the studio</h2>
-          <p>For account help, product questions, or bug reports, write to support.</p>
-        </div>
-        <div class="actions">
-          <a class="btn primary" href="mailto:support@manumit.studio" target="_blank" rel="noopener">Email support</a>
-          <a class="btn secondary" href="/help/">Submit a ticket</a>
-        </div>
-      </section>
-    </main>
-
-    <footer class="site-footer">
+</details>
       <div class="grid">
         <div class="col">
           <h2>Manumit</h2>
