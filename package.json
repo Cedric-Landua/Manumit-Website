@@ -6,7 +6,7 @@
   "description": "manumit.studio - static site shell + Cloudflare Worker API, composed into dist/",
     "scripts": {
     "dev": "npx serve dist & nodemon --watch scripts --watch src scripts/assemble-site.mjs",
-    "build": "node scripts/assemble-site.mjs --no-build",
+    "build": "node scripts/assemble-site.mjs",
     "assemble": "node scripts/assemble-site.mjs --no-build"
   },
   "devDependencies": {
