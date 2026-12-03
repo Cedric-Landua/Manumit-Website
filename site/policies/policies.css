@@ -288,3 +288,17 @@ Product cards use the original app artwork with a softly rounded frame.
 .eula-layout .policy-article { min-width: 0; max-width: 58ch; }
 .eula-layout .policy-block h2 { scroll-margin-top: 90px; }
 @media(max-width:800px) { .eula-layout { grid-template-columns: 1fr; gap: 20px; margin: 12px auto 64px; } .eula-toc { position: static; grid-template-columns: repeat(2,minmax(0,1fr)); max-height: 210px; } .eula-toc-title { grid-column: 1/-1; } }
+/* Cinematic policy surfaces, matching the main site. */
+.pol-redesign, .pol-article-page, .policies-head, .policy-article { color:#EDF2F8; }
+.pol-redesign .policies-head h1, .policies-head h1 { color:#F2F6FA!important; font:600 clamp(3.2rem,7.5vw,7.5rem)/.94 'Manrope',Arial,sans-serif!important; letter-spacing:-.06em!important; }
+.pol-redesign .policy-article, .policy-article { color:#A9B5C4!important; font-family:'Inter',Arial,sans-serif; }
+.pol-redesign .policy-article h2, .policy-article h2, .pol-redesign .policy-article h3, .policy-article h3 { color:#EAF0F7!important; font-family:'Manrope',Arial,sans-serif!important; letter-spacing:-.035em; }
+.pol-redesign .policy-card, .pol-redesign .card { color:#E9EFF6!important; background:transparent!important; border:0!important; box-shadow:none!important; }
+.pol-redesign .summary, .pol-redesign .intro, .pol-redesign .policy-card p { color:#A9B5C4!important; }
+.eula-layout { color:#EAF0F7; }
+.eula-toc { background:#0F1924!important; border:0!important; }
+.eula-toc-title { color:#E8EEF6!important; }
+.eula-toc a { color:#9EADBE!important; }
+.eula-toc a:hover, .eula-toc a:focus-visible { color:#EAF2FF!important; background:rgba(169,199,255,.12)!important; }
+.policy-meta,.meta-chip { color:#93A3B7; background:transparent; border:0; }
+.pol-redesign a:not(.btn), .policy-article a:not(.btn) { color:#C1D3FF; }
