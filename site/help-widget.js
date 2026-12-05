@@ -1,5 +1,5 @@
 // SITE-ONLY: floating "Need help?" FAB + panel (every site page).
-// Separate from in-app SupportScreen.jsx. mailto opens the visitor's configured email app
+// Separate from in-app SupportScreen.jsx. Gmail compose used (not mailto:)
 // so devices without a mail handler still reach us.
 (function () {
   var FE = window.FE;
@@ -23,7 +23,7 @@
     var fab = FE.el('button', { type: 'button', class: 'help-fab', 'aria-expanded': 'false', 'aria-controls': 'help-panel' },
       '<span class="help-fab-icon-open">' + ICONS.help + '</span>' +
       '<span class="help-fab-icon-close">' + ICONS.close + '</span>' +
-      '<span>Support</span>');
+      '<span>Need help?</span>');
     var panel = FE.el('div', { id: 'help-panel', class: 'help-panel', role: 'dialog', 'aria-label': 'Help center' });
     var body = FE.el('div', { class: 'help-panel-body' });
 
@@ -46,8 +46,8 @@
     });
 
     var header = FE.el('div', { class: 'help-panel-header' });
-    header.appendChild(FE.el('h2', {}, 'Contact support'));
-    header.appendChild(FE.el('p', {}, 'Email support or send a ticket with the details.'));
+    header.appendChild(FE.el('h2', {}, 'Need help?'));
+    header.appendChild(FE.el('p', {}, 'Find answers, contact us, or submit a ticket. Anything you need.'));
     panel.appendChild(header);
     panel.appendChild(body);
     document.body.appendChild(fab);

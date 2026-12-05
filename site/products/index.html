@@ -23,7 +23,7 @@
     <meta name="twitter:description" content="Browse Manumit apps, including Split Task and Syllable. Free, thoughtfully made, and private by design." />
     <meta name="twitter:image" content="https://manumit.studio/icon.png" />
     <meta name="description" content="Browse Manumit apps, including Split Task and Syllable. Free, thoughtfully made, and private by design." />
-    <link rel="stylesheet" href="/site.css?v=148" />
+    <link rel="stylesheet" href="/site.css?v=147" />
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -32,7 +32,7 @@
           "@type": "WebSite",
           "name": "Manumit",
           "url": "https://manumit.studio/",
-          "publisher": { "@type": "Organization", "name": "Manumit", "url": "https://manumit.studio/", "email": "support@manumit.studio" }
+          "publisher": { "@type": "Organization", "name": "Manumit", "url": "https://manumit.studio/", "email": "freeerapps.dev@gmail.com" }
         },
         {
           "@type": "ItemList",
@@ -46,7 +46,7 @@
       ]
     }
     </script>
-    <link rel="stylesheet" href="/policies/policies.css?v=143" />
+    <link rel="stylesheet" href="/policies/policies.css?v=142" />
   </head>
   <body>
     <header class="site-header">
@@ -74,44 +74,70 @@
     </header>
 
     <main class="page prod-redesign">
-      <header class="page-intro">
-        <p class="page-kicker">Manumit / product index</p>
-        <h1>Two applications</h1>
-        <p class="lede">A task planner and a daily vocabulary practice app. Both are free to use.</p>
-      </header>
-
-      <div class="product-blueprint-grid">
-        <article class="product-blueprint product-blueprint--split">
-          <div class="blueprint-top"><span>Organize</span><span>Web and Android</span></div>
-          <h2>Split Task</h2>
-          <p class="summary">Schedule tasks and events, then break large work into smaller steps.</p>
-          <div class="blueprint-preview blueprint-preview--split">
-            <div class="blueprint-preview-head"><span>Project plan</span><span>03 steps</span></div>
-            <p><i>01</i> Define the first outcome</p>
-            <p><i>02</i> Gather the materials</p>
-            <p><i>03</i> Pick a time to begin</p>
-            <button type="button" class="ledger-action" data-split-demo aria-expanded="false">Show the step list</button>
-            <ol class="split-demo-steps" data-split-steps hidden><li>Open the project note</li><li>Write one sentence</li><li>Choose the next action</li></ol>
-          </div>
-          <ul class="prod-tags"><li>Tasks and events</li><li>Device reminders</li><li>Optional encrypted sync</li></ul>
-          <a class="card-link" href="/products/split-task/">Product details <span aria-hidden="true">→</span></a>
-        </article>
-        <article class="product-blueprint product-blueprint--syllable">
-          <div class="blueprint-top"><span>Learn</span><span>WEB</span></div>
-          <h2>Syllable</h2>
-          <p class="summary">Build vocabulary through a word of the day, pronunciation, examples, and adaptive practice.</p>
-          <div class="blueprint-preview blueprint-preview--word">
-            <span class="word-specimen-label">A daily word</span>
-            <strong>ephemeral</strong>
-            <span class="word-phonetic">/ ɪˈfem.ə.rəl /</span>
-            <p>Lasting for a very short time</p>
-            <button type="button" class="ledger-action" data-speak-word="ephemeral">Hear the pronunciation</button>
-            <span class="demo-feedback" data-speech-feedback aria-live="polite"></span>
-          </div>
-          <ul class="prod-tags"><li>Daily vocabulary</li><li>Pronunciation and examples</li><li>Optional account sync</li></ul>
-          <a class="card-link" href="/products/syllable/">Product details <span aria-hidden="true">→</span></a>
-        </article>
+      <div class="policies-head">
+        <div class="head-text">
+          <h1>Products</h1>
+          <p class="lede">Every app we make is free, polished, and private by design.</p>
+        </div>
+        <div class="edition-picker" role="group" aria-label="Software edition">
+          <button type="button" class="edition-btn active" data-edition="user">User</button>
+          <button type="button" class="edition-btn" data-edition="enterprise">Enterprise</button>
+          <span class="edition-thumb" aria-hidden="true"></span>
+        </div>
       </div>
+
+      <div class="card-grid">
+        <a class="policy-card pol-card prod-card--brand split-task-product-card" data-edition="user" href="/products/split-task/">
+          <div class="card-top">
+            <div class="product-card-heading">
+              <img class="pol-card-icon product-logo" src="/docs/icons/split-task-icon.png" alt="" />
+              <h2>Split Task</h2>
+            </div>
+          </div>
+          <p class="summary">A free planner for tasks and events.</p>
+          <ul class="prod-tags">
+            <li>Tasks &amp; events</li>
+            <li>Categories &amp; colors</li>
+            <li>Reminders</li>
+            <li>Encrypted sync</li>
+            <li>Web &amp; Android</li>
+          </ul>
+          <span class="card-link">App page: policies, about &amp; use</span>
+        </a>
+
+        <a class="policy-card pol-card prod-card--blue" data-edition="user" href="/products/syllable/">
+          <div class="card-top">
+            <div class="product-card-heading">
+              <img class="pol-card-icon product-logo" src="/docs/icons/syllable-favicon.png" alt="" />
+              <h2>Syllable</h2>
+            </div>
+          </div>
+          <p class="summary">A daily vocabulary companion with adaptive practice.</p>
+          <ul class="prod-tags">
+            <li>One new word each day</li>
+            <li>Pronunciation &amp; examples</li>
+            <li>Placement and practice quizzes</li>
+            <li>Mastery tracking</li>
+            <li>Optional account sync</li>
+          </ul>
+          <span class="card-link">App page: about &amp; use</span>
+        </a>
+
+        <div class="policy-card pol-card prod-card--soon" data-edition="enterprise">
+          <h2>Next up</h2>
+          <p class="summary">Future releases will follow the same principles: free, thoughtfully made, and private by design.</p>
+          <ul class="prod-tags">
+            <li>Free</li>
+            <li>Thoughtfully made</li>
+            <li>Private</li>
+            <li>No paywalls</li>
+            <li>No ads</li>
+            <li>No data selling</li>
+          </ul>
+          <span class="card-link soon">Not available yet</span>
+        </div>
+      </div>
+
     </main>
 
     <footer class="site-footer">
@@ -119,7 +145,7 @@
         <div class="col">
           <h2>Manumit</h2>
           <div class="blurb">Independent development where free, quality, and privacy are the priorities.</div>
-          <a href="mailto:support@manumit.studio" target="_blank" rel="noopener">support@manumit.studio</a>
+          <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=freeerapps.dev%40gmail.com" target="_blank" rel="noopener">freeerapps.dev@gmail.com</a>
         </div>
         <div class="col">
           <h2>Products</h2>
@@ -159,7 +185,6 @@
         });
       })();
     </script>
-      <script defer src="/home-interactions.js"></script>
   </body>
 </html>
 
