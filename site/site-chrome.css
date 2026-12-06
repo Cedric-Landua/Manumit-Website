@@ -59,3 +59,38 @@
 .nav-link:hover,.nav-link:focus-visible { color: #fff; background: rgba(255,255,255,.09); }
 @media(max-width:640px) { .nav-wrap { top: 10px; padding: 0 12px; } .nav-bar { height: 56px; gap: 0; padding: 0 12px; border-radius: 15px; } .nav-brand { font-size: 14px; } .nav-link { padding: 8px 9px; font-size: 12px; } }
 
+
+/* The compact Need help panel used on the homepage, shared across the site. */
+.help-widget { position: fixed; right: 26px; bottom: 26px; z-index: 200; display: flex; flex-direction: column; align-items: flex-end; gap: 14px; }
+.help-panel {
+  position: static; display: none; flex-direction: column; gap: 10px; width: 356px; max-width: calc(100vw - 32px); max-height: min(640px,calc(100vh - 120px)); overflow-y: auto;
+  padding: 18px; border: 1px solid rgba(255,255,255,.3); border-radius: 22px;
+  color: #f7f9fb; background: linear-gradient(145deg,rgba(96,116,134,.84),rgba(37,48,59,.92));
+  -webkit-backdrop-filter: blur(30px) saturate(1.65); backdrop-filter: blur(30px) saturate(1.65);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.35),0 24px 70px rgba(0,0,0,.5);
+  opacity: 1; pointer-events: auto; transform: none; transition: opacity .18s ease,transform .18s ease;
+}
+.help-widget.is-open .help-panel { display: flex; }
+.help-panel-header { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin: 0 2px 0; padding: 2px 4px 12px; border-bottom: 1px solid rgba(255,255,255,.18); }
+.help-panel-header .help-panel-title { margin: 0; color: #fff; font-size: 17px; font-weight: 600; }
+.help-close { display: inline-flex; align-items: center; justify-content: center; min-height: 30px; padding: 4px 8px; border: 0; border-radius: 8px; color: #e6edf2; background: transparent; font: inherit; font-size: 13px; cursor: pointer; }
+.help-close:hover { color: #fff; background: rgba(255,255,255,.12); }
+.help-option { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; padding: 12px 13px; border: 1px solid rgba(255,255,255,.16); border-radius: 15px; color: #f7f9fb; background: rgba(255,255,255,.075); font-size: 14px; font-weight: 500; transition: background .15s ease,border-color .15s ease; }
+.help-option:hover { color: #fff; background: rgba(255,255,255,.14); border-color: rgba(255,255,255,.32); }
+.help-option-arrow { color: #fff; font-size: 16px; line-height: 1; }
+.help-trigger { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 19px; border: 1px solid rgba(255,255,255,.35); border-radius: 999px; color: #fff; background: linear-gradient(135deg,rgba(255,255,255,.18),rgba(255,255,255,.06) 52%,rgba(255,255,255,.13)); -webkit-backdrop-filter: blur(26px) saturate(1.7); backdrop-filter: blur(26px) saturate(1.7); box-shadow: inset 0 1px 0 rgba(255,255,255,.36),0 12px 34px rgba(0,0,0,.4); font: 600 14px/1.2 var(--font-sans,system-ui,sans-serif); cursor: pointer; transition: border-color .16s ease,background .16s ease; }
+.help-trigger:hover { border-color: rgba(255,255,255,.55); background: linear-gradient(135deg,rgba(255,255,255,.24),rgba(255,255,255,.1)); }
+@media(max-width:520px) { .help-widget { right: 16px; bottom: 16px; gap: 12px; } .help-panel { max-height: min(600px,calc(100vh - 104px)); padding: 15px; } }
+@media(prefers-reduced-motion:reduce) { .help-option,.help-close,.help-trigger { transition: none; } }
+
+/* Reserve deep blue for glass surfaces; links and icons need light foregrounds. */
+.prod-redesign .policy-card .card-link:not(.soon),
+.pol-redesign .policy-card .card-link:not(.soon),
+.policy-article a, .policy-card .card-link:not(.soon) { color: #c9e2f4; }
+.prod-redesign .policy-card .card-link:not(.soon):hover,
+.pol-redesign .policy-card .card-link:not(.soon):hover,
+.policy-article a:hover { color: #fff; }
+.prod-redesign .pol-card-icon, .prod-redesign .feat-icon,
+.prod-redesign .get-grid .pol-card-icon, .prod-redesign .product-card-heading .pol-card-icon { color: #d5eafa; }
+.prod-redesign .pol-card-icon, .prod-redesign .feat-icon { background: rgba(26,47,67,.72); border-color: rgba(208,230,247,.24); }
+.prod-redesign .feat-card.prod-card--blue .feat-icon { color: #e3f2fc; }
