@@ -1,78 +1,1220 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Manumit — Quality. Private. Free.</title>
-  <meta name="description" content="Small, well-made apps that keep your data on your device and cost nothing.">
-  <meta name="theme-color" content="#f7f4ee">
-  <link rel="canonical" href="https://manumit.studio/">
-  <meta property="og:title" content="Manumit — Quality. Private. Free.">
-  <meta property="og:description" content="Small, well-made apps that keep your data on your device and cost nothing.">
-  <meta property="og:image" content="https://manumit.studio/og-home-preview.jpg">
-  <meta property="og:url" content="https://manumit.studio/">
-  <meta property="og:type" content="website">
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link rel="stylesheet" href="/manumit-home.css">
-  <script type="application/ld+json">
-  {"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"Manumit","url":"https://manumit.studio/","description":"Local-first software for everyday work."},{"@type":"Organization","name":"Manumit","url":"https://manumit.studio/","email":"hello@manumit.studio","makesOffer":[{"@type":"Offer","name":"Split Task","price":"0","priceCurrency":"USD","url":"https://manumit.studio/products/split-task/"},{"@type":"Offer","name":"Syllable","price":"0","priceCurrency":"USD","url":"https://manumit.studio/products/syllable/"}]}]}
-  </script>
-  <script defer src="/home-proof.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">`n  <meta name="description" content="Small, well-made apps that keep your data on your device and cost nothing.">`n  <meta name="theme-color" content="#070707">`n  <link rel="canonical" href="https://manumit.studio/">`n  <meta property="og:title" content="Manumit Studio — Private, thoughtful software">`n  <meta property="og:description" content="Small, well-made apps that keep your data on your device and cost nothing.">`n  <meta property="og:image" content="https://manumit.studio/og-home-preview.jpg">`n  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <title>Manumit Studio — Private, thoughtful software</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-void: #000000;
+      --bg-hero: #070707;
+      --bg-app: #111111;
+      --ink-white: #ffffff;
+      --ink-light: #c8c8c8;
+      --ink-muted: #888888;
+      --ink-dim: #303030;
+      --glass-nav: rgba(36, 36, 36, 0.6);
+      --glass-card: rgba(17, 17, 17, 0.8);
+      --border-nav: #303030;
+      --accent-split: #556cff;
+      --emblem-split: #3039a6;
+      --accent-syllable: #ffac00;
+      --emblem-syllable: #e47d00;
+      --hover-dark: #242424;
+      --hover-light: #f0f0f0;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-void);
+      color: var(--ink-white);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      background-color: var(--bg-void);
+      color: var(--ink-white);
+      overflow-x: hidden;
+      line-height: 1.5;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      width: 100%;
+      height: 770px;
+      background-color: var(--bg-hero);
+      overflow: hidden;
+    }
+
+    .hero-bg-wrap {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      opacity: 0;
+      transform: scale(1.04);
+      animation: heroReveal 1200ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      will-change: transform, opacity;
+    }
+
+    @keyframes heroReveal {
+      from {
+        opacity: 0;
+        transform: scale(1.04);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    /* Navigation Capsule */
+    .nav-capsule {
+      position: absolute;
+      top: 16px;
+      left: 32px;
+      right: 32px;
+      height: 45px;
+      background-color: var(--glass-nav);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border-nav);
+      border-radius: 30px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 10;
+      opacity: 0;
+      transform: translateY(-8px);
+      animation: navReveal 500ms cubic-bezier(0.16, 1, 0.3, 1) 800ms forwards;
+    }
+
+    @keyframes navReveal {
+      from {
+        opacity: 0;
+        transform: translateY(-8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .nav-left, .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      line-height: 16px;
+      font-weight: 400;
+      color: var(--ink-white);
+      transition: color 150ms ease;
+    }
+
+    .nav-link:hover {
+      color: var(--ink-light);
+    }
+
+    .nav-dot {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background-color: var(--hover-dark);
+      transition: background-color 180ms ease;
+    }
+
+    .nav-link--home .nav-dot,
+    .nav-link--home:hover .nav-dot {
+      background-color: var(--ink-white);
+    }
+
+    .nav-icon {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+    }
+
+    /* Hero Title */
+    .hero-title-wrap {
+      position: absolute;
+      left: 32px;
+      top: 50%;
+      transform: translateY(-50%);
+      overflow: hidden;
+      z-index: 5;
+    }
+
+    .hero-title {
+      font-size: 64px;
+      line-height: 69px;
+      font-weight: 400;
+      letter-spacing: -2px;
+      color: var(--ink-white);
+      transform: translateY(100%);
+      animation: titleUncover 800ms cubic-bezier(0.16, 1, 0.3, 1) 400ms forwards;
+    }
+
+    @keyframes titleUncover {
+      from {
+        transform: translateY(100%);
+      }
+      to {
+        transform: translateY(0);
+      }
+    }
+
+    .hero-chevron {
+      position: absolute;
+      right: 32px;
+      bottom: 32px;
+      font-size: 28px;
+      line-height: 1;
+      color: var(--ink-white);
+      z-index: 5;
+      transition: color 150ms ease, transform 200ms ease;
+    }
+
+    .hero-chevron:hover {
+      color: var(--ink-light);
+      transform: translateY(2px);
+    }
+
+    /* Intro */
+    .intro {
+      padding: 190px 32px 220px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .intro-text {
+      width: 260px;
+      font-size: 16px;
+      line-height: 23px;
+      font-weight: 400;
+      color: var(--ink-light);
+      text-align: center;
+    }
+
+    /* Principles Grid */
+    .principles {
+      padding: 0 48px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .principle-card {
+      background-color: var(--glass-card);
+      border-radius: 8px;
+      padding: 32px;
+      min-height: 274px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 600ms cubic-bezier(0.16, 1, 0.3, 1), transform 600ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .principle-card.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .principle-title {
+      font-size: 30px;
+      line-height: 36px;
+      font-weight: 500;
+      letter-spacing: -0.5px;
+      color: var(--ink-white);
+    }
+
+    .principle-desc {
+      font-size: 14px;
+      line-height: 21px;
+      font-weight: 400;
+      color: var(--ink-muted);
+      margin-top: 40px;
+    }
+
+    /* Statement */
+    .statement-section {
+      padding: 170px 32px 210px;
+    }
+
+    .statement-text {
+      max-width: 960px;
+      font-size: 38px;
+      line-height: 49px;
+      font-weight: 400;
+      letter-spacing: -0.5px;
+      color: var(--ink-light);
+      opacity: 0;
+      transition: opacity 900ms ease;
+    }
+
+    .statement-text.is-visible {
+      opacity: 1;
+    }
+
+    /* Our Apps Heading */
+    .apps-heading-wrap {
+      padding: 20px 32px 40px;
+    }
+
+    .apps-heading {
+      font-size: 44px;
+      line-height: 51px;
+      font-weight: 400;
+      letter-spacing: -1px;
+      color: var(--ink-white);
+    }
+
+    /* App Bands */
+    .app-band {
+      position: relative;
+      width: 100%;
+      height: 770px;
+      overflow: hidden;
+    }
+
+    .app-band--split {
+      background-color: var(--accent-split);
+    }
+
+    .app-band--syllable {
+      background-color: var(--accent-syllable);
+    }
+
+    .app-copy {
+      position: relative;
+      z-index: 5;
+      padding: 32px;
+      max-width: 680px;
+    }
+
+    .app-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .app-emblem {
+      width: 78px;
+      height: 78px;
+      flex-shrink: 0;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .app-emblem--split {
+      background-color: var(--emblem-split);
+    }
+
+    .app-emblem--syllable {
+      background-color: var(--emblem-syllable);
+    }
+
+    .app-name {
+      font-size: 80px;
+      line-height: 86px;
+      font-weight: 500;
+      letter-spacing: -2px;
+      color: var(--ink-white);
+      white-space: nowrap;
+    }
+
+    .app-desc {
+      margin-top: 10px;
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 400;
+      color: var(--ink-white);
+    }
+
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--bg-void);
+      color: var(--ink-white);
+      font-size: 12px;
+      line-height: 16px;
+      font-weight: 400;
+      padding: 9px 16px;
+      border-radius: 30px;
+      margin-top: 20px;
+      transition: background-color 160ms ease, color 160ms ease;
+    }
+
+    .pill-btn:hover {
+      background-color: var(--hover-dark);
+    }
+
+    .pill-btn:active {
+      background-color: var(--bg-app);
+      transition-duration: 120ms;
+    }
+
+    /* Split Task Illustration */
+    .split-visual {
+      position: absolute;
+      right: 48px;
+      bottom: -20px;
+      width: 760px;
+      height: 540px;
+      pointer-events: none;
+      will-change: transform;
+    }
+
+    .split-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 12px 12px 0 0;
+      display: block;
+    }
+
+    /* Syllable Coded Tablet Device */
+    .syllable-visual {
+      position: absolute;
+      right: 64px;
+      bottom: -36px;
+      width: 620px;
+      height: 460px;
+      pointer-events: none;
+      will-change: transform;
+      perspective: 1200px;
+    }
+
+    .tablet-frame {
+      width: 100%;
+      height: 100%;
+      background-color: #111111;
+      border: 8px solid #1a1a1a;
+      border-radius: 24px;
+      transform: rotateX(8deg) rotateY(-10deg) rotateZ(2deg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .tablet-screen {
+      flex: 1;
+      background-color: #ffffff;
+      color: #111111;
+      display: flex;
+      flex-direction: column;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .tablet-topbar {
+      height: 44px;
+      padding: 0 20px;
+      border-bottom: 1px solid #eeeeee;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .tablet-controls {
+      display: flex;
+      gap: 8px;
+    }
+
+    .tablet-pill {
+      padding: 4px 10px;
+      border-radius: 12px;
+      background-color: #f4f4f4;
+      font-size: 11px;
+      color: #555555;
+    }
+
+    .tablet-body {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 180px 1fr;
+    }
+
+    .tablet-sidebar {
+      border-right: 1px solid #eeeeee;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .tablet-sidebar-label {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #888888;
+      margin-bottom: 4px;
+    }
+
+    .tablet-word-item {
+      font-size: 13px;
+      color: #333333;
+      padding: 6px 8px;
+      border-radius: 6px;
+    }
+
+    .tablet-word-item.is-active {
+      background-color: #fff6e0;
+      color: #e47d00;
+      font-weight: 500;
+    }
+
+    .tablet-main {
+      padding: 16px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .tablet-main-title {
+      font-size: 14px;
+      font-weight: 500;
+      color: #111111;
+      margin-bottom: 4px;
+    }
+
+    .review-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      border: 1px solid #f0f0f0;
+      border-radius: 8px;
+      font-size: 13px;
+    }
+
+    .review-word {
+      font-weight: 500;
+      color: #111111;
+    }
+
+    .review-pos {
+      font-size: 11px;
+      color: #888888;
+      margin-left: 6px;
+      font-weight: 400;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+
+    .status-green { background-color: #22c55e; }
+    .status-amber { background-color: #f59e0b; }
+    .status-red { background-color: #ef4444; }
+
+    /* Studio Cards */
+    .studio-cards-section {
+      padding: 160px 32px 0;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      align-items: start;
+    }
+
+    .studio-card {
+      position: relative;
+      height: 500px;
+      border-radius: 8px;
+      overflow: hidden;
+      background-color: var(--bg-hero);
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      will-change: transform;
+    }
+
+    .studio-card--right {
+      margin-top: 120px;
+    }
+
+    .studio-card-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+      transition: transform 250ms ease;
+    }
+
+    .studio-card:hover .studio-card-bg {
+      transform: scale(1.02);
+    }
+
+    .studio-card-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(7,7,7,0.75) 0%, rgba(7,7,7,0.25) 60%, rgba(7,7,7,0.6) 100%);
+      z-index: 1;
+    }
+
+    .studio-card-content {
+      position: relative;
+      z-index: 2;
+      max-width: 380px;
+    }
+
+    .studio-card-title {
+      font-size: 24px;
+      line-height: 30px;
+      font-weight: 500;
+      letter-spacing: -0.3px;
+      color: var(--ink-white);
+    }
+
+    .studio-card-copy {
+      margin-top: 20px;
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 400;
+      color: var(--ink-muted);
+    }
+
+    .studio-card-btn {
+      position: relative;
+      z-index: 2;
+      align-self: flex-start;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--bg-void);
+      color: var(--ink-white);
+      font-size: 12px;
+      line-height: 16px;
+      font-weight: 400;
+      padding: 9px 16px;
+      border-radius: 30px;
+      transition: background-color 180ms ease, color 180ms ease;
+    }
+
+    .studio-card:hover .studio-card-btn {
+      background-color: var(--ink-white);
+      color: var(--bg-void);
+    }
+
+    /* Contact Section */
+    .contact-section {
+      padding: 210px 32px 230px;
+    }
+
+    .contact-inner {
+      max-width: 420px;
+    }
+
+    .contact-lead {
+      font-size: 24px;
+      line-height: 32px;
+      font-weight: 400;
+      letter-spacing: -0.3px;
+      color: var(--ink-light);
+    }
+
+    .contact-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 18px;
+      background-color: var(--ink-white);
+      color: var(--bg-void);
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 400;
+      padding: 12px 20px;
+      border-radius: 30px;
+      transition: background-color 160ms ease;
+    }
+
+    .contact-btn:hover {
+      background-color: var(--hover-light);
+    }
+
+    /* Footer */
+    .footer {
+      padding: 0 32px 64px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 40px;
+      min-height: 210px;
+    }
+
+    .footer-wordmark {
+      font-size: 190px;
+      line-height: 152px;
+      font-weight: 500;
+      letter-spacing: -10px;
+      color: var(--ink-white);
+      display: inline-block;
+    }
+
+    .footer-info {
+      padding-top: 80px;
+      width: 320px;
+      display: flex;
+      flex-direction: column;
+      gap: 40px;
+    }
+
+    .footer-group-label {
+      font-size: 12px;
+      line-height: 16px;
+      font-weight: 400;
+      color: var(--ink-muted);
+      margin-bottom: 8px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .footer-link {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 16px;
+      line-height: 22px;
+      font-weight: 400;
+      color: var(--ink-light);
+      width: fit-content;
+    }
+
+    .footer-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -1px;
+      width: 100%;
+      height: 1px;
+      background-color: var(--ink-light);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 200ms ease;
+    }
+
+    .footer-link:hover::after {
+      transform: scaleX(1);
+    }
+
+    .footer-icon {
+      width: 12px;
+      height: 12px;
+      flex-shrink: 0;
+    }
+
+    /* Copyright Bar */
+    .copyright-bar {
+      width: 100%;
+      background-color: var(--bg-void);
+      padding: 16px 32px;
+      text-align: center;
+      font-size: 12px;
+      line-height: 16px;
+      font-weight: 400;
+      color: var(--ink-muted);
+    }
+
+    /* Responsive: 900px and below */
+    @media (max-width: 900px) {
+      .hero, .app-band {
+        height: 650px;
+      }
+
+      .hero-title {
+        font-size: 52px;
+        line-height: 58px;
+      }
+
+      .app-name {
+        font-size: 60px;
+        line-height: 66px;
+      }
+
+      .app-emblem {
+        width: 60px;
+        height: 60px;
+        border-radius: 14px;
+      }
+
+      .principle-card {
+        padding: 26px;
+      }
+
+      .principle-title {
+        font-size: 25px;
+        line-height: 31px;
+      }
+
+      .statement-text {
+        font-size: 32px;
+        line-height: 42px;
+      }
+
+      .footer-wordmark {
+        font-size: 150px;
+        line-height: 120px;
+      }
+
+      .split-visual {
+        width: 560px;
+        height: 400px;
+        right: 24px;
+      }
+
+      .syllable-visual {
+        width: 480px;
+        height: 360px;
+        right: 24px;
+      }
+    }
+
+    /* Responsive: 600px and below */
+    @media (max-width: 600px) {
+      .nav-capsule {
+        left: 20px;
+        right: 20px;
+      }
+
+      .hero {
+        height: 560px;
+      }
+
+      .hero-title-wrap {
+        left: 20px;
+      }
+
+      .hero-title {
+        font-size: 46px;
+        line-height: 52px;
+      }
+
+      .hero-chevron {
+        right: 20px;
+        bottom: 20px;
+      }
+
+      .intro {
+        padding: 120px 20px 140px;
+      }
+
+      .principles {
+        padding: 0 20px;
+        grid-template-columns: 1fr;
+      }
+
+      .statement-section {
+        padding: 120px 20px 140px;
+      }
+
+      .apps-heading-wrap {
+        padding: 20px 20px 32px;
+      }
+
+      .app-band {
+        height: 600px;
+      }
+
+      .app-copy {
+        padding: 20px;
+      }
+
+      .app-name {
+        font-size: 44px;
+        line-height: 50px;
+      }
+
+      .app-emblem {
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+      }
+
+      .split-visual {
+        width: 100%;
+        height: 300px;
+        right: -25%;
+        bottom: 0;
+      }
+
+      .syllable-visual {
+        width: 380px;
+        height: 280px;
+        right: -25%;
+        bottom: -16px;
+      }
+
+      .studio-cards-section {
+        padding: 100px 20px 0;
+        grid-template-columns: 1fr;
+      }
+
+      .studio-card--right {
+        margin-top: 0;
+      }
+
+      .contact-section {
+        padding: 120px 20px 140px;
+      }
+
+      .footer {
+        padding: 0 20px 48px;
+        grid-template-columns: 1fr;
+      }
+
+      .footer-wordmark {
+        font-size: 140px;
+        line-height: 112px;
+      }
+
+      .footer-info {
+        padding-top: 24px;
+        width: 100%;
+      }
+    }
+
+    /* Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .hero-bg,
+      .nav-capsule,
+      .hero-title,
+      .principle-card,
+      .statement-text {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+
+      .split-visual,
+      .syllable-visual,
+      .studio-card {
+        transform: none !important;
+      }
+    }
+  /* Manumit homepage refinements */
+    :focus-visible { outline: 2px solid #ffbd55; outline-offset: 4px; }
+    .hero-bg-wrap::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,.75), rgba(0,0,0,.12) 72%), linear-gradient(0deg, rgba(0,0,0,.34), transparent 35%); }
+    .nav-capsule { position: fixed; }
+    .nav-link--home { gap: 9px; font-weight: 500; }
+    .nav-link--home img { border-radius: 5px; object-fit: cover; }
+    .nav-right { gap: clamp(12px, 2.5vw, 30px); }
+    .hero-title-wrap { left: clamp(24px, 8vw, 128px); max-width: 780px; width: calc(100% - 48px); }
+    .hero-kicker, .section-eyebrow, .app-index, .card-kicker, .contact-kicker { color: #f4b544; font: 11px/1.4 'Courier New', monospace; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 20px; }
+    .hero-title { font-size: clamp(54px, 9vw, 112px); line-height: .98; letter-spacing: -.065em; font-weight: 400; }
+    .hero-subtitle { margin-top: 24px; color: #e2e2e2; font-size: clamp(16px, 2vw, 21px); max-width: 36ch; }
+    .hero-cta { display: inline-flex; gap: 20px; align-items: center; margin-top: 28px; border-bottom: 1px solid #f4b544; padding: 0 0 9px; font-size: 14px; }
+    .hero-cta span { color: #f4b544; }
+    .hero-chevron { font-size: 20px; }
+    .intro-text { width: min(760px, 90vw); font-size: clamp(19px, 3vw, 28px); line-height: 1.45; color: #e5e5e5; }
+    .principles { gap: 2px; padding-inline: clamp(20px, 7vw, 110px); }
+    .principle-card { min-height: 245px; padding: clamp(22px, 4vw, 44px); border: 1px solid #272727; background: #101010; border-radius: 2px; }
+    .principle-title { font-size: clamp(23px, 3vw, 34px); letter-spacing: -.035em; }
+    .principle-desc { max-width: 35ch; font-size: 15px; line-height: 1.6; color: #aaa; }
+    .statement-section { padding-inline: clamp(24px, 8vw, 128px); }
+    .statement-text { font-size: clamp(28px, 5vw, 58px); line-height: 1.18; max-width: 1000px; letter-spacing: -.045em; color: #ededed; }
+    .apps-heading-wrap { padding: 20px clamp(24px, 7vw, 110px) 44px; }
+    .apps-heading { font-size: clamp(38px, 7vw, 78px); letter-spacing: -.055em; }
+    .app-band { height: 760px; }
+    .app-band--split { background: #4265ff; }
+    .app-band--syllable { background: #c77b0d; }
+    .app-copy { padding: clamp(24px, 5vw, 72px); max-width: 660px; }
+    .app-index { color: rgba(255,255,255,.82); margin-bottom: 22px; }
+    .app-header { gap: 18px; }
+    .app-emblem { width: 66px; height: 66px; border-radius: 16px; }
+    .app-name { font-size: clamp(46px, 7vw, 84px); letter-spacing: -.06em; }
+    .app-desc { margin-top: 24px; max-width: 31ch; font-size: 18px; line-height: 1.5; }
+    .pill-btn { font-size: 14px; padding: 13px 18px; }
+    .pill-btn span { margin-left: 8px; color: #f4b544; }
+    .app-note { margin-top: 18px; font: 11px/1.5 'Courier New', monospace; letter-spacing: .06em; color: rgba(255,255,255,.8); }
+    .split-visual { width: min(58vw, 820px); height: auto; right: 3vw; bottom: 0; }
+    .split-visual img { width: 100%; height: auto; max-height: 610px; object-fit: contain; object-position: bottom; border-radius: 12px 12px 0 0; box-shadow: 0 30px 90px rgba(0,0,0,.3); }
+    .syllable-visual { position: absolute; right: clamp(24px, 8vw, 130px); bottom: -1px; width: min(28vw, 340px); height: auto; margin: 0; perspective: none; }
+    .syllable-visual img { display: block; width: 100%; height: auto; max-height: 690px; object-fit: contain; object-position: bottom; border-radius: 24px 24px 0 0; box-shadow: 0 24px 80px rgba(0,0,0,.28); }
+    .studio-cards-section { padding-inline: clamp(20px, 7vw, 110px); gap: 2px; }
+    .studio-card { border-radius: 2px; }
+    .studio-card--right { margin-top: 120px; }
+    .card-kicker { color: #f4b544; margin-bottom: 15px; }
+    .studio-card-title { font-size: clamp(28px, 4vw, 42px); line-height: 1.08; letter-spacing: -.04em; }
+    .studio-card-copy { max-width: 36ch; font-size: 16px; line-height: 1.6; color: #e1e1e1; }
+    .contact-section { padding: clamp(120px, 16vw, 230px) clamp(24px, 8vw, 128px); }
+    .contact-inner { max-width: 720px; }
+    .contact-kicker { color: #f4b544; }
+    .contact-heading { font-size: clamp(32px, 5vw, 60px); line-height: 1.12; letter-spacing: -.045em; margin: 0 0 28px; font-weight: 400; }
+    .contact-btn { font-size: 16px; border-bottom: 1px solid #f4b544; padding: 0 0 10px; border-radius: 0; }
+    .contact-btn span { color: #f4b544; margin-left: 12px; }
+    .footer { padding: 42px clamp(24px, 7vw, 110px) 58px; }
+    .footer-wordmark { font-size: 100px; line-height: .9; }
+    .footer-info { gap: clamp(24px, 4vw, 60px); }
+    .footer-email { grid-column: 1 / -1; margin-top: 10px; }
+    .copyright-bar { padding: 20px clamp(24px, 7vw, 110px); border-top: 1px solid #262626; color: #777; font: 11px 'Courier New', monospace; }
+    @media (max-width: 900px) {
+      .hero-title-wrap { left: 32px; }
+      .app-band { height: 720px; }
+      .split-visual { width: 57vw; right: 0; }
+      .syllable-visual { width: 30vw; right: 5vw; }
+      .studio-cards-section { padding-inline: 24px; }
+    }
+    @media (max-width: 600px) {
+      .nav-capsule { left: 12px; right: 12px; padding-inline: 12px; }
+      .nav-right { gap: 11px; }
+      .nav-link { font-size: 10px; gap: 4px; }
+      .nav-link--home img { width: 16px; height: 16px; }
+      .hero-title-wrap { left: 22px; width: calc(100% - 44px); }
+      .hero-kicker { font-size: 9px; }
+      .hero-title { font-size: clamp(48px, 13vw, 72px); line-height: 1; }
+      .hero-subtitle { max-width: 26ch; font-size: 16px; }
+      .principles { padding-inline: 16px; }
+      .principle-card { min-height: 180px; }
+      .app-band { height: auto; min-height: 780px; }
+      .app-copy { padding: 32px 22px; }
+      .app-name { font-size: 44px; line-height: 1.05; }
+      .app-desc { max-width: 27ch; font-size: 16px; }
+      .split-visual { width: 100%; right: 0; bottom: 0; height: auto; }
+      .split-visual img { width: 100%; max-height: 330px; }
+      .syllable-visual { width: 190px; right: 22px; bottom: 0; }
+      .syllable-visual img { max-height: 380px; }
+      .studio-cards-section { grid-template-columns: 1fr; padding-inline: 16px; }
+      .studio-card--right { margin-top: 12px; }
+      .footer { padding-inline: 20px; }
+      .footer-info { grid-template-columns: 1fr 1fr; }
+      .footer-email { grid-column: 1 / -1; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hero-bg { opacity: 1; transform: none; }
+    }
+
+
+  </style>
 </head>
-<body class="manumit-home-page">
-  <header class="home-nav">
-    <a class="home-brand" href="/" aria-label="Manumit home"><img src="/docs/icons/icon.png" alt="" width="28" height="28"><span>Manumit</span></a>
-    <nav aria-label="Main navigation"><a href="#split-task">Split Task</a><a href="#syllable">Syllable</a><a href="#privacy">Privacy</a><a href="#contact">Contact</a></nav>
+<body>
+  <header class="hero" id="top">
+    <div class="hero-bg-wrap">
+      <img src="https://images.tryjuice.ai/assets/gen_lgJQN8Bdms_G-DcGX90wGP1k/0.jpg" alt="A vast, dark architectural passage opening toward light" class="hero-bg">
+    </div>
+    <nav class="nav-capsule" aria-label="Main navigation">
+      <a href="/" class="nav-link nav-link--home"><img src="/docs/icons/icon.png" alt="" width="20" height="20"><span>Manumit</span></a>
+      <div class="nav-right">
+        <a href="#apps" class="nav-link">The apps</a>
+        <a href="#privacy" class="nav-link">Privacy</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </div>
+    </nav>
+    <div class="hero-title-wrap">
+      <p class="hero-kicker">Independent software studio</p>
+      <h1 class="hero-title">Made to make<br>room for life.</h1>
+      <p class="hero-subtitle">Small, thoughtful apps. Your data stays yours.</p>
+      <a href="#apps" class="hero-cta">Explore the apps <span aria-hidden="true">↓</span></a>
+    </div>
+    <a href="#intro" class="hero-chevron" aria-label="Scroll to introduction">&#8595;</a>
   </header>
+
   <main>
-    <section class="hero section-wrap" id="top" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <p class="eyebrow">Independent software studio</p>
-        <h1 id="hero-title">Quality.<br>Private.<br><span>Free.</span></h1>
-        <p class="lede">Small, well-made apps that keep your data on your device and cost nothing.</p>
-        <div class="hero-actions"><a class="button button-primary" href="#split-task">Meet the apps <span aria-hidden="true">↓</span></a><a class="text-link" href="#privacy">How I handle your data <span aria-hidden="true">→</span></a></div>
+    <section class="intro" id="intro">
+      <p class="intro-text">Manumit makes useful software for everyday life: designed with care, made to work offline, and free to use.</p>
+    </section>
+
+    <section class="principles" id="privacy" aria-label="Privacy and studio principles">
+      <article class="principle-card">
+        <h2 class="principle-title">On your device</h2>
+        <p class="principle-desc">Both apps work fully offline. Your information lives on your device first.</p>
+      </article>
+      <article class="principle-card">
+        <h2 class="principle-title">Your choice</h2>
+        <p class="principle-desc">Optional encrypted sync is available when you want it. You can delete your account and data in one step.</p>
+      </article>
+      <article class="principle-card">
+        <h2 class="principle-title">Free to use</h2>
+        <p class="principle-desc">No paywalls, ads, or selling your data.</p>
+      </article>
+      <article class="principle-card">
+        <h2 class="principle-title">Independent</h2>
+        <p class="principle-desc">Made by Cedric, an independent developer building clear, dependable tools for everyday life.</p>
+      </article>
+    </section>
+
+    <section class="statement-section">
+      <p class="statement-text">Good software should feel dependable and clear. It should respect your attention, work when you need it, and leave you in control.</p>
+    </section>
+
+    <div class="apps-heading-wrap" id="apps">
+      <p class="section-eyebrow">Tools for your everyday</p>
+      <h2 class="apps-heading">Two ways to make space.</h2>
+    </div>
+
+    <section class="app-band app-band--split" id="split-task" aria-labelledby="split-title">
+      <div class="app-copy">
+        <p class="app-index">01 / Plan your day</p>
+        <div class="app-header">
+          <div class="app-emblem app-emblem--split" aria-hidden="true">
+            <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 13 10 18 19 7"></polyline></svg>
+          </div>
+          <h3 class="app-name" id="split-title">Split Task</h3>
+        </div>
+        <p class="app-desc">A calendar and to-do list in one calm workspace. Plan tasks, appointments, notes, and the week ahead.</p>
+        <a href="/products/split-task/" class="pill-btn">Discover Split Task <span aria-hidden="true">→</span></a>
+        <p class="app-note">Works offline · Free · No ads</p>
       </div>
-      <div class="hero-art" aria-label="A view of Split Task and Syllable">
-        <figure class="hero-split"><picture><img src="/screenshots/split-task.svg" alt="Split Task calendar with a Thursday plan, three tasks, and two scheduled events" width="1200" height="780"></picture></figure>
-        <figure class="hero-syllable"><picture><img src="/screenshots/syllable.svg" alt="Syllable word of the day, compassion, with pronunciation, meaning, and practice" width="480" height="960"></picture></figure>
+      <div class="split-visual">
+        <img src="/screenshots/split-task.svg" alt="Split Task calendar showing a Thursday plan with tasks and scheduled events">
       </div>
     </section>
 
-    <section class="product-section split-section section-wrap" id="split-task" aria-labelledby="split-title">
-      <div class="section-kicker"><span>01 / Split Task</span><span>Planning, kept simple</span></div>
-      <div class="product-intro"><div><p class="eyebrow">A calendar and to-do list in one app</p><h2 id="split-title">A clearer day,<br><em>one step at a time.</em></h2></div><div><p class="body-copy">Plan tasks, appointments, notes, and the week ahead in one calm workspace. Your data stays on your device.</p><a class="text-link" href="/products/split-task/">See Split Task <span aria-hidden="true">→</span></a></div></div>
-      <div class="screen-row" aria-label="Split Task app screens">
-        <figure class="screen-card"><picture><img src="/screenshots/split-task.svg" alt="Tasks view showing a short daily list" width="1200" height="780"></picture><figcaption><b>01</b> Tasks</figcaption></figure>
-        <figure class="screen-card screen-calendar"><picture><img src="/screenshots/split-task.svg" alt="Calendar view with events and tasks across the day" width="1200" height="780"></picture><figcaption><b>02</b> Calendar</figcaption></figure>
-        <figure class="screen-card screen-notes"><picture><img src="/screenshots/split-notes.svg" alt="Notes view with Thursday plans and a short reminder" width="480" height="960"></picture><figcaption><b>03</b> Notes</figcaption></figure>
-        <figure class="screen-card screen-settings"><picture><img src="/screenshots/split-settings.svg" alt="Settings view showing week start, appearance, and notification preferences" width="1200" height="780"></picture><figcaption><b>04</b> Settings</figcaption></figure>
+    <section class="app-band app-band--syllable" id="syllable" aria-labelledby="syllable-title">
+      <div class="app-copy">
+        <p class="app-index">02 / Grow your words</p>
+        <div class="app-header">
+          <div class="app-emblem app-emblem--syllable" aria-hidden="true">
+            <svg width="38" height="38" viewBox="0 0 24 24" fill="#ffffff"><rect x="9" y="4" width="6" height="4" rx="1"></rect><rect x="5" y="9" width="5" height="11" rx="1"></rect><rect x="14" y="9" width="5" height="11" rx="1"></rect><rect x="9" y="13" width="6" height="3" rx="0.5"></rect></svg>
+          </div>
+          <h3 class="app-name" id="syllable-title">Syllable</h3>
+        </div>
+        <p class="app-desc">A small daily practice: discover one new word, hear it, and put it to use.</p>
+        <a href="/products/syllable/" class="pill-btn">Discover Syllable <span aria-hidden="true">→</span></a>
+        <p class="app-note">Works offline · Free · No ads</p>
       </div>
-      <p class="product-footnote">Works fully offline. Data lives on your device first. <span>Free, with no paywalls, ads, or data sales.</span></p>
+      <figure class="syllable-visual">
+        <img src="/screenshots/syllable.svg" alt="Syllable lesson featuring the word compassion, with pronunciation, meaning, and practice">
+      </figure>
     </section>
 
-    <section class="product-section syllable-section section-wrap" id="syllable" aria-labelledby="syllable-title">
-      <div class="section-kicker"><span>02 / Syllable</span><span>A small daily practice</span></div>
-      <div class="syllable-layout">
-        <div class="word-feature"><p class="eyebrow">Today’s word</p><h2 id="syllable-title">compassion</h2><p class="pronunciation">/kəmˈpaSH(ə)n/ <span>· noun</span></p><p class="word-meaning">A wish to help someone who is having a hard time.</p><div class="word-example">“She met their worry with compassion and patience.”</div><a class="text-link" href="/products/syllable/">See Syllable <span aria-hidden="true">→</span></a></div>
-        <figure class="syllable-device"><picture><img src="/screenshots/syllable.svg" alt="Syllable lesson on compassion, including audio, definition, sentence, and a practice button" width="480" height="960"></picture><figcaption>One new word a day, with audio and short practice.</figcaption></figure>
-      </div>
-      <p class="product-footnote">Works fully offline. Data lives on your device first. <span>Free, with no paywalls, ads, or data sales.</span></p>
+    <section class="studio-cards-section" id="about" aria-label="About Manumit and privacy">
+      <article class="studio-card studio-card--left">
+        <img src="https://images.tryjuice.ai/assets/gen_lgJQN8Bdms_G-DcGX90wGP1k/2.jpg" alt="" class="studio-card-bg" loading="lazy">
+        <div class="studio-card-scrim"></div>
+        <div class="studio-card-content">
+          <p class="card-kicker">Independent by design</p>
+          <h3 class="studio-card-title">Made with care,<br>by one person.</h3>
+          <p class="studio-card-copy">I’m Cedric, an independent developer building useful software for everyday life.</p>
+        </div>
+      </article>
+      <article class="studio-card studio-card--right" id="privacy-policy">
+        <img src="https://images.tryjuice.ai/assets/gen_lgJQN8Bdms_G-DcGX90wGP1k/3.jpg" alt="" class="studio-card-bg" loading="lazy">
+        <div class="studio-card-scrim"></div>
+        <div class="studio-card-content">
+          <p class="card-kicker">Your information stays yours</p>
+          <h3 class="studio-card-title">Privacy is built in.</h3>
+          <p class="studio-card-copy">Learn how the apps handle your data, including optional encrypted sync and account deletion.</p>
+        </div>
+        <a href="/policies/privacy/" class="studio-card-btn">Read the privacy policy <span aria-hidden="true">→</span></a>
+      </article>
     </section>
 
-    <section class="privacy-section section-wrap" id="privacy" aria-labelledby="privacy-title">
-      <div class="section-kicker"><span>03 / Principles</span><span>Built around your trust</span></div>
-      <div class="privacy-head"><p class="eyebrow">How I build</p><h2 id="privacy-title">Your data stays<br><em>on your device.</em></h2><p class="body-copy">I build local-first software that respects your attention and keeps your information in your hands. These are the choices behind each app.</p></div>
-      <div class="ledger" role="list">
-        <article class="ledger-row" role="listitem"><span class="ledger-index">01</span><h3>Execution</h3><p>Both apps work fully offline. Your information lives on your device first.</p><span class="ledger-mark">ON DEVICE →</span></article>
-        <article class="ledger-row" role="listitem"><span class="ledger-index">02</span><h3>Custody</h3><p>Optional encrypted sync is available. You can delete your account and data in one step.</p><span class="ledger-mark">YOURS →</span></article>
-        <article class="ledger-row" role="listitem"><span class="ledger-index">03</span><h3>Funding</h3><p>Free. No paywalls, ads, or selling data.</p><span class="ledger-mark">NO ADS →</span></article>
+    <section class="contact-section" id="contact">
+      <div class="contact-inner">
+        <p class="contact-kicker">A real person, on the other end</p>
+        <h2 class="contact-heading">Have a question? I’ll read and respond to every email.</h2>
+        <a href="mailto:hello@manumit.studio" class="contact-btn">hello@manumit.studio <span aria-hidden="true">→</span></a>
       </div>
-      <a class="text-link" href="/policies/privacy/">Read the privacy policy <span aria-hidden="true">→</span></a>
     </section>
-
-    <section class="about-section section-wrap" aria-labelledby="about-title"><div class="section-kicker"><span>04 / About</span><span>Independent by design</span></div><div class="about-content"><h2 id="about-title">Made with care,<br><em>by one person.</em></h2><p class="body-copy">I’m Cedric, an independent developer building useful software for everyday life. I make each app to be clear, dependable, and respectful of the people who use it.</p></div></section>
-    <section class="contact-section section-wrap" id="contact" aria-labelledby="contact-title"><div><p class="eyebrow">Get in touch</p><h2 id="contact-title">No bots, I'll read and respond to every email.</h2></div><a class="contact-email" href="mailto:hello@manumit.studio">hello@manumit.studio <span aria-hidden="true">→</span></a></section>
   </main>
-  <footer class="studio-footer"><a class="home-brand" href="/" aria-label="Manumit home"><img src="/docs/icons/icon.png" alt="" width="24" height="24"><span>Manumit</span></a><p id="proof" aria-live="polite">This page is checking its connections.</p><nav aria-label="Footer navigation"><a href="/products/split-task/">Split Task</a><a href="/products/syllable/">Syllable</a><a href="/policies/privacy/">Privacy</a><a href="/policies/eula/">EULA</a><a href="/help/">Support</a></nav><small>© 2026 Manumit · v1.0</small></footer>
+
+  <footer class="footer">
+    <a href="#top" class="footer-wordmark" aria-label="Manumit home">M</a>
+    <div class="footer-info">
+      <div>
+        <div class="footer-group-label">Studio</div>
+        <div class="footer-links">
+          <a href="#about" class="footer-link">About</a>
+          <a href="#contact" class="footer-link">Contact</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-group-label">Apps</div>
+        <div class="footer-links">
+          <a href="/products/split-task/" class="footer-link">Split Task</a>
+          <a href="/products/syllable/" class="footer-link">Syllable</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-group-label">Information</div>
+        <div class="footer-links">
+          <a href="/policies/privacy/" class="footer-link">Privacy policy</a>
+          <a href="/policies/eula/" class="footer-link">EULA</a>
+          <a href="/help/" class="footer-link">Support</a>
+        </div>
+      </div>
+      <div class="footer-email"><a href="mailto:hello@manumit.studio" class="footer-link">hello@manumit.studio</a></div>
+    </div>
+  </footer>
+  <div class="copyright-bar">&copy; 2026 Manumit Studio</div>
+  <script>
+    (function () {
+      var prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (prefersReduced) return;
+      try {
+        var cards = document.querySelectorAll('.principle-card');
+        var statement = document.querySelector('.statement-text');
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            if (entry.target.classList.contains('principle-card')) {
+              var idx = Array.prototype.indexOf.call(cards, entry.target);
+              setTimeout(function () { entry.target.classList.add('is-visible'); }, idx * 100);
+            } else entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          });
+        }, { threshold: 0.15 });
+        Array.prototype.forEach.call(cards, function (card) { observer.observe(card); });
+        if (statement) observer.observe(statement);
+      } catch (e) {
+        document.querySelectorAll('.principle-card, .statement-text').forEach(function (el) {
+          el.classList.add('is-visible');
+        });
+      }
+    })();
+  </script>
 </body>
 </html>
