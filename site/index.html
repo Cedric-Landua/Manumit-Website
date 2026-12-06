@@ -4,39 +4,35 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Manumit — Private software for a clearer day</title>
-  <meta name="description" content="Thoughtful, free software for planning your day. Your data stays on your device unless you choose to sync.">
-  <meta name="theme-color" content="#0a0a0c">
+  <meta name="description" content="Thoughtful software for planning your day. Split Task keeps your data on your device unless you choose to sync.">
+  <meta name="theme-color" content="#0b0c0e">
   <link rel="canonical" href="https://manumit.studio/">
   <meta property="og:title" content="Manumit — Private software for a clearer day">
-  <meta property="og:description" content="Thoughtful, free software for planning your day. Your data stays on your device unless you choose to sync.">
+  <meta property="og:description" content="Thoughtful software for planning your day. Split Task keeps your data on your device unless you choose to sync.">
   <meta property="og:image" content="https://manumit.studio/og-home-preview.jpg">
   <meta property="og:url" content="https://manumit.studio/">
   <meta property="og:type" content="website">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-graphite: #0a0a0c;
-      --bg-elevated: #111115;
-      --bg-deep: #060608;
-      --surface-glass: rgba(24, 24, 29, 0.58);
-      --surface-glass-strong: rgba(28, 28, 34, 0.76);
-      --surface-glass-hover: rgba(36, 36, 44, 0.82);
-      --border-glass: rgba(255, 255, 255, 0.085);
-      --border-glass-hover: rgba(201, 168, 106, 0.36);
-      --ink-light: #f4f1ea;
-      --ink-secondary: #c2bdb4;
-      --ink-muted: #8a8680;
+      --ground: #060608;
+      --ground-deep: #040405;
+      --ink: #f6f4ef;
+      --ink-secondary: #cbc6bc;
+      --ink-muted: #938e85;
+      --warm-light: #e6cfa3;
       --brass: #c9a86a;
-      --brass-bright: #e0c48c;
-      --brass-dim: rgba(201, 168, 106, 0.16);
-      --brass-glow: rgba(201, 168, 106, 0.12);
-      --rule-line: rgba(255, 255, 255, 0.035);
+      --slate-light: #7c97aa;
+      --glass-border: rgba(255, 255, 255, 0.24);
+      --glass-border-strong: rgba(255, 255, 255, 0.38);
+      --glass-rim: rgba(255, 255, 255, 0.48);
       --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
-      --container-max: 1200px;
+      --container: 1240px;
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     *, *::before, *::after {
@@ -47,27 +43,19 @@
 
     html {
       scroll-behavior: smooth;
-      background-color: var(--bg-graphite);
-      color: var(--ink-light);
+      background-color: var(--ground);
+      color: var(--ink);
       font-family: var(--font-sans);
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
     }
 
     body {
-      background-color: var(--bg-graphite);
-      color: var(--ink-light);
+      position: relative;
+      background-color: var(--ground);
+      color: var(--ink);
       overflow-x: hidden;
-      background-image:
-        radial-gradient(ellipse 80% 42% at 50% 0%, rgba(201, 168, 106, 0.11) 0%, rgba(201, 168, 106, 0.025) 45%, transparent 72%),
-        radial-gradient(circle at 85% 32%, rgba(201, 168, 106, 0.045) 0%, transparent 40%),
-        repeating-linear-gradient(
-          to bottom,
-          transparent 0px,
-          transparent 159px,
-          var(--rule-line) 159px,
-          var(--rule-line) 160px
-        );
+      min-height: 100vh;
     }
 
     a {
@@ -75,42 +63,182 @@
       text-decoration: none;
     }
 
-    button {
+    button, input, textarea {
       font-family: inherit;
+      color: inherit;
+    }
+
+    button {
       cursor: pointer;
       border: none;
       background: none;
-      color: inherit;
+    }
+
+    /* COMPOSITIONAL TONAL LIGHT FIELD (gives glass unmistakable refraction & show-through) */
+    .ambient-stage {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .tonal-form {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(18px);
+      will-change: transform;
+    }
+
+    .tonal-hero-arc {
+      top: -180px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(1180px, 120vw);
+      height: 540px;
+      background: radial-gradient(
+        ellipse at 50% 42%,
+        rgba(245, 232, 205, 0.34) 0%,
+        rgba(201, 168, 106, 0.20) 36%,
+        rgba(124, 151, 170, 0.10) 64%,
+        rgba(6, 6, 8, 0) 78%
+      );
+    }
+
+    .tonal-mid-left {
+      top: 38vh;
+      left: -12vw;
+      width: 58vw;
+      height: 58vw;
+      max-width: 760px;
+      max-height: 760px;
+      background: radial-gradient(
+        circle at 45% 45%,
+        rgba(201, 168, 106, 0.22) 0%,
+        rgba(160, 128, 76, 0.08) 48%,
+        rgba(6, 6, 8, 0) 72%
+      );
+    }
+
+    .tonal-mid-right {
+      top: 56vh;
+      right: -10vw;
+      width: 54vw;
+      height: 54vw;
+      max-width: 720px;
+      max-height: 720px;
+      background: radial-gradient(
+        circle at 50% 50%,
+        rgba(136, 164, 184, 0.22) 0%,
+        rgba(92, 118, 138, 0.09) 46%,
+        rgba(6, 6, 8, 0) 72%
+      );
+    }
+
+    .tonal-horizon-band {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 1440px;
+      height: 100%;
+      background-image:
+        linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 160px 160px;
+      mask-image: radial-gradient(ellipse 80% 60% at 50% 18%, rgba(0, 0, 0, 0.65), transparent 85%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 18%, rgba(0, 0, 0, 0.65), transparent 85%);
+    }
+
+    /* Section-local luminous forms positioned directly behind glass cards */
+    .section-glow {
+      position: absolute;
+      pointer-events: none;
+      z-index: 0;
+      border-radius: 50%;
+    }
+
+    .page-shell {
+      position: relative;
+      z-index: 1;
     }
 
     .container {
       width: 100%;
-      max-width: var(--container-max);
+      max-width: var(--container);
       margin-left: auto;
       margin-right: auto;
-      padding-left: 24px;
-      padding-right: 24px;
+      padding-left: 28px;
+      padding-right: 28px;
     }
 
-    /* GLAZED GLASS MATERIAL */
-    .glass-panel {
+    /* UNMISTAKABLE GLAZED GLASS SYSTEM */
+    .glass-surface {
+      position: relative;
       background: linear-gradient(
-        165deg,
-        rgba(34, 34, 42, 0.64) 0%,
-        rgba(17, 17, 21, 0.82) 100%
+        135deg,
+        rgba(255, 255, 255, 0.16) 0%,
+        rgba(255, 255, 255, 0.05) 46%,
+        rgba(255, 255, 255, 0.10) 100%
       );
-      backdrop-filter: blur(20px) saturate(1.25);
-      -webkit-backdrop-filter: blur(20px) saturate(1.25);
-      border: 1px solid var(--border-glass);
+      backdrop-filter: blur(28px) saturate(1.75);
+      -webkit-backdrop-filter: blur(28px) saturate(1.75);
+      border: 1px solid var(--glass-border);
       box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.09),
-        0 20px 50px rgba(0, 0, 0, 0.5);
+        inset 0 1px 0 rgba(255, 255, 255, 0.44),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.08),
+        0 24px 60px rgba(0, 0, 0, 0.52);
     }
 
-    /* NAVIGATION — GLAZED GLASS CAPSULE */
+    .glass-surface::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: linear-gradient(
+        155deg,
+        rgba(255, 255, 255, 0.18) 0%,
+        rgba(255, 255, 255, 0.02) 32%,
+        transparent 62%
+      );
+      pointer-events: none;
+    }
+
+    .glass-chrome {
+      position: relative;
+      background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.22) 0%,
+        rgba(255, 255, 255, 0.07) 50%,
+        rgba(255, 255, 255, 0.14) 100%
+      );
+      backdrop-filter: blur(30px) saturate(1.9);
+      -webkit-backdrop-filter: blur(30px) saturate(1.9);
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      box-shadow:
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.58),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.12),
+        0 18px 48px rgba(0, 0, 0, 0.58);
+    }
+
+    .glass-chrome::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.22) 0%,
+        rgba(255, 255, 255, 0) 48%
+      );
+      pointer-events: none;
+    }
+
+    /* TOP NAVIGATION — GLAZED GLASS */
     .nav-wrap {
       position: sticky;
-      top: 20px;
+      top: 22px;
       z-index: 60;
       display: flex;
       justify-content: center;
@@ -118,71 +246,53 @@
       pointer-events: none;
     }
 
-    .nav-capsule {
+    .nav-bar {
       pointer-events: auto;
       display: inline-flex;
       align-items: center;
-      gap: 26px;
-      padding: 0 22px;
-      height: 50px;
-      border-radius: 14px;
-      background: linear-gradient(180deg, rgba(30, 30, 37, 0.78) 0%, rgba(18, 18, 22, 0.84) 100%);
-      backdrop-filter: blur(22px) saturate(1.35);
-      -webkit-backdrop-filter: blur(22px) saturate(1.35);
-      border: 1px solid rgba(255, 255, 255, 0.13);
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.14),
-        0 14px 36px rgba(0, 0, 0, 0.55);
+      gap: 28px;
+      height: 54px;
+      padding: 0 26px;
+      border-radius: 16px;
     }
 
     .nav-brand {
       font-family: var(--font-mono);
-      font-size: 14px;
-      font-weight: 600;
-      letter-spacing: -0.3px;
-      color: var(--ink-light);
-      padding-right: 16px;
-      border-right: 1px solid rgba(255, 255, 255, 0.12);
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .nav-brand-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--brass);
-      box-shadow: 0 0 10px rgba(201, 168, 106, 0.7);
+      font-size: 14.5px;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+      padding-right: 20px;
+      border-right: 1px solid rgba(255, 255, 255, 0.24);
     }
 
     .nav-link {
       position: relative;
       display: inline-flex;
       align-items: center;
-      height: 50px;
-      font-size: 14px;
+      height: 54px;
+      font-size: 14.5px;
       font-weight: 500;
-      color: var(--ink-secondary);
-      transition: color 160ms ease;
+      color: rgba(246, 244, 239, 0.86);
+      transition: color 180ms ease;
     }
 
     .nav-link:hover,
     .nav-link:focus-visible {
-      color: var(--ink-light);
+      color: #ffffff;
     }
 
     .nav-link::after {
       content: '';
       position: absolute;
       left: 0;
-      bottom: 12px;
+      bottom: 13px;
       width: 100%;
       height: 1.5px;
-      background: linear-gradient(90deg, var(--brass), var(--brass-bright));
+      background: var(--warm-light);
       transform: scaleX(0);
       transform-origin: left center;
-      transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 220ms var(--ease-out);
     }
 
     .nav-link:hover::after,
@@ -193,222 +303,223 @@
     /* HERO — MONUMENTAL SCALE */
     .hero {
       position: relative;
-      padding: 84px 0 64px;
+      padding: 112px 0 88px;
     }
 
-    .hero-grid {
+    .hero-wordmark {
+      font-size: clamp(56px, 8.6vw, 124px);
+      line-height: 0.96;
+      font-weight: 600;
+      letter-spacing: -0.045em;
+      color: var(--ink);
+      max-width: 1100px;
+      margin-bottom: 44px;
+    }
+
+    .hero-wordmark em {
+      font-style: normal;
+      color: var(--warm-light);
+    }
+
+    .hero-lower {
       display: grid;
-      grid-template-columns: 1.25fr 0.75fr;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
       gap: 48px;
       align-items: end;
+      padding-top: 32px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
     }
 
     .hero-statement {
-      font-size: clamp(44px, 6.2vw, 76px);
-      line-height: 1.03;
-      font-weight: 600;
-      letter-spacing: -2.4px;
-      color: var(--ink-light);
-    }
-
-    .hero-statement em {
-      font-style: normal;
-      color: var(--brass-bright);
-    }
-
-    .hero-aside {
-      display: flex;
-      flex-direction: column;
-      gap: 24px;
-      padding-bottom: 6px;
-    }
-
-    .hero-fact {
-      font-size: 16px;
-      line-height: 25px;
+      font-size: clamp(19px, 2.1vw, 24px);
+      line-height: 1.48;
+      font-weight: 400;
       color: var(--ink-secondary);
-      border-left: 2px solid var(--brass);
-      padding-left: 18px;
+      max-width: 620px;
     }
 
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
+      justify-content: flex-end;
+      gap: 14px;
     }
 
     /* BUTTONS */
     .btn {
+      position: relative;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 10px;
-      height: 46px;
-      padding: 0 22px;
-      border-radius: 12px;
-      font-size: 14.5px;
+      height: 50px;
+      padding: 0 26px;
+      border-radius: 14px;
+      font-size: 15px;
       font-weight: 600;
-      transition: border-color 180ms ease, background-color 180ms ease, color 180ms ease, transform 140ms ease;
+      transition: transform 160ms var(--ease-out), border-color 180ms ease, background 180ms ease, color 180ms ease;
     }
 
     .btn:active {
       transform: scale(0.98);
     }
 
-    .btn-brass {
-      background: linear-gradient(180deg, rgba(201, 168, 106, 0.22) 0%, rgba(201, 168, 106, 0.1) 100%);
-      border: 1px solid rgba(201, 168, 106, 0.55);
-      color: var(--brass-bright);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-    }
-
-    .btn-brass:hover {
-      background: rgba(201, 168, 106, 0.26);
-      border-color: var(--brass-bright);
+    .btn-primary {
+      background: linear-gradient(
+        135deg,
+        rgba(230, 207, 163, 0.34) 0%,
+        rgba(201, 168, 106, 0.16) 100%
+      );
+      backdrop-filter: blur(22px) saturate(1.6);
+      -webkit-backdrop-filter: blur(22px) saturate(1.6);
+      border: 1px solid rgba(230, 207, 163, 0.58);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 12px 32px rgba(0, 0, 0, 0.4);
       color: #ffffff;
     }
 
-    .btn-glass {
-      background: rgba(255, 255, 255, 0.05);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      color: var(--ink-light);
+    .btn-primary:hover {
+      background: linear-gradient(
+        135deg,
+        rgba(230, 207, 163, 0.48) 0%,
+        rgba(201, 168, 106, 0.26) 100%
+      );
+      border-color: rgba(255, 245, 224, 0.85);
+      transform: translateY(-1px);
     }
 
-    .btn-glass:hover {
-      background: rgba(255, 255, 255, 0.09);
-      border-color: rgba(201, 168, 106, 0.5);
+    .btn-secondary {
+      background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.16) 0%,
+        rgba(255, 255, 255, 0.05) 100%
+      );
+      backdrop-filter: blur(22px) saturate(1.6);
+      -webkit-backdrop-filter: blur(22px) saturate(1.6);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 12px 32px rgba(0, 0, 0, 0.35);
+      color: var(--ink);
     }
 
-    /* PRODUCTS & LIVE SPLIT TASK SHOWCASE */
+    .btn-secondary:hover {
+      border-color: rgba(255, 255, 255, 0.55);
+      background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.24) 0%,
+        rgba(255, 255, 255, 0.09) 100%
+      );
+      transform: translateY(-1px);
+    }
+
+    /* PRODUCTS SECTION */
     .products-section {
-      padding: 24px 0 104px;
+      position: relative;
+      padding: 36px 0 120px;
     }
 
-    .products-bento {
+    .products-glow {
+      top: 60px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 960px;
+      height: 520px;
+      background: radial-gradient(
+        ellipse at 32% 45%,
+        rgba(230, 207, 163, 0.24) 0%,
+        rgba(124, 151, 170, 0.18) 48%,
+        rgba(6, 6, 8, 0) 76%
+      );
+    }
+
+    .products-grid {
+      position: relative;
+      z-index: 1;
       display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 24px;
+      grid-template-columns: 1.18fr 0.82fr;
+      gap: 28px;
       align-items: stretch;
     }
 
-    .product-panel {
-      border-radius: 24px;
-      padding: 44px 36px;
+    .product-card {
+      border-radius: 28px;
+      padding: 44px 40px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: space-between;
       text-align: center;
-      position: relative;
       overflow: hidden;
     }
 
-    .panel-split {
-      background:
-        radial-gradient(circle at 50% 24%, rgba(201, 168, 106, 0.14) 0%, transparent 58%),
-        linear-gradient(175deg, rgba(28, 28, 34, 0.82) 0%, rgba(12, 12, 15, 0.94) 100%);
-      border-color: rgba(201, 168, 106, 0.24);
-    }
-
-    .panel-syllable {
-      background:
-        radial-gradient(circle at 50% 22%, rgba(187, 169, 131, 0.16) 0%, transparent 56%),
-        linear-gradient(175deg, rgba(32, 29, 24, 0.72) 0%, rgba(15, 14, 13, 0.88) 100%);
-      border-color: rgba(187, 169, 131, 0.2);
-    }
-
-    .panel-top-meta {
+    .product-meta-row {
       width: 100%;
       display: flex;
       align-items: center;
       justify-content: space-between;
       font-family: var(--font-mono);
-      font-size: 12px;
-      color: var(--ink-muted);
-      margin-bottom: 24px;
-    }
-
-    .status-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 5px 12px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.09);
+      font-size: 12.5px;
       color: var(--ink-secondary);
+      padding-bottom: 18px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
     }
 
-    .status-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--brass);
-    }
-
-    .status-dot.is-muted {
-      background: #8a8680;
-    }
-
-    .panel-visual {
-      width: 240px;
-      height: 240px;
-      max-width: 72%;
+    .product-visual {
+      width: 260px;
+      height: 260px;
+      max-width: 76%;
       object-fit: contain;
-      margin: 8px 0 28px;
+      margin: 34px 0 30px;
       display: block;
-      filter: drop-shadow(0 24px 32px rgba(0, 0, 0, 0.65));
+      filter: drop-shadow(0 28px 36px rgba(0, 0, 0, 0.65));
     }
 
-    .panel-syllable .panel-visual {
-      opacity: 0.82;
-      filter: saturate(0.82) drop-shadow(0 20px 28px rgba(0, 0, 0, 0.55));
+    .product-card-teaser .product-visual {
+      opacity: 0.78;
+      filter: saturate(0.84) drop-shadow(0 22px 28px rgba(0, 0, 0, 0.55));
     }
 
-    .panel-title {
-      font-size: 40px;
+    .product-title {
+      font-size: 42px;
       line-height: 1.08;
       font-weight: 600;
-      letter-spacing: -1.2px;
-      margin-bottom: 12px;
-      color: var(--ink-light);
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      margin-bottom: 14px;
     }
 
-    .panel-desc {
-      font-size: 15.5px;
-      line-height: 24px;
+    .product-desc {
+      font-size: 16px;
+      line-height: 1.58;
       color: var(--ink-secondary);
-      max-width: 400px;
-      margin-bottom: 28px;
+      max-width: 420px;
+      margin-bottom: 30px;
     }
 
-    .tease-pill {
+    .teaser-state {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      height: 44px;
-      padding: 0 18px;
+      justify-content: center;
+      height: 46px;
+      padding: 0 20px;
       border-radius: 12px;
-      background: rgba(255, 255, 255, 0.035);
-      border: 1px dashed rgba(187, 169, 131, 0.32);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px dashed rgba(255, 255, 255, 0.26);
       font-family: var(--font-mono);
-      font-size: 12.5px;
+      font-size: 13px;
       color: var(--ink-muted);
       cursor: default;
       user-select: none;
     }
 
-    /* SPLIT TASK LIVE SCREEN SHOWCASE */
+    /* SPLIT TASK LIVE WORKSPACE SHOWCASE */
     .split-showcase {
-      margin-top: 24px;
-      border-radius: 24px;
-      padding: 32px;
+      position: relative;
+      z-index: 1;
+      margin-top: 28px;
+      border-radius: 28px;
+      padding: 40px;
       display: grid;
       grid-template-columns: 0.88fr 1.12fr;
-      gap: 36px;
+      gap: 40px;
       align-items: center;
     }
 
@@ -416,22 +527,22 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      gap: 28px;
       height: 100%;
-      gap: 24px;
     }
 
     .showcase-heading {
-      font-size: 30px;
-      line-height: 36px;
+      font-size: 32px;
+      line-height: 1.18;
       font-weight: 600;
-      letter-spacing: -0.8px;
-      color: var(--ink-light);
-      margin-bottom: 12px;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+      margin-bottom: 14px;
     }
 
     .showcase-desc {
-      font-size: 15.5px;
-      line-height: 24px;
+      font-size: 16px;
+      line-height: 1.6;
       color: var(--ink-secondary);
     }
 
@@ -439,69 +550,71 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding-top: 20px;
-      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      gap: 16px;
+      padding-top: 22px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
     }
 
     .slide-tabs {
       display: flex;
+      flex-wrap: wrap;
       gap: 8px;
     }
 
     .slide-tab {
       font-family: var(--font-mono);
-      font-size: 12px;
-      padding: 7px 12px;
-      border-radius: 8px;
-      color: var(--ink-muted);
-      border: 1px solid transparent;
+      font-size: 12.5px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      color: var(--ink-secondary);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.04);
       transition: color 160ms ease, border-color 160ms ease, background-color 160ms ease;
     }
 
     .slide-tab.is-active {
-      color: var(--brass-bright);
-      background: rgba(201, 168, 106, 0.12);
-      border-color: rgba(201, 168, 106, 0.35);
+      color: #ffffff;
+      background: rgba(230, 207, 163, 0.22);
+      border-color: rgba(230, 207, 163, 0.56);
     }
 
     .slide-tab:hover:not(.is-active) {
-      color: var(--ink-light);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.3);
     }
 
-    .arrow-discs {
+    .arrow-group {
       display: flex;
       gap: 8px;
     }
 
-    .arrow-disc {
-      width: 40px;
-      height: 40px;
+    .arrow-btn {
+      width: 42px;
+      height: 42px;
       border-radius: 50%;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      color: var(--ink-light);
-      transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      color: var(--ink);
+      transition: border-color 160ms ease, background-color 160ms ease;
     }
 
-    .arrow-disc:hover {
-      border-color: var(--brass);
-      background: rgba(201, 168, 106, 0.15);
-      color: var(--brass-bright);
+    .arrow-btn:hover {
+      border-color: var(--warm-light);
+      background: rgba(230, 207, 163, 0.2);
     }
 
-    /* Live Split Task Device Frame */
     .st-device {
-      background: #0b0b0e;
-      border: 1px solid rgba(255, 255, 255, 0.11);
-      border-radius: 18px;
-      padding: 22px 24px;
-      min-height: 310px;
-      position: relative;
-      overflow: hidden;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 18px 40px rgba(0, 0, 0, 0.55);
+      background: rgba(10, 10, 14, 0.72);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 20px;
+      padding: 24px 26px;
+      min-height: 320px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 20px 44px rgba(0, 0, 0, 0.5);
     }
 
     .st-device-bar {
@@ -510,18 +623,18 @@
       justify-content: space-between;
       padding-bottom: 16px;
       margin-bottom: 18px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
       font-family: var(--font-mono);
-      font-size: 12px;
-      color: var(--ink-muted);
+      font-size: 12.5px;
+      color: var(--ink-secondary);
     }
 
-    .st-device-badge {
-      color: var(--brass);
+    .st-device-status {
+      color: var(--warm-light);
     }
 
     .st-slide-body {
-      transition: opacity 220ms ease;
+      transition: opacity 200ms ease;
     }
 
     .st-slide-body.is-fading {
@@ -532,7 +645,7 @@
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
     }
 
     .st-row {
@@ -540,10 +653,10 @@
       align-items: center;
       justify-content: space-between;
       gap: 14px;
-      padding: 10px 12px;
-      border-radius: 10px;
-      background: rgba(255, 255, 255, 0.025);
-      border: 1px solid rgba(255, 255, 255, 0.045);
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.08);
     }
 
     .st-row-left {
@@ -552,25 +665,25 @@
       gap: 12px;
     }
 
-    .st-circle {
+    .st-check {
       width: 22px;
       height: 22px;
-      border-radius: 50%;
-      border: 1.5px solid rgba(201, 168, 106, 0.55);
+      border-radius: 6px;
+      border: 1.5px solid rgba(230, 207, 163, 0.58);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      color: var(--brass-bright);
+      color: var(--warm-light);
       flex-shrink: 0;
     }
 
-    .st-circle.is-done {
-      background: rgba(201, 168, 106, 0.16);
+    .st-check.is-done {
+      background: rgba(230, 207, 163, 0.22);
     }
 
     .st-label {
       font-size: 15px;
-      color: var(--ink-light);
+      color: var(--ink);
     }
 
     .st-label.is-done {
@@ -580,552 +693,610 @@
 
     .st-meta {
       font-family: var(--font-mono);
-      font-size: 11.5px;
+      font-size: 12px;
       color: var(--ink-muted);
       flex-shrink: 0;
     }
 
-    /* STAGGERED CONNECTED THREE-VALUE SEQUENCE */
+    /* THREE CORE VALUES — CONNECTED STAGGERED LAYOUT (NO NUMBERS, NO DOTS) */
     .values-section {
-      padding: 88px 0 112px;
-      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      position: relative;
+      padding: 112px 0 128px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
     }
 
-    .values-thread {
+    .values-glow {
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 820px;
+      height: 820px;
+      background: radial-gradient(
+        circle at 50% 50%,
+        rgba(230, 207, 163, 0.22) 0%,
+        rgba(124, 151, 170, 0.14) 44%,
+        rgba(6, 6, 8, 0) 74%
+      );
+    }
+
+    .section-heading-row {
       position: relative;
+      z-index: 1;
+      max-width: 720px;
+      margin: 0 auto 72px;
+      text-align: center;
+    }
+
+    .section-heading {
+      font-size: clamp(34px, 4.2vw, 52px);
+      line-height: 1.08;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      margin-bottom: 16px;
+    }
+
+    .section-lead {
+      font-size: 17.5px;
+      line-height: 1.58;
+      color: var(--ink-secondary);
+    }
+
+    .values-spine {
+      position: relative;
+      z-index: 1;
       display: flex;
       flex-direction: column;
-      gap: 44px;
-      max-width: 1000px;
+      gap: 48px;
+      max-width: 1040px;
       margin: 0 auto;
     }
 
-    .values-thread::before {
+    .values-spine::before {
       content: '';
       position: absolute;
       left: 50%;
-      top: 32px;
-      bottom: 32px;
+      top: 44px;
+      bottom: 44px;
       width: 1px;
       background: linear-gradient(
         to bottom,
-        rgba(201, 168, 106, 0.08),
-        rgba(201, 168, 106, 0.65) 18%,
-        rgba(201, 168, 106, 0.65) 82%,
-        rgba(201, 168, 106, 0.08)
+        rgba(255, 255, 255, 0.08),
+        rgba(230, 207, 163, 0.65) 18%,
+        rgba(230, 207, 163, 0.65) 82%,
+        rgba(255, 255, 255, 0.08)
       );
       transform: translateX(-50%);
       pointer-events: none;
     }
 
-    .value-step {
+    .value-card {
       position: relative;
-      width: calc(50% - 46px);
-      border-radius: 22px;
-      padding: 36px;
-      transition: border-color 180ms ease;
+      width: calc(50% - 48px);
+      border-radius: 24px;
+      padding: 38px 36px;
+      transition: border-color 180ms ease, transform 200ms var(--ease-out);
     }
 
-    .value-step:hover {
-      border-color: var(--border-glass-hover);
+    .value-card:hover {
+      border-color: var(--glass-border-strong);
+      transform: translateY(-2px);
     }
 
-    .value-step.is-left {
+    .value-card.is-left {
       align-self: flex-start;
     }
 
-    .value-step.is-right {
+    .value-card.is-right {
       align-self: flex-end;
     }
 
-    .value-step::after {
+    .value-card::after {
       content: '';
       position: absolute;
-      top: 46px;
-      width: 46px;
+      top: 48px;
+      width: 48px;
       height: 1px;
-      background: rgba(201, 168, 106, 0.5);
+      background: rgba(230, 207, 163, 0.55);
     }
 
-    .value-step.is-left::after {
-      right: -46px;
+    .value-card.is-left::after {
+      right: -48px;
     }
 
-    .value-step.is-right::after {
-      left: -46px;
-    }
-
-    .value-node {
-      position: absolute;
-      top: 40px;
-      width: 13px;
-      height: 13px;
-      border-radius: 50%;
-      background: var(--bg-graphite);
-      border: 2px solid var(--brass-bright);
-      box-shadow: 0 0 16px rgba(201, 168, 106, 0.65);
-      z-index: 2;
-    }
-
-    .value-step.is-left .value-node {
-      right: -53px;
-    }
-
-    .value-step.is-right .value-node {
-      left: -53px;
-    }
-
-    .value-num {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--brass);
-      margin-bottom: 10px;
-      display: block;
+    .value-card.is-right::after {
+      left: -48px;
     }
 
     .value-title {
       font-size: 28px;
-      line-height: 34px;
+      line-height: 1.2;
       font-weight: 600;
-      letter-spacing: -0.7px;
-      color: var(--ink-light);
-      margin-bottom: 12px;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin-bottom: 14px;
     }
 
     .value-body {
-      font-size: 15px;
-      line-height: 24px;
+      font-size: 15.5px;
+      line-height: 1.62;
       color: var(--ink-secondary);
     }
 
     /* EVERY LAYER, IN THE OPEN */
     .layers-section {
-      padding: 96px 0 112px;
-      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      position: relative;
+      padding: 112px 0 132px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
     }
 
-    .layers-intro {
+    .layers-glow {
+      top: 260px;
+      right: -120px;
+      width: 780px;
+      height: 780px;
+      background: radial-gradient(
+        circle at 50% 50%,
+        rgba(124, 151, 170, 0.24) 0%,
+        rgba(230, 207, 163, 0.12) 48%,
+        rgba(6, 6, 8, 0) 74%
+      );
+    }
+
+    .layers-header {
+      position: relative;
+      z-index: 1;
       display: grid;
-      grid-template-columns: 320px 1fr 240px;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       gap: 48px;
-      align-items: start;
-      padding-bottom: 72px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      align-items: end;
+      padding-bottom: 64px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
     }
 
-    .section-title {
-      font-size: 44px;
-      line-height: 48px;
-      font-weight: 600;
-      letter-spacing: -1.4px;
-      color: var(--ink-light);
-    }
-
-    .section-intro-copy {
-      font-size: 17.5px;
-      line-height: 27px;
-      color: var(--ink-secondary);
-      padding-top: 4px;
-    }
-
-    .layer-index {
+    .layers-group-nav {
       display: flex;
-      flex-direction: column;
+      flex-wrap: wrap;
+      justify-content: flex-end;
       gap: 12px;
-      list-style: none;
     }
 
-    .layer-index-link {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      color: var(--ink-light);
+    .group-jump {
+      padding: 10px 18px;
+      border-radius: 12px;
       font-size: 14.5px;
       font-weight: 500;
-      transition: color 150ms ease;
+      color: var(--ink);
+      transition: border-color 180ms ease, transform 160ms var(--ease-out);
     }
 
-    .layer-index-link:hover {
-      color: var(--brass-bright);
-    }
-
-    .layer-badge {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 34px;
-      height: 34px;
-      border-radius: 8px;
-      background: rgba(201, 168, 106, 0.1);
-      border: 1px solid rgba(201, 168, 106, 0.28);
-      font-family: var(--font-mono);
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--brass-bright);
-      flex-shrink: 0;
+    .group-jump:hover {
+      border-color: var(--glass-border-strong);
+      transform: translateY(-1px);
     }
 
     .layers-stack {
+      position: relative;
+      z-index: 1;
       display: flex;
       flex-direction: column;
-      gap: 80px;
+      gap: 88px;
       padding-top: 72px;
     }
 
-    .layer-row {
+    .layer-group {
       display: grid;
-      grid-template-columns: 340px 1fr;
+      grid-template-columns: 320px 1fr;
       gap: 48px;
       align-items: start;
     }
 
-    .layer-meta {
+    .layer-group-meta {
       position: sticky;
-      top: 92px;
+      top: 96px;
     }
 
-    .layer-num {
-      display: block;
-      font-family: var(--font-mono);
-      font-size: 12.5px;
-      font-weight: 600;
-      color: var(--brass);
-      margin-bottom: 10px;
-    }
-
-    .layer-heading {
+    .layer-group-title {
       font-size: 30px;
-      line-height: 36px;
+      line-height: 1.18;
       font-weight: 600;
-      letter-spacing: -0.7px;
-      color: var(--ink-light);
+      letter-spacing: -0.025em;
+      color: var(--ink);
       margin-bottom: 12px;
     }
 
-    .layer-desc {
-      font-size: 15px;
-      line-height: 24px;
+    .layer-group-desc {
+      font-size: 15.5px;
+      line-height: 1.6;
       color: var(--ink-secondary);
     }
 
-    .card-grid {
+    .stack-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 20px;
+      gap: 22px;
     }
 
-    .service-card {
+    .stack-card {
       position: relative;
       display: flex;
       flex-direction: column;
-      border-radius: 20px;
-      padding: 24px;
-      transition: border-color 180ms ease, background 180ms ease, transform 180ms ease;
+      border-radius: 22px;
+      padding: 26px;
+      transition: border-color 180ms ease, transform 180ms var(--ease-out);
     }
 
-    .service-card:hover {
-      border-color: var(--border-glass-hover);
-      background: linear-gradient(
-        165deg,
-        rgba(42, 42, 52, 0.72) 0%,
-        rgba(20, 20, 26, 0.88) 100%
-      );
+    .stack-card:hover {
+      border-color: var(--glass-border-strong);
       transform: translateY(-2px);
     }
 
-    .service-head {
+    .stack-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 18px;
+      gap: 14px;
+      margin-bottom: 20px;
     }
 
-    .service-logo-wrap {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.09);
+    .stack-logo {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.22);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      color: var(--brass-bright);
+      color: var(--warm-light);
       flex-shrink: 0;
     }
 
-    .service-provider {
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      color: var(--ink-muted);
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.035);
-      border: 1px solid rgba(255, 255, 255, 0.07);
-    }
-
-    .card-title {
-      font-size: 18px;
-      line-height: 24px;
+    .stack-name {
+      font-size: 19px;
+      line-height: 1.28;
       font-weight: 600;
-      color: var(--ink-light);
+      color: var(--ink);
       margin-bottom: 8px;
     }
 
-    .card-body {
-      font-size: 14px;
-      line-height: 21.5px;
+    .stack-desc {
+      font-size: 14.5px;
+      line-height: 1.56;
       color: var(--ink-secondary);
-      margin-bottom: 20px;
+      margin-bottom: 22px;
       flex-grow: 1;
     }
 
-    .card-link {
+    .stack-doc-link {
       display: flex;
       align-items: center;
       justify-content: space-between;
       width: 100%;
-      padding-top: 14px;
-      border-top: 1px solid rgba(255, 255, 255, 0.07);
-      font-size: 13.5px;
-      font-weight: 600;
-      color: var(--brass);
+      padding-top: 15px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--warm-light);
       transition: color 160ms ease;
     }
 
-    .card-link::after {
-      content: "";
+    .stack-doc-link::after {
+      content: '';
       position: absolute;
       inset: 0;
-      border-radius: 20px;
+      border-radius: 22px;
     }
 
-    .service-card:hover .card-link {
-      color: var(--brass-bright);
+    .stack-card:hover .stack-doc-link {
+      color: #ffffff;
     }
 
-    .ext-disc {
+    .stack-arrow {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 26px;
-      height: 26px;
+      width: 28px;
+      height: 28px;
       border-radius: 50%;
-      background: rgba(255, 255, 255, 0.05);
-      color: var(--ink-secondary);
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: var(--ink);
       transition: background-color 160ms ease, color 160ms ease;
     }
 
-    .service-card:hover .ext-disc {
-      background: var(--brass);
-      color: #0a0a0c;
+    .stack-card:hover .stack-arrow {
+      background: var(--warm-light);
+      color: #060608;
     }
 
-    /* FOOTER — CLEAN, USEFUL, NO LOGO */
+    /* FOOTER — CLEAN, NO LOGO */
     .site-footer {
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-      padding: 64px 0 48px;
-      background: rgba(8, 8, 10, 0.78);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
+      position: relative;
+      z-index: 1;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 72px 0 52px;
+      background: rgba(6, 6, 8, 0.62);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
     }
 
     .footer-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 40px;
+      gap: 44px;
     }
 
-    .footer-col-heading {
-      font-family: var(--font-mono);
-      font-size: 12px;
+    .footer-heading {
+      font-size: 16px;
       font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.7px;
-      color: var(--brass);
+      color: var(--ink);
       margin-bottom: 16px;
     }
 
-    .footer-col-list {
+    .footer-list {
       list-style: none;
       display: flex;
       flex-direction: column;
       gap: 10px;
     }
 
-    .footer-col-list a,
-    .footer-col-muted {
-      font-size: 14.5px;
-      line-height: 22px;
+    .footer-list a,
+    .footer-muted {
+      font-size: 15px;
+      line-height: 1.5;
       color: var(--ink-secondary);
       transition: color 160ms ease;
     }
 
-    .footer-col-list a:hover {
-      color: var(--ink-light);
+    .footer-list a:hover {
+      color: #ffffff;
     }
 
-    .footer-col-muted {
+    .footer-muted {
       color: var(--ink-muted);
       cursor: default;
     }
 
     .footer-bottom {
-      margin-top: 48px;
+      margin-top: 52px;
       padding-top: 28px;
-      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 20px;
-      font-family: var(--font-mono);
-      font-size: 12px;
+      font-size: 13.5px;
       color: var(--ink-muted);
     }
 
-    /* EXPANDABLE FLOATING "NEED HELP?" CONTROL */
+    /* FLOATING EXPANDABLE "NEED HELP?" GLAZED GLASS MENU */
     .help-widget {
       position: fixed;
-      right: 24px;
-      bottom: 24px;
+      right: 26px;
+      bottom: 26px;
       z-index: 80;
       display: flex;
       flex-direction: column;
       align-items: flex-end;
-      gap: 12px;
+      gap: 14px;
     }
 
-    .help-menu {
-      width: 280px;
-      border-radius: 18px;
-      padding: 14px;
+    .help-panel {
+      width: 332px;
+      max-width: calc(100vw - 32px);
+      border-radius: 22px;
+      padding: 18px;
       display: none;
       flex-direction: column;
-      gap: 6px;
-      background: linear-gradient(170deg, rgba(30, 30, 38, 0.92) 0%, rgba(16, 16, 21, 0.96) 100%);
-      backdrop-filter: blur(22px) saturate(1.3);
-      -webkit-backdrop-filter: blur(22px) saturate(1.3);
-      border: 1px solid rgba(201, 168, 106, 0.3);
-      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.65);
+      gap: 10px;
     }
 
-    .help-widget.is-open .help-menu {
+    .help-widget.is-open .help-panel {
       display: flex;
     }
 
-    .help-menu-title {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-      color: var(--brass);
-      padding: 4px 10px 8px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
-      margin-bottom: 4px;
-    }
-
-    .help-item {
+    .help-panel-header {
       display: flex;
       align-items: center;
-      gap: 12px;
-      padding: 10px 12px;
-      border-radius: 12px;
-      font-size: 14px;
-      font-weight: 500;
-      color: var(--ink-light);
+      justify-content: space-between;
+      padding: 2px 4px 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .help-panel-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: #ffffff;
+    }
+
+    .help-close {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink-secondary);
       transition: background-color 150ms ease, color 150ms ease;
     }
 
-    .help-item:hover {
-      background: rgba(201, 168, 106, 0.14);
-      color: var(--brass-bright);
+    .help-close:hover {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
     }
 
-    .help-item-sub {
+    .help-option {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      text-align: left;
+      padding: 11px 12px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--ink);
+      font-size: 14.5px;
+      font-weight: 500;
+      transition: background-color 150ms ease, border-color 150ms ease;
+    }
+
+    .help-option:hover {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+
+    .help-option-sub {
       display: block;
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 400;
-      color: var(--ink-muted);
+      color: var(--ink-secondary);
       margin-top: 2px;
+    }
+
+    .ticket-form {
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+      padding-top: 6px;
+    }
+
+    .ticket-form.is-visible {
+      display: flex;
+    }
+
+    .ticket-field {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(6, 6, 8, 0.56);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 150ms ease;
+    }
+
+    .ticket-field::placeholder {
+      color: var(--ink-muted);
+    }
+
+    .ticket-field:focus {
+      border-color: var(--warm-light);
+    }
+
+    .ticket-note {
+      font-size: 12px;
+      line-height: 1.45;
+      color: var(--ink-secondary);
+    }
+
+    .ticket-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .ticket-submit {
+      flex: 1;
+      height: 40px;
+      border-radius: 10px;
+      background: rgba(230, 207, 163, 0.3);
+      border: 1px solid rgba(230, 207, 163, 0.58);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 600;
+      transition: background-color 150ms ease;
+    }
+
+    .ticket-submit:hover {
+      background: rgba(230, 207, 163, 0.45);
+    }
+
+    .ticket-back {
+      height: 40px;
+      padding: 0 14px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: var(--ink-secondary);
+      font-size: 13.5px;
+    }
+
+    .ticket-status {
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--warm-light);
+      display: none;
+    }
+
+    .ticket-status.is-visible {
+      display: block;
     }
 
     .help-trigger {
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      height: 46px;
-      padding: 0 18px;
+      height: 50px;
+      padding: 0 22px;
       border-radius: 999px;
-      background: linear-gradient(180deg, rgba(34, 34, 42, 0.86) 0%, rgba(18, 18, 24, 0.92) 100%);
-      backdrop-filter: blur(20px) saturate(1.3);
-      -webkit-backdrop-filter: blur(20px) saturate(1.3);
-      border: 1px solid rgba(201, 168, 106, 0.42);
-      color: var(--ink-light);
-      font-size: 14px;
+      font-size: 15px;
       font-weight: 600;
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.12),
-        0 12px 32px rgba(0, 0, 0, 0.55);
-      transition: border-color 160ms ease, transform 140ms ease;
+      color: #ffffff;
+      transition: transform 160ms var(--ease-out), border-color 180ms ease;
     }
 
     .help-trigger:hover {
-      border-color: var(--brass-bright);
-      transform: translateY(-1px);
-    }
-
-    .help-trigger-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--brass-bright);
+      border-color: rgba(255, 255, 255, 0.56);
+      transform: translateY(-2px);
     }
 
     /* RESPONSIVE */
     @media (max-width: 980px) {
-      .hero-grid,
-      .products-bento,
+      .hero-lower,
+      .products-grid,
       .split-showcase,
-      .layers-intro,
-      .layer-row {
+      .layers-header,
+      .layer-group {
         grid-template-columns: 1fr;
         gap: 28px;
       }
 
-      .layer-meta {
+      .hero-actions,
+      .layers-group-nav {
+        justify-content: flex-start;
+      }
+
+      .layer-group-meta {
         position: static;
       }
     }
 
     @media (max-width: 780px) {
       .hero {
-        padding: 56px 0 48px;
+        padding: 76px 0 64px;
       }
 
-      .values-thread::before {
-        left: 16px;
+      .values-spine::before {
+        left: 0;
         transform: none;
       }
 
-      .value-step {
-        width: calc(100% - 40px);
+      .value-card {
+        width: calc(100% - 28px);
         align-self: flex-end !important;
-        padding: 28px;
+        padding: 28px 24px;
       }
 
-      .value-step::after {
-        left: -24px !important;
+      .value-card::after {
+        left: -28px !important;
         right: auto !important;
-        width: 24px;
+        width: 28px;
       }
 
-      .value-step .value-node {
-        left: -30px !important;
-        right: auto !important;
-      }
-
-      .card-grid,
+      .stack-grid,
       .footer-grid {
         grid-template-columns: 1fr;
       }
@@ -1136,14 +1307,24 @@
       }
     }
 
-    @media (max-width: 520px) {
-      .nav-capsule {
-        gap: 14px;
-        padding: 0 14px;
+    @media (max-width: 560px) {
+      .container {
+        padding-left: 18px;
+        padding-right: 18px;
+      }
+
+      .nav-bar {
+        gap: 16px;
+        padding: 0 16px;
       }
 
       .nav-brand {
-        padding-right: 10px;
+        padding-right: 12px;
+      }
+
+      .product-card,
+      .split-showcase {
+        padding: 26px 20px;
       }
 
       .help-widget {
@@ -1151,400 +1332,365 @@
         bottom: 16px;
       }
     }
-    .product-actions { justify-content:flex-start; gap:12px; flex-wrap:wrap; }
+    .nav-bar.glass-chrome {
+      background: linear-gradient(125deg, rgba(255,255,255,.32) 0%, rgba(255,255,255,.12) 28%, rgba(255,255,255,.22) 68%, rgba(255,255,255,.10) 100%);
+      backdrop-filter: blur(36px) saturate(2.1);
+      -webkit-backdrop-filter: blur(36px) saturate(2.1);
+      border-color: rgba(255,255,255,.48);
+      box-shadow: inset 0 1.5px 0 rgba(255,255,255,.72), inset 0 -1px 0 rgba(255,255,255,.16), 0 22px 60px rgba(0,0,0,.48), 0 0 36px rgba(230,207,163,.12);
+    }
+    .nav-bar.glass-chrome::after, .help-trigger.glass-chrome::after {
+      content:""; position:absolute; inset:1px; border:1px solid rgba(255,255,255,.20); border-radius:inherit; pointer-events:none;
+    }
+    .glass-surface {
+      background:linear-gradient(135deg,rgba(255,255,255,.20) 0%,rgba(255,255,255,.075) 42%,rgba(255,255,255,.14) 100%);
+      backdrop-filter:blur(32px) saturate(1.85); -webkit-backdrop-filter:blur(32px) saturate(1.85);
+      border-color:rgba(255,255,255,.24);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.50),inset 0 -1px 0 rgba(255,255,255,.12),0 24px 64px rgba(0,0,0,.42);
+    }
+    .help-trigger.glass-chrome { background:linear-gradient(125deg,rgba(255,255,255,.30),rgba(255,255,255,.12) 46%,rgba(255,255,255,.23)); border-color:rgba(255,255,255,.48); backdrop-filter:blur(34px) saturate(2); -webkit-backdrop-filter:blur(34px) saturate(2); box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 18px 48px rgba(0,0,0,.45); }
+    .help-panel-title { font-size:20px; font-weight:600; color:var(--ink); }
+    .help-close { color:var(--ink-secondary); }
+    .footer-heading { font-size:16px; font-weight:600; letter-spacing:0; text-transform:none; }
+    .stack-logo { width:auto; min-width:46px; padding:0 10px; font:700 11px/1 var(--font-sans); letter-spacing:-.02em; white-space:nowrap; }
+    .stack-card:nth-child(-n+3) .stack-logo { color:#f5a052; }
+    .stack-card:nth-child(4) .stack-logo { color:#f6f4ef; }
+    #group-device .stack-logo { color:#84b8ff; }
+    #group-touch .stack-card:nth-child(1) .stack-logo { color:#86e3f6; }
+    #group-touch .stack-card:nth-child(2) .stack-logo { color:#c1a7ff; }
+    #group-touch .stack-card:nth-child(3) .stack-logo { color:#d6d1c6; }
+    .help-widget { z-index:80; }
+    .product-actions { display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
     .showcase-figure { margin:0; min-width:0; }
-    .showcase-figure img { display:block; width:100%; height:auto; border:1px solid rgba(255,255,255,.08); border-radius:12px; }
-    #layer-backend .service-logo-wrap { color:#f38020; }
-    #layer-backend .service-card:nth-child(4) .service-logo-wrap { color:#f4f1ea; }
-    #layer-device .service-card:nth-child(1) .service-logo-wrap { color:#119eff; }
-    #layer-device .service-card:nth-child(2) .service-logo-wrap { color:#8bb6ff; }
-    #layer-interface .service-card:nth-child(1) .service-logo-wrap { color:#61dafb; }
-    #layer-interface .service-card:nth-child(2) .service-logo-wrap { color:#a98bff; }  </style>
+    .showcase-figure img { display:block; width:100%; height:auto; border:1px solid rgba(255,255,255,.16); border-radius:14px; }
+    @media(max-width:780px) { .values-spine::before { left:0; } }  </style>
   <script type="application/ld+json">
   {"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"Manumit","url":"https://manumit.studio/","description":"Local-first software for everyday work."},{"@type":"Organization","name":"Manumit","url":"https://manumit.studio/","email":"hello@manumit.studio","makesOffer":[{"@type":"Offer","name":"Split Task","price":"0","priceCurrency":"USD","url":"https://manumit.studio/products/split-task/"}]}]}
   </script></head>
 <body>
 
-  <!-- Glazed Glass Navigation -->
-  <div class="nav-wrap">
-    <nav class="nav-capsule" aria-label="Primary">
-      <a href="#top" class="nav-brand">
-        <span class="nav-brand-dot" aria-hidden="true"></span>
-        <span>manumit</span>
-      </a>
-      <a class="nav-link" href="#apps">Apps</a>
-      <a class="nav-link" href="#values">Principles</a>
-      <a class="nav-link" href="#layers">The stack</a>
-      <a class="nav-link" href="mailto:hello@manumit.studio">Contact</a>
-    </nav>
+  <!-- Luminous Tonal Forms behind Glazed Glass -->
+  <div class="ambient-stage" aria-hidden="true">
+    <div class="tonal-horizon-band"></div>
+    <div class="tonal-form tonal-hero-arc"></div>
+    <div class="tonal-form tonal-mid-left"></div>
+    <div class="tonal-form tonal-mid-right"></div>
   </div>
 
-  <main id="top">
-    <!-- Hero -->
-    <header class="hero container">
-      <div class="hero-grid">
-        <h1 class="hero-statement">Independent software, built to stay <em>yours</em>.</h1>
-        <div class="hero-aside">
-          <p class="hero-fact">I am Cedric, an independent developer. Split Task brings tasks, appointments, and notes together, with your day stored locally unless you choose to sync.</p>
+  <div class="page-shell">
+    <!-- Glazed Glass Top Navigation -->
+    <div class="nav-wrap">
+      <nav class="nav-bar glass-chrome" aria-label="Primary">
+        <a href="#top" class="nav-brand">manumit</a>
+        <a class="nav-link" href="#apps">Apps</a>
+        <a class="nav-link" href="#values">Privacy</a>
+        <a class="nav-link" href="#layers">What we build with</a>
+        <a class="nav-link" href="#contact">Contact</a>
+      </nav>
+    </div>
+
+    <main id="top">
+      <!-- Monumental Hero -->
+      <header class="hero container">
+        <h1 class="hero-wordmark">Independent software, built to stay <em>yours</em>.</h1>
+        <div class="hero-lower">
+          <p class="hero-statement">Split Task brings tasks, appointments, and notes together. It works offline on Android and in your browser; account sync is optional.</p>
           <div class="hero-actions">
-            <a href="/products/split-task/app/" class="btn btn-brass">Open Split Task</a>
-            <a href="#layers" class="btn btn-glass">Inspect the stack</a>
+            <a href="/products/split-task/app/" class="btn btn-primary">Open Split Task</a>
+            <a href="#layers" class="btn btn-secondary">Every layer, in the open</a>
           </div>
         </div>
-      </div>
-    </header>
+      </header>
 
-    <!-- Products: Split Task (Active) + Syllable (Non-clickable Teaser) -->
-    <section class="products-section container" id="apps" aria-label="Products">
-      <div class="products-bento">
-        <article class="product-panel glass-panel panel-split">
-          <div class="panel-top-meta">
-            <span class="status-tag"><span class="status-dot" aria-hidden="true"></span>Available now</span>
-            <span>Android · Browser</span>
+      <!-- Products: Split Task + Syllable (Non-clickable Incomplete Teaser) -->
+      <section class="products-section container" id="apps" aria-label="Apps">
+        <div class="section-glow products-glow" aria-hidden="true"></div>
+
+        <div class="products-grid">
+          <article class="product-card glass-surface">
+<img
+              class="product-visual"
+              src="https://images.tryjuice.ai/assets/gen_jBI4BVncWoMwGlHmLoR4h4SJ/0.webp"
+              alt="Split Task emblem cutout: dimensional circular ring built from segmented dark metallic arcs encircling a four-pointed concave star"
+            >
+            <div>
+              <h2 class="product-title">Split Task</h2>
+              <p class="product-desc">A planner for tasks, appointments, and notes. It works offline on Android and in your browser. Guest content stays on your device; sync is optional.</p>
+              <a href="/products/split-task/app/" class="btn btn-primary">
+                <span>Open Split Task</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </a>
+            </div>
+          </article>
+
+          <article class="product-card product-card-teaser glass-surface" aria-label="Syllable teaser">
+<img
+              class="product-visual"
+              src="https://images.tryjuice.ai/assets/gen_jBI4BVncWoMwGlHmLoR4h4SJ/1.webp"
+              alt="Syllable sculpture cutout: smooth irregular tan clay form crossed by two sweeping translucent cream loops"
+            >
+            <div>
+              <h2 class="product-title">Syllable</h2>
+              <p class="product-desc">A daily vocabulary practice is in development.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="split-showcase glass-surface" id="split-task-preview">
+          <div class="showcase-copy">
+            <h2 class="showcase-heading">Tasks, appointments, and notes in one place.</h2>
+            <p class="showcase-desc">Plan your day on Android or in your browser. Split Task works offline, and account sync is optional.</p>
+            <div class="showcase-controls product-actions">
+              <a href="/products/split-task/app/" class="btn btn-primary">Open Split Task</a>
+              <a href="/products/split-task/" class="btn btn-secondary">Product details</a>
+            </div>
           </div>
-          <img
-            class="panel-visual"
-            src="https://images.tryjuice.ai/assets/gen_jBI4BVncWoMwGlHmLoR4h4SJ/0.webp"
-            alt="Split Task emblem cutout: dimensional circular ring built from segmented dark metallic arcs encircling a four-pointed concave star"
-          >
+          <figure class="st-device showcase-figure">
+            <img src="/screenshots/split-task.svg" alt="Split Task calendar with a Thursday plan, scheduled events, and tasks" width="1200" height="780" loading="lazy">
+          </figure>
+        </div>      </section>
+
+      <!-- Three Core Values — Connected Staggered Layout (No Numbers, No Dots) -->
+      <section class="values-section container" id="values" aria-labelledby="values-heading">
+        <div class="section-glow values-glow" aria-hidden="true"></div>
+        <div class="section-heading-row">
+          <h2 id="values-heading" class="section-heading">Privacy, built into the way Split Task works.</h2>
+        </div>
+        <div class="values-spine">
+          <article class="value-card glass-surface is-left">
+            <h3 class="value-title">Your plans stay on your device.</h3>
+            <p class="value-body">Guest tasks, appointments, and notes stay in local storage. Split Task works offline; account sync is optional.</p>
+          </article>
+          <article class="value-card glass-surface is-right">
+            <h3 class="value-title">No ads. No selling your data.</h3>
+            <p class="value-body">Manumit does not run ads or sell personal information or app content. Passwords are hashed on your device before they reach the API.</p>
+          </article>
+          <article class="value-card glass-surface is-left">
+            <h3 class="value-title">Free to use, without paywalls.</h3>
+            <p class="value-body">Split Task has no subscription tiers or locked planner features.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Every layer, in the open -->
+      <section class="layers-section container" id="layers" aria-labelledby="layers-heading">
+        <div class="section-glow layers-glow" aria-hidden="true"></div>
+
+        <div class="layers-header">
           <div>
-            <h2 class="panel-title">Split Task</h2>
-            <p class="panel-desc">A focused planner for tasks, appointments, and notes. Works offline on Android and in the browser. Guest content stays locally unless you opt into account sync.</p>
-            <a href="#split-task-preview" class="btn btn-brass">
-              <span>See Split Task in action</span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <line x1="5" y1="12" x2="19" y2="12"></line>
-                <polyline points="12 5 19 12 12 19"></polyline>
-              </svg>
-            </a>
+            <h2 id="layers-heading" class="section-heading">Every layer, in the open</h2>
+            <p class="section-lead">What runs the backend, what ships to your device, and what you touch. Read the policies for each layer.</p>
           </div>
-        </article>
-
-        <article class="product-panel glass-panel panel-syllable" aria-label="Syllable upcoming teaser">
-          <div class="panel-top-meta">
-            <span class="status-tag"><span class="status-dot is-muted" aria-hidden="true"></span>Incomplete</span>
-            <span>Teaser only</span>
-          </div>
-          <img
-            class="panel-visual"
-            src="https://images.tryjuice.ai/assets/gen_jBI4BVncWoMwGlHmLoR4h4SJ/1.webp"
-            alt="Syllable sculpture cutout: smooth irregular tan clay form crossed by two sweeping translucent cream loops"
-          >
-          <div>
-            <h2 class="panel-title">Syllable</h2>
-            <p class="panel-desc">A daily vocabulary practice is in development. More soon.</p>
-            <span class="tease-pill" aria-disabled="true">In development · Not yet available</span>
-          </div>
-        </article>
-      </div>
-
-      <!-- Interactive Split Task Product Showcase -->
-      <div class="split-showcase glass-panel" id="split-task-preview">
-        <div class="showcase-copy">
-          <div>
-            <h3 class="showcase-heading">Tasks, appointments, and notes in one place.</h3>
-            <p class="showcase-desc">Split Task works offline on Android and in your browser. Guest content stays on your device; account sync is optional.</p>
-          </div>
-          <div class="showcase-controls product-actions">
-            <a href="/products/split-task/app/" class="btn btn-brass">Open Split Task</a>
-            <a href="/products/split-task/" class="btn btn-glass">Product details</a>
-          </div>
-        </div>
-        <figure class="st-device showcase-figure">
-          <div class="st-device-bar"><span>Split Task · Weekly view</span><span class="st-device-badge">Offline ready</span></div>
-          <img src="/screenshots/split-task.svg" alt="Split Task calendar with a Thursday plan, scheduled events, and tasks" width="1200" height="780" loading="lazy">
-        </figure>
-      </div>    </section>
-
-    <!-- Connected, Staggered Three-Value Sequence -->
-    <section class="values-section container" id="values" aria-label="Core Values">
-      <div class="values-thread">
-        <article class="value-step glass-panel is-left">
-          <span class="value-node" aria-hidden="true"></span>
-          <span class="value-num">01 · LOCAL BY DEFAULT</span>
-          <h2 class="value-title">Your plans stay on your device.</h2>
-          <p class="value-body">Split Task works offline. Guest tasks, appointments, and notes stay on your device; account sync is optional.</p>
-        </article>
-
-        <article class="value-step glass-panel is-right">
-          <span class="value-node" aria-hidden="true"></span>
-          <span class="value-num">02 · NO ADS</span>
-          <h2 class="value-title">No ads. No selling personal data.</h2>
-          <p class="value-body">There are no ads, and personal information or app content is not sold. Account passwords are hashed on your device before they reach the API.</p>
-        </article>
-
-        <article class="value-step glass-panel is-left">
-          <span class="value-node" aria-hidden="true"></span>
-          <span class="value-num">03 · NO PAYWALLS</span>
-          <h2 class="value-title">Free to use, without paywalls.</h2>
-          <p class="value-body">Split Task has no subscription tiers or paywalls blocking its planner features.</p>
-        </article>
-      </div>
-    </section>
-
-    <!-- Every layer, in the open -->
-    <section class="layers-section container" id="layers" aria-labelledby="layers-heading">
-      <div class="layers-intro">
-        <h2 id="layers-heading" class="section-title">Every layer, in the open</h2>
-        <p class="section-intro-copy">What runs the backend, what ships to your device, and what you touch. Read the policies for each layer.</p>
-        <ul class="layer-index" aria-label="Architecture layers">
-          <li>
-            <a class="layer-index-link" href="#layer-backend">
-              <span class="layer-badge">01</span>
-              <span>The backend</span>
-            </a>
-          </li>
-          <li>
-            <a class="layer-index-link" href="#layer-device">
-              <span class="layer-badge">02</span>
-              <span>On your device</span>
-            </a>
-          </li>
-          <li>
-            <a class="layer-index-link" href="#layer-interface">
-              <span class="layer-badge">03</span>
-              <span>Interface</span>
-            </a>
-          </li>
-        </ul>
-      </div>
-
-      <div class="layers-stack">
-        <!-- 01 The backend -->
-        <div class="layer-row" id="layer-backend">
-          <div class="layer-meta">
-            <span class="layer-num">01</span>
-            <h3 class="layer-heading">The backend</h3>
-            <p class="layer-desc">Cloudflare serves this site and the API. Account details and synced planner data are stored when you use account sync; Resend sends support-ticket confirmation emails.</p>
-          </div>
-
-          <div class="card-grid">
-            <article class="service-card glass-panel">
-              <div class="service-head">
-                <span class="service-logo-wrap" aria-hidden="true">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/></svg>
-                </span>
-                <span class="service-provider">Cloudflare</span>
-              </div>
-              <h4 class="card-title">Cloudflare Workers</h4>
-              <p class="card-body">Workers serve the API for account and sync requests.</p>
-              <a class="card-link" href="https://developers.cloudflare.com/workers/" target="_blank" rel="noopener noreferrer">
-                <span>Workers docs</span>
-                <span class="ext-disc" aria-hidden="true">
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
-                </span>
-              </a>
-            </article>
-
-            <article class="service-card glass-panel">
-              <div class="service-head">
-                <span class="service-logo-wrap" aria-hidden="true">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5"/><path d="M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3"/></svg>
-                </span>
-                <span class="service-provider">Cloudflare</span>
-              </div>
-              <h4 class="card-title">Cloudflare D1</h4>
-              <p class="card-body">D1 stores account details and planner data when you use account sync.</p>
-              <a class="card-link" href="https://developers.cloudflare.com/d1/" target="_blank" rel="noopener noreferrer">
-                <span>D1 docs</span>
-                <span class="ext-disc" aria-hidden="true">
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
-                </span>
-              </a>
-            </article>
-
-            <article class="service-card glass-panel">
-              <div class="service-head">
-                <span class="service-logo-wrap" aria-hidden="true">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/></svg>
-                </span>
-                <span class="service-provider">Cloudflare</span>
-              </div>
-              <h4 class="card-title">Cloudflare Pages</h4>
-              <p class="card-body">Pages hosts the Manumit website and the browser build of Split Task.</p>
-              <a class="card-link" href="https://developers.cloudflare.com/pages/" target="_blank" rel="noopener noreferrer">
-                <span>Pages docs</span>
-                <span class="ext-disc" aria-hidden="true">
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
-                </span>
-              </a>
-            </article>
-
-            <article class="service-card glass-panel">
-              <div class="service-head">
-                <span class="service-logo-wrap" aria-hidden="true">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><polyline points="3 7 12 13 21 7"/></svg>
-                </span>
-                <span class="service-provider">Resend</span>
-              </div>
-              <h4 class="card-title">Resend</h4>
-              <p class="card-body">Sends support-ticket confirmation emails when you contact Manumit Studio for help.</p>
-              <a class="card-link" href="https://resend.com/docs" target="_blank" rel="noopener noreferrer">
-                <span>Resend docs</span>
-                <span class="ext-disc" aria-hidden="true">
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
-                </span>
-              </a>
-            </article>
+          <div class="layers-group-nav" aria-label="Stack groups">
+            <a class="group-jump glass-surface" href="#group-backend">The backend</a>
+            <a class="group-jump glass-surface" href="#group-device">On your device</a>
+            <a class="group-jump glass-surface" href="#group-touch">What you touch</a>
           </div>
         </div>
 
-        <!-- 02 On your device -->
-        <div class="layer-row" id="layer-device">
-          <div class="layer-meta">
-            <span class="layer-num">02</span>
-            <h3 class="layer-heading">On your device</h3>
-            <p class="layer-desc">Capacitor wraps Split Task for Android. Web Crypto hashes account passwords on your device before they reach the API.</p>
+        <div class="layers-stack">
+          <!-- The backend -->
+          <div class="layer-group" id="group-backend">
+            <div class="layer-group-meta">
+              <h3 class="layer-group-title">The backend</h3>
+              <p class="layer-group-desc">Cloudflare serves the website and API. Account details and synced planner data are stored when you choose account sync; Resend sends support-ticket confirmation emails.</p>
+            </div>
+
+            <div class="stack-grid">
+              <article class="stack-card glass-surface">
+                <div class="stack-head">
+                  <span class="stack-logo" aria-hidden="true">Cloudflare</span>
+                </div>
+                <h4 class="stack-name">Cloudflare Workers</h4>
+                <p class="stack-desc">Workers serve the API for account and optional sync requests.</p>
+                <a class="stack-doc-link" href="https://developers.cloudflare.com/workers/" target="_blank" rel="noopener noreferrer">
+                  <span>Workers docs</span>
+                  <span class="stack-arrow" aria-hidden="true">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+                  </span>
+                </a>
+              </article>
+
+              <article class="stack-card glass-surface">
+                <div class="stack-head">
+                  <span class="stack-logo" aria-hidden="true">Cloudflare</span>
+                </div>
+                <h4 class="stack-name">Cloudflare D1</h4>
+                <p class="stack-desc">D1 stores account details and synced planner records when you use account sync.</p>
+                <a class="stack-doc-link" href="https://developers.cloudflare.com/d1/" target="_blank" rel="noopener noreferrer">
+                  <span>D1 docs</span>
+                  <span class="stack-arrow" aria-hidden="true">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+                  </span>
+                </a>
+              </article>
+
+              <article class="stack-card glass-surface">
+                <div class="stack-head">
+                  <span class="stack-logo" aria-hidden="true">Cloudflare</span>
+                </div>
+                <h4 class="stack-name">Cloudflare Pages</h4>
+                <p class="stack-desc">Pages host the Manumit website and the browser build of Split Task.</p>
+                <a class="stack-doc-link" href="https://developers.cloudflare.com/pages/" target="_blank" rel="noopener noreferrer">
+                  <span>Pages docs</span>
+                  <span class="stack-arrow" aria-hidden="true">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+                  </span>
+                </a>
+              </article>
+
+              <article class="stack-card glass-surface">
+                <div class="stack-head">
+                  <span class="stack-logo" aria-hidden="true">Resend</span>
+                </div>
+                <h4 class="stack-name">Resend</h4>
+                <p class="stack-desc">Sends support-ticket confirmation email when you contact Manumit Studio for help.</p>
+                <a class="stack-doc-link" href="https://resend.com/docs" target="_blank" rel="noopener noreferrer">
+                  <span>Resend docs</span>
+                  <span class="stack-arrow" aria-hidden="true">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+                  </span>
+                </a>
+              </article>
+            </div>
           </div>
 
-          <div class="card-grid">
-            <article class="service-card glass-panel">
-              <div class="service-head">
-                <span class="service-logo-wrap" aria-hidden="true">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><line x1="10" y1="18" x2="14" y2="18"/></svg>
-                </span>
-                <span class="service-provider">Android</span>
-              </div>
-              <h4 class="card-title">Capacitor 6</h4>
-              <p class="card-body">Wraps the Split Task web app in a native Android shell.</p>
-              <a class="card-link" href="https://capacitorjs.com/docs/v6" target="_blank" rel="noopener noreferrer">
-                <span>Capacitor 6 docs</span>
-                <span class="ext-disc" aria-hidden="true">
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
-                </span>
-              </a>
-            </article>
+          <!-- On your device -->
+          <div class="layer-group" id="group-device">
+            <div class="layer-group-meta">
+              <h3 class="layer-group-title">On your device</h3>
+              <p class="layer-group-desc">Capacitor packages Split Task for Android. Web Crypto hashes passwords on your device before they reach the API.</p>
+            </div>
 
-            <article class="service-card glass-panel">
-              <div class="service-head">
-                <span class="service-logo-wrap" aria-hidden="true">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
-                </span>
-                <span class="service-provider">W3C Standard</span>
-              </div>
-              <h4 class="card-title">Web Crypto SHA-256</h4>
-              <p class="card-body">Hashes passwords with SHA-256 on your device; plain-text passwords are not sent to the API.</p>
-              <a class="card-link" href="https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/digest" target="_blank" rel="noopener noreferrer">
-                <span>MDN SubtleCrypto</span>
-                <span class="ext-disc" aria-hidden="true">
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
-                </span>
-              </a>
-            </article>
+            <div class="stack-grid">
+              <article class="stack-card glass-surface">
+                <div class="stack-head">
+                  <span class="stack-logo" aria-hidden="true">Capacitor</span>
+                </div>
+                <h4 class="stack-name">Capacitor 6</h4>
+                <p class="stack-desc">Wraps the Split Task web app in a native Android shell.</p>
+                <a class="stack-doc-link" href="https://capacitorjs.com/docs/v6" target="_blank" rel="noopener noreferrer">
+                  <span>Capacitor 6 docs</span>
+                  <span class="stack-arrow" aria-hidden="true">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+                  </span>
+                </a>
+              </article>
+
+              <article class="stack-card glass-surface">
+                <div class="stack-head">
+                  <span class="stack-logo" aria-hidden="true">Web Crypto</span>
+                </div>
+                <h4 class="stack-name">Web Crypto SHA-256</h4>
+                <p class="stack-desc">Hashes passwords with SHA-256 on your device; plain-text passwords are not sent to the API.</p>
+                <a class="stack-doc-link" href="https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/digest" target="_blank" rel="noopener noreferrer">
+                  <span>MDN SubtleCrypto</span>
+                  <span class="stack-arrow" aria-hidden="true">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+                  </span>
+                </a>
+              </article>
+            </div>
+          </div>
+
+          <!-- What you touch -->
+          <div class="layer-group" id="group-touch">
+            <div class="layer-group-meta">
+              <h3 class="layer-group-title">What you touch</h3>
+              <p class="layer-group-desc">The interface uses React 18. Vite 5 builds the web app with standard ES Modules.</p>
+            </div>
+
+            <div class="stack-grid">
+              <article class="stack-card glass-surface">
+                <div class="stack-head">
+                  <span class="stack-logo" aria-hidden="true">React</span>
+                </div>
+                <h4 class="stack-name">React 18</h4>
+                <p class="stack-desc">Builds the Split Task interface from reusable components.</p>
+                <a class="stack-doc-link" href="https://react.dev/" target="_blank" rel="noopener noreferrer">
+                  <span>React docs</span>
+                  <span class="stack-arrow" aria-hidden="true">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+                  </span>
+                </a>
+              </article>
+
+              <article class="stack-card glass-surface">
+                <div class="stack-head">
+                  <span class="stack-logo" aria-hidden="true">Vite</span>
+                </div>
+                <h4 class="stack-name">Vite 5</h4>
+                <p class="stack-desc">Vite compiles the web app for development and release.</p>
+                <a class="stack-doc-link" href="https://vite.dev/guide/" target="_blank" rel="noopener noreferrer">
+                  <span>Vite 5 docs</span>
+                  <span class="stack-arrow" aria-hidden="true">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+                  </span>
+                </a>
+              </article>
+
+              <article class="stack-card glass-surface">
+                <div class="stack-head">
+                  <span class="stack-logo" aria-hidden="true">ECMAScript</span>
+                </div>
+                <h4 class="stack-name">ES Modules</h4>
+                <p class="stack-desc">ES Modules are the standard JavaScript module format used by the frontend.</p>
+                <a class="stack-doc-link" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules" target="_blank" rel="noopener noreferrer">
+                  <span>MDN ES Modules</span>
+                  <span class="stack-arrow" aria-hidden="true">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+                  </span>
+                </a>
+              </article>
+            </div>
           </div>
         </div>
+      </section>
+    </main>
 
-        <!-- 03 Interface -->
-        <div class="layer-row" id="layer-interface">
-          <div class="layer-meta">
-            <span class="layer-num">03</span>
-            <h3 class="layer-heading">Interface</h3>
-            <p class="layer-desc">The interface is built with React 18. Vite 5 compiles the web app using standard ES Modules.</p>
-          </div>
-
-          <div class="card-grid">
-            <article class="service-card glass-panel">
-              <div class="service-head">
-                <span class="service-logo-wrap" aria-hidden="true">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><ellipse cx="12" cy="12" rx="9" ry="3.5"/><ellipse cx="12" cy="12" rx="9" ry="3.5" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="3.5" transform="rotate(-60 12 12)"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/></svg>
-                </span>
-                <span class="service-provider">UI Library</span>
-              </div>
-              <h4 class="card-title">React 18</h4>
-              <p class="card-body">Builds the interactive planner interface from reusable components.</p>
-              <a class="card-link" href="https://react.dev/" target="_blank" rel="noopener noreferrer">
-                <span>React docs</span>
-                <span class="ext-disc" aria-hidden="true">
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
-                </span>
-              </a>
-            </article>
-
-            <article class="service-card glass-panel">
-              <div class="service-head">
-                <span class="service-logo-wrap" aria-hidden="true">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 22 7 12 12 2 7 12 2"/><polyline points="2 12 12 17 22 12"/><polyline points="2 17 12 22 22 17"/></svg>
-                </span>
-                <span class="service-provider">Build &amp; Modules</span>
-              </div>
-              <h4 class="card-title">Vite 5 &amp; ES Modules</h4>
-              <p class="card-body">Vite compiles the web app; ES Modules provide the standard JavaScript module format.</p>
-              <a class="card-link" href="https://vite.dev/guide/" target="_blank" rel="noopener noreferrer">
-                <span>Vite 5 docs</span>
-                <span class="ext-disc" aria-hidden="true">
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
-                </span>
-              </a>
-            </article>
-          </div>
+    <footer class="site-footer" id="contact">
+      <div class="container">
+        <div class="footer-grid">
+          <div><h3 class="footer-heading">Products</h3><ul class="footer-list"><li><a href="/products/split-task/app/">Open Split Task</a></li><li><a href="/products/split-task/">Product details</a></li><li><span class="footer-muted">Syllable — In development</span></li></ul></div>
+          <div><h3 class="footer-heading">Studio</h3><ul class="footer-list"><li><a href="#values">Privacy</a></li><li><a href="#layers">What we build with</a></li><li><a href="mailto:hello@manumit.studio">Contact Cedric</a></li></ul></div>
+          <div><h3 class="footer-heading">Policies and support</h3><ul class="footer-list"><li><a href="/policies/privacy/">Privacy policy</a></li><li><a href="/data/">Data and account details</a></li><li><a href="/policies/eula/">EULA</a></li><li><a href="/help/">Help center</a></li></ul></div>
         </div>
+        <div class="footer-bottom"><span>© 2026 Manumit Studio. Independent software by Cedric.</span></div>
       </div>
-    </section>
-  </main>
+    </footer>
+  </div>
 
-  <footer class="site-footer" id="contact">
-    <div class="container">
-      <div class="footer-grid">
-        <div><h3 class="footer-col-heading">Software</h3><ul class="footer-col-list"><li><a href="/products/split-task/app/">Open Split Task</a></li><li><a href="/products/split-task/">Product details</a></li><li><span class="footer-col-muted">Syllable · In development</span></li></ul></div>
-        <div><h3 class="footer-col-heading">Studio</h3><ul class="footer-col-list"><li><a href="#values">Principles</a></li><li><a href="#layers">Every layer, in the open</a></li><li><a href="mailto:hello@manumit.studio">Contact Cedric</a></li></ul></div>
-        <div><h3 class="footer-col-heading">Policies &amp; support</h3><ul class="footer-col-list"><li><a href="/policies/privacy/">Privacy policy</a></li><li><a href="/data/">Data and account details</a></li><li><a href="/policies/eula/">EULA</a></li><li><a href="/help/">Help center</a></li></ul></div>
-      </div>
-      <div class="footer-bottom"><span>Independent software by Cedric</span><span>© 2026 Manumit Studio</span></div>
-    </div>
-  </footer>
-
-  <!-- Expandable Floating "Need help?" Control -->
   <div class="help-widget" id="helpWidget">
-    <div class="help-menu" id="helpMenu" role="menu" aria-label="Help options">
-      <div class="help-menu-title">Manumit Support</div>
-      <a class="help-item" href="mailto:hello@manumit.studio" role="menuitem">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><polyline points="3 7 12 13 21 7"/></svg>
-        <span>
-          Email Cedric
-          <span class="help-item-sub">hello@manumit.studio</span>
-        </span>
-      </a>
-      <a class="help-item" href="/help/" role="menuitem">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-        <span>
-          Submit a ticket
-          <span class="help-item-sub">Report a problem or ask for support.</span>
-        </span>
-      </a>
-      <a class="help-item" href="/policies/privacy/" id="helpReadPolicies" role="menuitem">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-        <span>
-          Read policies &amp; stack
-          <span class="help-item-sub">Privacy, data, and account details.</span>
-        </span>
-      </a>
+    <div class="help-panel glass-chrome" id="helpPanel" role="dialog" aria-label="Support and policies">
+      <div class="help-panel-header">
+        <h2 class="help-panel-title">How can we help?</h2>
+        <button type="button" class="help-close" id="helpClose" aria-label="Close help menu">Close</button>
+      </div>
+      <a class="help-option" href="mailto:hello@manumit.studio"><span>Email Cedric</span></a>
+      <a class="help-option" href="/help/"><span>Submit a ticket</span></a>
+      <a class="help-option" href="/policies/privacy/" id="helpPrivacyLink"><span>Privacy policy</span></a>
     </div>
-
-    <button type="button" class="help-trigger" id="helpTrigger" aria-expanded="false" aria-controls="helpMenu">
-      <span class="help-trigger-dot" aria-hidden="true"></span>
-      <span>Need help?</span>
-    </button>
+    <button type="button" class="help-trigger glass-chrome" id="helpTrigger" aria-expanded="false" aria-controls="helpPanel">Need help?</button>
   </div>
 
   <script>
     (function () {
       const widget = document.getElementById('helpWidget');
+      const panel = document.getElementById('helpPanel');
       const trigger = document.getElementById('helpTrigger');
-      const readPolicies = document.getElementById('helpReadPolicies');
+      const close = document.getElementById('helpClose');
       function setOpen(open) {
         widget.classList.toggle('is-open', open);
         trigger.setAttribute('aria-expanded', open ? 'true' : 'false');
       }
-      trigger.addEventListener('click', function () {
-        setOpen(!widget.classList.contains('is-open'));
-      });
-      readPolicies.addEventListener('click', function () { setOpen(false); });
-      document.addEventListener('click', function (event) {
-        if (!widget.contains(event.target)) setOpen(false);
-      });
-      document.addEventListener('keydown', function (event) {
-        if (event.key === 'Escape') setOpen(false);
-      });
+      trigger.addEventListener('click', function () { setOpen(!widget.classList.contains('is-open')); });
+      close.addEventListener('click', function () { setOpen(false); });
+      document.addEventListener('click', function (event) { if (!widget.contains(event.target)) setOpen(false); });
+      document.addEventListener('keydown', function (event) { if (event.key === 'Escape') setOpen(false); });
     })();
-  </script></body>
+  </script>
+</body>
 </html>
