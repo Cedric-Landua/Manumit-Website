@@ -1440,7 +1440,8 @@
     }  </style>
   <script type="application/ld+json">
   {"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"Manumit","url":"https://manumit.studio/","description":"Independent software built with privacy and clarity in mind."},{"@type":"Organization","name":"Manumit","url":"https://manumit.studio/","email":"hello@manumit.studio"}]}
-  </script></head>
+  </script>  <link rel="stylesheet" href="/site-chrome.css?v=1" />
+  </head>
 <body>
 
   <!-- Luminous Tonal Forms behind Glazed Glass -->
@@ -1691,47 +1692,39 @@
     </main>
 
     <footer class="site-footer" id="contact">
-      <div class="container">
-        <div class="footer-grid">
-          <div><h3 class="footer-heading">Explore</h3><ul class="footer-list"><li><a href="/products/">Open products</a></li><li><a href="/data/">Data and accounts</a></li></ul></div>
-          <div><h3 class="footer-heading">Studio</h3><ul class="footer-list"><li><a href="#values">Privacy</a></li><li><a href="#layers">What we build with</a></li><li><a href="mailto:hello@manumit.studio">Contact Cedric</a></li></ul></div>
-          <div><h3 class="footer-heading">Policies and support</h3><ul class="footer-list"><li><a href="/policies/">All policies</a></li><li><a href="/policies/privacy/">Privacy policy</a></li><li><a href="/policies/eula/">EULA</a></li><li><a href="/data/">Data and account details</a></li><li><a href="/help/">Help center</a></li></ul></div>
-        </div>
-        <div class="footer-bottom"><span>© 2026 Manumit Studio. Independent software by Cedric.</span></div>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h3 class="footer-heading">Explore</h3>
+        <ul class="footer-list">
+          <li><a href="/products/split-task/">Split Task</a></li>
+          <li><a href="/data/">Data &amp; accounts</a></li>
+        </ul>
       </div>
-    </footer>
-  </div>
-
-  <div class="help-widget" id="helpWidget">
-    <div class="help-panel glass-chrome" id="helpPanel" role="dialog" aria-label="Help and policies">
-      <div class="help-panel-header">
-        <h2 class="help-panel-title">Help and policies</h2>
-        <button type="button" class="help-close" id="helpClose" aria-label="Close help menu">Close</button>
+      <div>
+        <h3 class="footer-heading">Policies</h3>
+        <ul class="footer-list">
+          <li><a href="/policies/privacy/">Privacy Policy</a></li>
+          <li><a href="/policies/eula/">EULA</a></li>
+          <li><a href="/data/">Data</a></li>
+        </ul>
       </div>
-      <a class="help-option" href="/help/"><span>Tickets</span><span aria-hidden="true">&gt;</span></a>
-      <a class="help-option" href="mailto:hello@manumit.studio"><span>Contact</span><span aria-hidden="true">&gt;</span></a>
-      <a class="help-option" href="/policies/"><span>Policies</span><span aria-hidden="true">&gt;</span></a>
-      <a class="help-option" href="/data/"><span>Data and account</span><span aria-hidden="true">&gt;</span></a></div>
-    <button type="button" class="help-trigger glass-chrome" id="helpTrigger" aria-expanded="false" aria-controls="helpPanel">Need help?</button>
+      <div>
+        <h3 class="footer-heading">Support</h3>
+        <ul class="footer-list">
+          <li><a href="mailto:hello@manumit.studio">Email</a></li>
+          <li><a href="/help/">Support center</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 Manumit Studio. Independent software by Cedric.</span></div>
   </div>
-
-  <script>
-    (function () {
-      const widget = document.getElementById('helpWidget');
-      const panel = document.getElementById('helpPanel');
-      const trigger = document.getElementById('helpTrigger');
-      const close = document.getElementById('helpClose');
-      function setOpen(open) {
-        widget.classList.toggle('is-open', open);
-        trigger.setAttribute('aria-expanded', open ? 'true' : 'false');
-      }
-      trigger.addEventListener('click', function () { setOpen(!widget.classList.contains('is-open')); });
-      close.addEventListener('click', function () { setOpen(false); });
-      document.addEventListener('click', function (event) { if (!widget.contains(event.target)) setOpen(false); });
-      document.addEventListener('keydown', function (event) { if (event.key === 'Escape') setOpen(false); });
-    })();
-  </script>
+</footer>
+  </div>  <script defer src="/shared.js"></script>
+  <script defer src="/help-widget.js"></script>
 </body>
 </html>
+
+
 
 

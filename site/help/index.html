@@ -64,6 +64,7 @@
       ]
     }
     </script>
+    <link rel="stylesheet" href="/site-chrome.css?v=1" />
   </head>
   <body>
     <header class="site-header"><div class="bar"><a class="brand" href="/">Manumit</a><nav aria-label="Site"><a href="/">Home</a><a href="/products/">Products</a><a href="/data/">Data</a><a href="/policies/">Policies</a></nav></div></header>
@@ -111,33 +112,35 @@
       <button type="button" class="admin-login-link" id="admin-login-btn">Administrative login</button>
     </main>
 
-    <footer class="site-footer">
-      <div class="grid">
-        <div class="col">
-          <h2>Manumit</h2>
-          <div class="blurb">Independent development where free, quality, and privacy are the priorities.</div>
-          <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=hello%40manumit.studio" target="_blank" rel="noopener">hello@manumit.studio</a>
-        </div>
-        <div class="col">
-          <h2>Products</h2>
-          <a href="/products/">Browse</a>
-          <a href="/products/split-task/">Split Task</a>
-          
-        </div>
-        <div class="col">
-          <h2>Site</h2>
-          <a href="/">Home</a>
-          <a href="/products/">Products</a>
-        </div>
-        <div class="col">
-          <h2>Legal</h2>
-          <a href="/policies/">Policies</a>
-          <a href="/policies/privacy/">Privacy Policy</a>
-          <a href="/policies/eula/">EULA</a>
-        </div>
+    <footer class="site-footer" id="contact">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h3 class="footer-heading">Explore</h3>
+        <ul class="footer-list">
+          <li><a href="/products/split-task/">Split Task</a></li>
+          <li><a href="/data/">Data &amp; accounts</a></li>
+        </ul>
       </div>
-      <div class="bottom">© 2026 Manumit · All rights reserved</div>
-    </footer>
+      <div>
+        <h3 class="footer-heading">Policies</h3>
+        <ul class="footer-list">
+          <li><a href="/policies/privacy/">Privacy Policy</a></li>
+          <li><a href="/policies/eula/">EULA</a></li>
+          <li><a href="/data/">Data</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="footer-heading">Support</h3>
+        <ul class="footer-list">
+          <li><a href="mailto:hello@manumit.studio">Email</a></li>
+          <li><a href="/help/">Support center</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 Manumit Studio. Independent software by Cedric.</span></div>
+  </div>
+</footer>
     <script defer src="/shared.js"></script>
     <script defer src="/nav.js"></script>
     <script defer src="/help.js"></script>
@@ -145,4 +148,6 @@
     <script defer src="/help-widget.js"></script>
   </body>
 </html>
+
+
 

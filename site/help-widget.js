@@ -32,9 +32,10 @@
       fab.setAttribute('aria-expanded', open ? 'true' : 'false');
       if (open) {
         body.innerHTML = '';
-        body.appendChild(card(FE.MAIL_COMPOSE, 'mail', 'Email Me', FE.CONTACT_EMAIL, true));
-        body.appendChild(card('/help/', 'ticket', 'Submit a Ticket', 'Report a bug or request support on the help page.'));
-        body.appendChild(card('/policies/', 'shield', 'Policies', 'Privacy Policy and EULA for Free-er Apps.'));
+        body.appendChild(card('/help/', 'ticket', 'Tickets', 'Submit a request or report an issue.'));
+        body.appendChild(card(FE.MAIL_COMPOSE, 'mail', 'Contact', FE.CONTACT_EMAIL, true));
+        body.appendChild(card('/policies/', 'shield', 'Policies', 'Privacy Policy and EULA.'));
+        body.appendChild(card('/data/', 'shield', 'Data and account', 'Review account data and deletion options.'));
       }
     }
     fab.addEventListener('click', function () { setOpen(!panel.classList.contains('is-open')); });
@@ -55,3 +56,4 @@
   }
   FE.onReady(buildWidget);
 })();
+
