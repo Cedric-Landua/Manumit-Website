@@ -1333,11 +1333,11 @@
       }
     }
     .nav-bar.glass-chrome {
-      background: linear-gradient(125deg, rgba(255,255,255,.32) 0%, rgba(255,255,255,.12) 28%, rgba(255,255,255,.22) 68%, rgba(255,255,255,.10) 100%);
+      background: linear-gradient(125deg, rgba(255,255,255,.18) 0%, rgba(255,255,255,.045) 28%, rgba(255,255,255,.11) 68%, rgba(255,255,255,.035) 100%);
       backdrop-filter: blur(36px) saturate(2.1);
       -webkit-backdrop-filter: blur(36px) saturate(2.1);
       border-color: rgba(255,255,255,.48);
-      box-shadow: inset 0 1.5px 0 rgba(255,255,255,.72), inset 0 -1px 0 rgba(255,255,255,.16), 0 22px 60px rgba(0,0,0,.48), 0 0 36px rgba(230,207,163,.12);
+      box-shadow: inset 0 1.5px 0 rgba(255,255,255,.68), inset 0 -1px 0 rgba(255,255,255,.12), 0 22px 60px rgba(0,0,0,.42), 0 0 30px rgba(230,207,163,.08);
     }
     .nav-bar.glass-chrome::after, .help-trigger.glass-chrome::after {
       content:""; position:absolute; inset:1px; border:1px solid rgba(255,255,255,.20); border-radius:inherit; pointer-events:none;
@@ -1379,6 +1379,37 @@
     .help-option { justify-content:space-between; }
     .help-option > span:last-child { margin-left:auto; color:var(--warm-light); font-size:17px; }
     .help-panel { max-height:calc(100vh - 120px); overflow-y:auto; }
+    .btn-donate {
+      isolation:isolate;
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 12px 32px rgba(0,0,0,.38),0 0 22px rgba(230,207,163,.08);
+    }
+    .btn-donate::before,
+    .btn-donate::after {
+      content:"";
+      position:absolute;
+      z-index:1;
+      width:9px;
+      aspect-ratio:1;
+      background:#f4dfb4;
+      clip-path:polygon(50% 0,59% 39%,100% 50%,59% 61%,50% 100%,41% 61%,0 50%,41% 39%);
+      filter:drop-shadow(0 0 4px rgba(244,223,180,.65));
+      pointer-events:none;
+      opacity:.52;
+      animation:donate-twinkle 3.4s ease-in-out infinite;
+    }
+    .btn-donate::before { top:-5px; right:12px; }
+    .btn-donate::after { width:6px; bottom:6px; left:10px; animation-delay:1.35s; }
+    .btn-donate:hover::before,
+    .btn-donate:hover::after,
+    .btn-donate:focus-visible::before,
+    .btn-donate:focus-visible::after { opacity:.95; }
+    @keyframes donate-twinkle {
+      0%,100% { transform:scale(.62) rotate(0); opacity:.28; }
+      50% { transform:scale(1) rotate(22deg); opacity:.72; }
+    }
+    @media(prefers-reduced-motion:reduce) {
+      .btn-donate::before,.btn-donate::after { animation:none; opacity:.58; }
+    }
     @media(max-width:560px) {
       .nav-wrap { padding:0 12px; }
       .nav-bar { gap:8px; padding:0 10px; }
@@ -1413,12 +1444,12 @@
     <main id="top">
       <!-- Monumental Hero -->
       <header class="hero container">
-        <h1 class="hero-wordmark">Independent software, built to stay <em>yours</em>.</h1>
+        <h1 class="hero-wordmark">Software without the <em>black box.</em></h1>
         <div class="hero-lower">
-          <p class="hero-statement">Manumit builds independent software with privacy in mind and makes the technology behind it easy to understand.</p>
+          <p class="hero-statement">Manumit builds independent tools with privacy in mind and shows what runs behind them.</p>
           <div class="hero-actions">
             <a href="/products/" class="btn btn-primary">Open products</a>
-            <a href="https://buymeacoffee.com/free.erapps" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">Donate</a>
+            <a href="https://buymeacoffee.com/free.erapps" class="btn btn-secondary btn-donate" target="_blank" rel="noopener noreferrer">Donate</a>
           </div>
         </div>
       </header>
