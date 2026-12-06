@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Manumit — Private software for a clearer day</title>
-  <meta name="description" content="Thoughtful software for planning your day. Split Task keeps your data on your device unless you choose to sync.">
+  <title>Manumit — Independent software</title>
+  <meta name="description" content="Independent software built with privacy and clarity in mind.">
   <meta name="theme-color" content="#0b0c0e">
   <link rel="canonical" href="https://manumit.studio/">
-  <meta property="og:title" content="Manumit — Private software for a clearer day">
-  <meta property="og:description" content="Thoughtful software for planning your day. Split Task keeps your data on your device unless you choose to sync.">
+  <meta property="og:title" content="Manumit — Independent software">
+  <meta property="og:description" content="Independent software built with privacy and clarity in mind.">
   <meta property="og:image" content="https://manumit.studio/og-home-preview.jpg">
   <meta property="og:url" content="https://manumit.studio/">
   <meta property="og:type" content="website">
@@ -510,7 +510,7 @@
       user-select: none;
     }
 
-    /* SPLIT TASK LIVE WORKSPACE SHOWCASE */
+
     .split-showcase {
       position: relative;
       z-index: 1;
@@ -1363,9 +1363,20 @@
     .product-actions { display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
     .showcase-figure { margin:0; min-width:0; }
     .showcase-figure img { display:block; width:100%; height:auto; border:1px solid rgba(255,255,255,.16); border-radius:14px; }
-    @media(max-width:780px) { .values-spine::before { left:0; } }  </style>
+    @media(max-width:780px) { .values-spine::before { left:0; } }    .nav-bar { gap:24px; }
+    .stack-arrow { width:auto; height:auto; padding:0; border:0; border-radius:0; background:none; font-size:18px; line-height:1; color:var(--ink-secondary); }
+    .stack-card:hover .stack-arrow { background:none; color:var(--warm-light); }
+    .help-option { justify-content:space-between; }
+    .help-option > span:last-child { margin-left:auto; color:var(--warm-light); font-size:17px; }
+    .help-panel { max-height:calc(100vh - 120px); overflow-y:auto; }
+    @media(max-width:560px) {
+      .nav-wrap { padding:0 12px; }
+      .nav-bar { gap:8px; padding:0 10px; }
+      .nav-brand { padding-right:8px; font-size:12px; }
+      .nav-link { font-size:11px; }
+    }  </style>
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"Manumit","url":"https://manumit.studio/","description":"Local-first software for everyday work."},{"@type":"Organization","name":"Manumit","url":"https://manumit.studio/","email":"hello@manumit.studio","makesOffer":[{"@type":"Offer","name":"Split Task","price":"0","priceCurrency":"USD","url":"https://manumit.studio/products/split-task/"}]}]}
+  {"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"Manumit","url":"https://manumit.studio/","description":"Independent software built with privacy and clarity in mind."},{"@type":"Organization","name":"Manumit","url":"https://manumit.studio/","email":"hello@manumit.studio"}]}
   </script></head>
 <body>
 
@@ -1380,12 +1391,12 @@
   <div class="page-shell">
     <!-- Glazed Glass Top Navigation -->
     <div class="nav-wrap">
-      <nav class="nav-bar glass-chrome" aria-label="Primary">
-        <a href="#top" class="nav-brand">manumit</a>
-        <a class="nav-link" href="#apps">Apps</a>
-        <a class="nav-link" href="#values">Privacy</a>
-        <a class="nav-link" href="#layers">What we build with</a>
-        <a class="nav-link" href="#contact">Contact</a>
+      <nav class="nav-bar glass-chrome" aria-label="Site">
+        <a href="/" class="nav-brand">Manumit</a>
+        <a class="nav-link" href="/">Home</a>
+        <a class="nav-link" href="/products/">Products</a>
+        <a class="nav-link" href="/data/">Data</a>
+        <a class="nav-link" href="/policies/">Policies</a>
       </nav>
     </div>
 
@@ -1394,75 +1405,24 @@
       <header class="hero container">
         <h1 class="hero-wordmark">Independent software, built to stay <em>yours</em>.</h1>
         <div class="hero-lower">
-          <p class="hero-statement">Split Task brings tasks, appointments, and notes together. It works offline on Android and in your browser; account sync is optional.</p>
+          <p class="hero-statement">Manumit builds independent software with privacy in mind and makes the technology behind it easy to understand.</p>
           <div class="hero-actions">
-            <a href="/products/split-task/app/" class="btn btn-primary">Open Split Task</a>
-            <a href="#layers" class="btn btn-secondary">Every layer, in the open</a>
+            <a href="/products/" class="btn btn-primary">Open products</a>
+            <a href="https://buymeacoffee.com/free.erapps" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">Donate</a>
           </div>
         </div>
       </header>
 
-      <!-- Products: Split Task + Syllable (Non-clickable Incomplete Teaser) -->
-      <section class="products-section container" id="apps" aria-label="Apps">
-        <div class="section-glow products-glow" aria-hidden="true"></div>
-
-        <div class="products-grid">
-          <article class="product-card glass-surface">
-<img
-              class="product-visual"
-              src="https://images.tryjuice.ai/assets/gen_jBI4BVncWoMwGlHmLoR4h4SJ/0.webp"
-              alt="Split Task emblem cutout: dimensional circular ring built from segmented dark metallic arcs encircling a four-pointed concave star"
-            >
-            <div>
-              <h2 class="product-title">Split Task</h2>
-              <p class="product-desc">A planner for tasks, appointments, and notes. It works offline on Android and in your browser. Guest content stays on your device; sync is optional.</p>
-              <a href="/products/split-task/app/" class="btn btn-primary">
-                <span>Open Split Task</span>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <line x1="5" y1="12" x2="19" y2="12"></line>
-                  <polyline points="12 5 19 12 12 19"></polyline>
-                </svg>
-              </a>
-            </div>
-          </article>
-
-          <article class="product-card product-card-teaser glass-surface" aria-label="Syllable teaser">
-<img
-              class="product-visual"
-              src="https://images.tryjuice.ai/assets/gen_jBI4BVncWoMwGlHmLoR4h4SJ/1.webp"
-              alt="Syllable sculpture cutout: smooth irregular tan clay form crossed by two sweeping translucent cream loops"
-            >
-            <div>
-              <h2 class="product-title">Syllable</h2>
-              <p class="product-desc">A daily vocabulary practice is in development.</p>
-            </div>
-          </article>
-        </div>
-
-        <div class="split-showcase glass-surface" id="split-task-preview">
-          <div class="showcase-copy">
-            <h2 class="showcase-heading">Tasks, appointments, and notes in one place.</h2>
-            <p class="showcase-desc">Plan your day on Android or in your browser. Split Task works offline, and account sync is optional.</p>
-            <div class="showcase-controls product-actions">
-              <a href="/products/split-task/app/" class="btn btn-primary">Open Split Task</a>
-              <a href="/products/split-task/" class="btn btn-secondary">Product details</a>
-            </div>
-          </div>
-          <figure class="st-device showcase-figure">
-            <img src="/screenshots/split-task.svg" alt="Split Task calendar with a Thursday plan, scheduled events, and tasks" width="1200" height="780" loading="lazy">
-          </figure>
-        </div>      </section>
-
-      <!-- Three Core Values — Connected Staggered Layout (No Numbers, No Dots) -->
+<!-- Three Core Values — Connected Staggered Layout (No Numbers, No Dots) -->
       <section class="values-section container" id="values" aria-labelledby="values-heading">
         <div class="section-glow values-glow" aria-hidden="true"></div>
         <div class="section-heading-row">
-          <h2 id="values-heading" class="section-heading">Privacy, built into the way Split Task works.</h2>
+          <h2 id="values-heading" class="section-heading">Privacy, built into the way we work.</h2>
         </div>
         <div class="values-spine">
           <article class="value-card glass-surface is-left">
-            <h3 class="value-title">Your plans stay on your device.</h3>
-            <p class="value-body">Guest tasks, appointments, and notes stay in local storage. Split Task works offline; account sync is optional.</p>
+            <h3 class="value-title">Your data stays on your device.</h3>
+            <p class="value-body">Data stays on your device unless you choose to use an account feature that needs the network.</p>
           </article>
           <article class="value-card glass-surface is-right">
             <h3 class="value-title">No ads. No selling your data.</h3>
@@ -1470,7 +1430,7 @@
           </article>
           <article class="value-card glass-surface is-left">
             <h3 class="value-title">Free to use, without paywalls.</h3>
-            <p class="value-body">Split Task has no subscription tiers or locked planner features.</p>
+            <p class="value-body">Our products are free to use, without subscription tiers or locked features.</p>
           </article>
         </div>
       </section>
@@ -1508,9 +1468,7 @@
                 <p class="stack-desc">Workers serve the API for account and optional sync requests.</p>
                 <a class="stack-doc-link" href="https://developers.cloudflare.com/workers/" target="_blank" rel="noopener noreferrer">
                   <span>Workers docs</span>
-                  <span class="stack-arrow" aria-hidden="true">
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
-                  </span>
+                  <span class="stack-arrow" aria-hidden="true">&gt;</span>
                 </a>
               </article>
 
@@ -1522,9 +1480,7 @@
                 <p class="stack-desc">D1 stores account details and synced planner records when you use account sync.</p>
                 <a class="stack-doc-link" href="https://developers.cloudflare.com/d1/" target="_blank" rel="noopener noreferrer">
                   <span>D1 docs</span>
-                  <span class="stack-arrow" aria-hidden="true">
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
-                  </span>
+                  <span class="stack-arrow" aria-hidden="true">&gt;</span>
                 </a>
               </article>
 
@@ -1533,12 +1489,10 @@
                   <span class="stack-logo" aria-hidden="true">Cloudflare</span>
                 </div>
                 <h4 class="stack-name">Cloudflare Pages</h4>
-                <p class="stack-desc">Pages host the Manumit website and the browser build of Split Task.</p>
+                <p class="stack-desc">Pages host the Manumit website and browser applications.</p>
                 <a class="stack-doc-link" href="https://developers.cloudflare.com/pages/" target="_blank" rel="noopener noreferrer">
                   <span>Pages docs</span>
-                  <span class="stack-arrow" aria-hidden="true">
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
-                  </span>
+                  <span class="stack-arrow" aria-hidden="true">&gt;</span>
                 </a>
               </article>
 
@@ -1550,9 +1504,7 @@
                 <p class="stack-desc">Sends support-ticket confirmation email when you contact Manumit Studio for help.</p>
                 <a class="stack-doc-link" href="https://resend.com/docs" target="_blank" rel="noopener noreferrer">
                   <span>Resend docs</span>
-                  <span class="stack-arrow" aria-hidden="true">
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
-                  </span>
+                  <span class="stack-arrow" aria-hidden="true">&gt;</span>
                 </a>
               </article>
             </div>
@@ -1562,7 +1514,7 @@
           <div class="layer-group" id="group-device">
             <div class="layer-group-meta">
               <h3 class="layer-group-title">On your device</h3>
-              <p class="layer-group-desc">Capacitor packages Split Task for Android. Web Crypto hashes passwords on your device before they reach the API.</p>
+              <p class="layer-group-desc">Capacitor packages our web app for Android. Web Crypto hashes passwords on your device before they reach the API.</p>
             </div>
 
             <div class="stack-grid">
@@ -1571,12 +1523,10 @@
                   <span class="stack-logo" aria-hidden="true">Capacitor</span>
                 </div>
                 <h4 class="stack-name">Capacitor 6</h4>
-                <p class="stack-desc">Wraps the Split Task web app in a native Android shell.</p>
+                <p class="stack-desc">Wraps our web app in a native Android shell.</p>
                 <a class="stack-doc-link" href="https://capacitorjs.com/docs/v6" target="_blank" rel="noopener noreferrer">
                   <span>Capacitor 6 docs</span>
-                  <span class="stack-arrow" aria-hidden="true">
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
-                  </span>
+                  <span class="stack-arrow" aria-hidden="true">&gt;</span>
                 </a>
               </article>
 
@@ -1588,9 +1538,7 @@
                 <p class="stack-desc">Hashes passwords with SHA-256 on your device; plain-text passwords are not sent to the API.</p>
                 <a class="stack-doc-link" href="https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/digest" target="_blank" rel="noopener noreferrer">
                   <span>MDN SubtleCrypto</span>
-                  <span class="stack-arrow" aria-hidden="true">
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
-                  </span>
+                  <span class="stack-arrow" aria-hidden="true">&gt;</span>
                 </a>
               </article>
             </div>
@@ -1609,12 +1557,10 @@
                   <span class="stack-logo" aria-hidden="true">React</span>
                 </div>
                 <h4 class="stack-name">React 18</h4>
-                <p class="stack-desc">Builds the Split Task interface from reusable components.</p>
+                <p class="stack-desc">Builds our interface from reusable components.</p>
                 <a class="stack-doc-link" href="https://react.dev/" target="_blank" rel="noopener noreferrer">
                   <span>React docs</span>
-                  <span class="stack-arrow" aria-hidden="true">
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
-                  </span>
+                  <span class="stack-arrow" aria-hidden="true">&gt;</span>
                 </a>
               </article>
 
@@ -1626,9 +1572,7 @@
                 <p class="stack-desc">Vite compiles the web app for development and release.</p>
                 <a class="stack-doc-link" href="https://vite.dev/guide/" target="_blank" rel="noopener noreferrer">
                   <span>Vite 5 docs</span>
-                  <span class="stack-arrow" aria-hidden="true">
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
-                  </span>
+                  <span class="stack-arrow" aria-hidden="true">&gt;</span>
                 </a>
               </article>
 
@@ -1640,9 +1584,7 @@
                 <p class="stack-desc">ES Modules are the standard JavaScript module format used by the frontend.</p>
                 <a class="stack-doc-link" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules" target="_blank" rel="noopener noreferrer">
                   <span>MDN ES Modules</span>
-                  <span class="stack-arrow" aria-hidden="true">
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
-                  </span>
+                  <span class="stack-arrow" aria-hidden="true">&gt;</span>
                 </a>
               </article>
             </div>
@@ -1654,9 +1596,9 @@
     <footer class="site-footer" id="contact">
       <div class="container">
         <div class="footer-grid">
-          <div><h3 class="footer-heading">Products</h3><ul class="footer-list"><li><a href="/products/split-task/app/">Open Split Task</a></li><li><a href="/products/split-task/">Product details</a></li><li><span class="footer-muted">Syllable — In development</span></li></ul></div>
+          <div><h3 class="footer-heading">Explore</h3><ul class="footer-list"><li><a href="/products/">Open products</a></li><li><a href="/data/">Data and accounts</a></li></ul></div>
           <div><h3 class="footer-heading">Studio</h3><ul class="footer-list"><li><a href="#values">Privacy</a></li><li><a href="#layers">What we build with</a></li><li><a href="mailto:hello@manumit.studio">Contact Cedric</a></li></ul></div>
-          <div><h3 class="footer-heading">Policies and support</h3><ul class="footer-list"><li><a href="/policies/privacy/">Privacy policy</a></li><li><a href="/data/">Data and account details</a></li><li><a href="/policies/eula/">EULA</a></li><li><a href="/help/">Help center</a></li></ul></div>
+          <div><h3 class="footer-heading">Policies and support</h3><ul class="footer-list"><li><a href="/policies/">All policies</a></li><li><a href="/policies/privacy/">Privacy policy</a></li><li><a href="/policies/eula/">EULA</a></li><li><a href="/data/">Data and account details</a></li><li><a href="/help/">Help center</a></li></ul></div>
         </div>
         <div class="footer-bottom"><span>© 2026 Manumit Studio. Independent software by Cedric.</span></div>
       </div>
@@ -1664,14 +1606,17 @@
   </div>
 
   <div class="help-widget" id="helpWidget">
-    <div class="help-panel glass-chrome" id="helpPanel" role="dialog" aria-label="Support and policies">
+    <div class="help-panel glass-chrome" id="helpPanel" role="dialog" aria-label="Help and policies">
       <div class="help-panel-header">
-        <h2 class="help-panel-title">How can we help?</h2>
+        <h2 class="help-panel-title">Help and policies</h2>
         <button type="button" class="help-close" id="helpClose" aria-label="Close help menu">Close</button>
       </div>
-      <a class="help-option" href="mailto:hello@manumit.studio"><span>Email Cedric</span></a>
-      <a class="help-option" href="/help/"><span>Submit a ticket</span></a>
-      <a class="help-option" href="/policies/privacy/" id="helpPrivacyLink"><span>Privacy policy</span></a>
+      <a class="help-option" href="/help/"><span>Help center</span><span aria-hidden="true">&gt;</span></a>
+      <a class="help-option" href="mailto:hello@manumit.studio"><span>Contact Cedric</span><span aria-hidden="true">&gt;</span></a>
+      <a class="help-option" href="/policies/"><span>All policies</span><span aria-hidden="true">&gt;</span></a>
+      <a class="help-option" href="/policies/privacy/"><span>Privacy policy</span><span aria-hidden="true">&gt;</span></a>
+      <a class="help-option" href="/policies/eula/"><span>End user license agreement</span><span aria-hidden="true">&gt;</span></a>
+      <a class="help-option" href="/data/"><span>Data and account details</span><span aria-hidden="true">&gt;</span></a>
     </div>
     <button type="button" class="help-trigger glass-chrome" id="helpTrigger" aria-expanded="false" aria-controls="helpPanel">Need help?</button>
   </div>
