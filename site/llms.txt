@@ -1,7 +1,7 @@
 # Manumit
 
 > Independent software studio building completely free, privacy-first apps.
-> Name means "to set free" — freeing users from paywalls, ads, and tracking.
+> Name means "to set free" — freeing users from paywalls and unwanted tracking, with any ads optional.
 
 ## Who we are
 
@@ -14,7 +14,7 @@
 ## What we do
 
 - Free Software Development: every app completely unlocked, $0 forever
-- Privacy-First App Design: zero tracking, no ads, no paywalls, deletable anytime
+- Privacy-First App Design: optional ads, no paywalls, and deletable anytime
 - Encrypted Cloud Sync: optional, end-to-end encrypted, works offline-first
 - Productivity Apps: task management, planning, focus tools
 - User Interface Design: clean, human-reviewed, accessible
@@ -42,3 +42,4 @@
 ## Tech
 
 Cloudflare Pages + Workers + D1, offline-first, content-hashed static shell.
+
