@@ -94,3 +94,29 @@
 .prod-redesign .get-grid .pol-card-icon, .prod-redesign .product-card-heading .pol-card-icon { color: #d5eafa; }
 .prod-redesign .pol-card-icon, .prod-redesign .feat-icon { background: rgba(26,47,67,.72); border-color: rgba(208,230,247,.24); }
 .prod-redesign .feat-card.prod-card--blue .feat-icon { color: #e3f2fc; }
+
+/* Match the earlier compact, single-line help panel. */
+.help-widget .help-panel {
+  position: static; display: none; flex-direction: column; gap: 10px;
+  width: 332px; max-width: calc(100vw - 32px); max-height: min(640px,calc(100vh - 120px));
+  overflow-y: auto; padding: 18px; border-radius: 22px;
+}
+.help-widget.is-open .help-panel { display: flex; }
+.help-widget .help-panel-header {
+  display: flex; flex-direction: row; align-items: center; justify-content: space-between;
+  gap: 12px; margin: 0; padding: 2px 4px 10px; border-bottom: 1px solid rgba(255,255,255,.16);
+}
+.help-widget .help-panel-header .help-panel-title { margin: 0; color: #fff; font-size: 17px; font-weight: 600; }
+.help-widget .help-close {
+  width: auto; height: 30px; min-width: 30px; padding: 0 4px; border: 0; border-radius: 8px;
+  color: #e6edf2; background: transparent; font: inherit; font-size: 13px;
+}
+.help-widget .help-close:hover { color: #fff; background: rgba(255,255,255,.12); }
+.help-widget .help-option {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  width: 100%; padding: 11px 12px; border-radius: 14px;
+  background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12);
+  color: #f7f9fb; font-size: 14.5px; font-weight: 500;
+}
+.help-widget .help-option:hover { color: #fff; background: rgba(255,255,255,.14); border-color: rgba(255,255,255,.3); }
+.help-widget .help-option-arrow { margin-left: auto; color: #fff; font-size: 17px; }
