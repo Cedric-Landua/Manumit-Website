@@ -1359,6 +1359,56 @@
     .studio-card-btn { align-self:flex-start; }
 
 
+/* Transparent implementation layers */
+    .mm-layers { padding-top:clamp(34px,6vw,72px); padding-bottom:clamp(100px,13vw,170px); }
+    .layer-heading { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(280px,.9fr); gap:clamp(30px,7vw,100px); align-items:end; margin-bottom:clamp(44px,7vw,84px); }
+    .layer-heading h2 { font-size:clamp(44px,7.6vw,92px); line-height:.94; letter-spacing:-.075em; font-weight:400; }
+    .layer-heading h2 span { color:#f4b544; }
+    .layer-heading > div { max-width:460px; padding-bottom:6px; }
+    .layer-heading > div > p:first-child { color:#e1e1e1; font-size:clamp(17px,2vw,21px); line-height:1.5; }
+    .layer-policy-links { margin-top:14px; color:#999; font-size:13px; line-height:1.8; }
+    .layer-policy-links a { color:#f0c36f; border-bottom:1px solid rgba(240,195,111,.4); }
+    .layer-group { position:relative; padding-left:28px; margin-top:34px; }
+    .layer-group::before { content:""; position:absolute; left:5px; top:6px; bottom:4px; width:1px; background:linear-gradient(#f4b544,rgba(255,255,255,.1)); }
+    .layer-intro { display:flex; align-items:baseline; flex-wrap:wrap; gap:8px 16px; margin:0 0 16px; }
+    .layer-intro strong { color:#f3f3f3; font:500 14px/1.5 Inter,sans-serif; }
+    .layer-intro span { color:#999; font-size:13px; line-height:1.55; }
+    .layer-cards { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+    .layer-cards--three { grid-template-columns:repeat(3,minmax(0,1fr)); }
+    .layer-card { --layer-tint:rgba(255,255,255,.055); --layer-edge:rgba(255,255,255,.17); position:relative; min-width:0; padding:clamp(20px,3vw,32px); border:1px solid var(--layer-edge); border-radius:17px; background:linear-gradient(135deg,var(--layer-tint),rgba(255,255,255,.025)); box-shadow:0 18px 48px rgba(0,0,0,.16),inset 0 1px 0 rgba(255,255,255,.13); backdrop-filter:blur(20px) saturate(135%); -webkit-backdrop-filter:blur(20px) saturate(135%); transition:border-color .2s ease,transform .2s ease,background .2s ease; }
+    .layer-card:hover { border-color:rgba(255,255,255,.34); transform:translateY(-2px); background:linear-gradient(135deg,rgba(255,255,255,.11),rgba(255,255,255,.035)); }
+    .layer-card h3 { margin:0 0 12px; font-size:clamp(20px,2.5vw,27px); font-weight:500; letter-spacing:-.04em; }
+    .layer-card h3 a { color:#f6f6f6; }
+    .layer-card h3 a span { color:#f4b544; font-size:.65em; margin-left:5px; }
+    .layer-card p { min-height:48px; margin:0 0 20px; max-width:45ch; color:#b7b7b7; font-size:14px; line-height:1.65; }
+    .layer-card ul { display:flex; flex-wrap:wrap; gap:8px; list-style:none; margin:0; padding:0; }
+    .layer-card li a { display:inline-flex; align-items:center; padding:7px 10px; border:1px solid rgba(255,255,255,.16); border-radius:9px; background:rgba(255,255,255,.055); color:#dedede; font-size:11px; line-height:1.2; transition:background .15s ease,border-color .15s ease; }
+    .layer-card li a:hover { background:rgba(255,255,255,.13); border-color:rgba(255,255,255,.33); }
+    .layer-card--cloud { --layer-tint:rgba(243,128,32,.12); --layer-edge:rgba(243,128,32,.28); }
+    .layer-card--resend { --layer-tint:rgba(230,230,240,.065); }
+    .layer-card--capacitor { --layer-tint:rgba(17,158,255,.1); --layer-edge:rgba(17,158,255,.25); }
+    .layer-card--crypto { --layer-tint:rgba(50,133,193,.09); --layer-edge:rgba(50,133,193,.23); }
+    .layer-card--react { --layer-tint:rgba(97,218,251,.085); --layer-edge:rgba(97,218,251,.23); }
+    .layer-card--vite { --layer-tint:rgba(100,108,255,.09); --layer-edge:rgba(130,136,255,.24); }
+    .layer-card--modules { --layer-tint:rgba(255,255,255,.05); }
+    @media(max-width:900px) {
+      .layer-heading { grid-template-columns:1fr; gap:22px; }
+      .layer-cards--three { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    }
+    @media(max-width:600px) {
+      .layer-heading { gap:18px; }
+      .layer-heading h2 { font-size:clamp(42px,13vw,64px); }
+      .layer-group { padding-left:18px; }
+      .layer-cards,.layer-cards--three { grid-template-columns:1fr; }
+      .layer-card p { min-height:0; }
+      .layer-intro { display:block; }
+      .layer-intro span { display:block; margin-top:4px; }
+    }
+    @media(prefers-reduced-motion:reduce) {
+      .layer-card { transition:none; }
+      .layer-card:hover { transform:none; }
+    }
+
 </style>
   <script type="application/ld+json">
   {"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"Manumit","url":"https://manumit.studio/","description":"Local-first software for everyday work."},{"@type":"Organization","name":"Manumit","url":"https://manumit.studio/","email":"hello@manumit.studio","makesOffer":[{"@type":"Offer","name":"Split Task","price":"0","priceCurrency":"USD","url":"https://manumit.studio/products/split-task/"},{"@type":"Offer","name":"Syllable","price":"0","priceCurrency":"USD","url":"https://manumit.studio/products/syllable/"}]}]}
@@ -1414,38 +1464,96 @@
       <p class="statement-text">Your information should be understandable, manageable, and yours to control.</p>
     </section>
 
-    <section class="stack-section" id="stack" aria-labelledby="stack-title">
-      <div class="stack-heading">
-        <h2 id="stack-title">A clear view of what runs where.</h2>
-        <p>Local use stays local. If you choose account sync, here is the path your data takes.</p>
+    <section class="stack-section mm-layers" id="stack" aria-labelledby="stack-title">
+      <div class="layer-heading">
+        <h2 id="stack-title">Every layer,<br><span>in the open.</span></h2>
+        <div>
+          <p>What runs the backend, what ships to your device, and what you touch.</p>
+          <p class="layer-policy-links">Read the <a href="/policies/privacy/">privacy policy</a>, <a href="/data/">data and account details</a>, and <a href="/policies/eula/">EULA</a>.</p>
+        </div>
       </div>
-      <div class="stack-flow" aria-label="Manumit service architecture">
-        <article class="stack-card stack-device">
-          <span class="stack-step">01</span>
-          <h3>Your device</h3>
-          <p>Guest app content lives in local storage on your device or browser.</p>
-          <span class="stack-tag">LOCAL STORAGE</span>
-        </article>
-        <span class="stack-connector" aria-hidden="true">→</span>
-        <article class="stack-card stack-api">
-          <span class="stack-step">02</span>
-          <h3>Cloudflare Workers</h3>
-          <p>The API handles account and sync requests over HTTPS/TLS.</p>
-          <span class="stack-tag">API</span>
-        </article>
-        <span class="stack-connector" aria-hidden="true">→</span>
-        <article class="stack-card stack-db">
-          <span class="stack-step">03</span>
-          <h3>Cloudflare D1</h3>
-          <p>Stores account information and app data you choose to sync. Support tickets are stored separately.</p>
-          <span class="stack-tag">DATABASE</span>
-        </article>
-      </div>
-      <div class="stack-foot">
-        <span>Website hosted on Cloudflare Pages</span>
-        <a href="/data/">Data storage &amp; account deletion <span aria-hidden="true">↗</span></a>
-        <a href="/policies/privacy/">Full privacy policy <span aria-hidden="true">↗</span></a>
-      </div>
+
+      <section class="layer-group" aria-labelledby="layer-backend">
+        <div class="layer-intro">
+          <strong id="layer-backend">01 · The backend</strong>
+          <span>Manumit code on Cloudflare’s servers: API and data. Resend delivers support ticket confirmation emails.</span>
+        </div>
+        <div class="layer-cards">
+          <article class="layer-card layer-card--cloud">
+            <h3><a href="https://www.cloudflare.com/" target="_blank" rel="noopener noreferrer">Cloudflare <span aria-hidden="true">↗</span></a></h3>
+            <p>Workers serve the API; D1 stores the database; Pages host the website.</p>
+            <ul>
+              <li><a href="https://developers.cloudflare.com/workers/" target="_blank" rel="noopener noreferrer">Workers</a></li>
+              <li><a href="https://developers.cloudflare.com/d1/" target="_blank" rel="noopener noreferrer">D1</a></li>
+              <li><a href="https://pages.cloudflare.com/" target="_blank" rel="noopener noreferrer">Pages</a></li>
+            </ul>
+          </article>
+          <article class="layer-card layer-card--resend">
+            <h3><a href="https://resend.com/" target="_blank" rel="noopener noreferrer">Resend <span aria-hidden="true">↗</span></a></h3>
+            <p>Sends the confirmation email when a support ticket arrives.</p>
+            <ul>
+              <li><a href="https://resend.com/docs/api-reference/introduction" target="_blank" rel="noopener noreferrer">Email API</a></li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="layer-group" aria-labelledby="layer-device">
+        <div class="layer-intro">
+          <strong id="layer-device">02 · On your device</strong>
+          <span>What ships with the app: a native shell and on-device password hashing.</span>
+        </div>
+        <div class="layer-cards">
+          <article class="layer-card layer-card--capacitor">
+            <h3><a href="https://capacitorjs.com/" target="_blank" rel="noopener noreferrer">Capacitor <span aria-hidden="true">↗</span></a></h3>
+            <p>Wraps the web build in a native shell so the apps can run on Android.</p>
+            <ul>
+              <li><a href="https://capacitorjs.com/docs" target="_blank" rel="noopener noreferrer">Capacitor 6 · Split Task</a></li>
+              <li><a href="https://capacitorjs.com/docs" target="_blank" rel="noopener noreferrer">Capacitor 8 · Syllable</a></li>
+              <li><a href="https://developer.android.com/" target="_blank" rel="noopener noreferrer">Android</a></li>
+            </ul>
+          </article>
+          <article class="layer-card layer-card--crypto">
+            <h3><a href="https://www.w3.org/TR/WebCryptoAPI/" target="_blank" rel="noopener noreferrer">Web Crypto <span aria-hidden="true">↗</span></a></h3>
+            <p>Hashes passwords with SHA-256 on your device; plain-text passwords are not sent to the API.</p>
+            <ul>
+              <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/digest" target="_blank" rel="noopener noreferrer">SHA-256</a></li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="layer-group" aria-labelledby="layer-interface">
+        <div class="layer-intro">
+          <strong id="layer-interface">03 · What you touch</strong>
+          <span>The interface, and the tools used to build it.</span>
+        </div>
+        <div class="layer-cards layer-cards--three">
+          <article class="layer-card layer-card--react">
+            <h3><a href="https://react.dev/" target="_blank" rel="noopener noreferrer">React <span aria-hidden="true">↗</span></a></h3>
+            <p>Builds the app interface from reusable components.</p>
+            <ul>
+              <li><a href="https://react.dev/" target="_blank" rel="noopener noreferrer">React 18</a></li>
+              <li><a href="https://react.dev/reference/react/hooks" target="_blank" rel="noopener noreferrer">Hooks</a></li>
+            </ul>
+          </article>
+          <article class="layer-card layer-card--vite">
+            <h3><a href="https://vite.dev/" target="_blank" rel="noopener noreferrer">Vite <span aria-hidden="true">↗</span></a></h3>
+            <p>Builds the web apps for development and release.</p>
+            <ul>
+              <li><a href="https://vite.dev/" target="_blank" rel="noopener noreferrer">Vite 5 · Split Task</a></li>
+              <li><a href="https://vite.dev/" target="_blank" rel="noopener noreferrer">Vite 8 · Syllable</a></li>
+            </ul>
+          </article>
+          <article class="layer-card layer-card--modules">
+            <h3><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules" target="_blank" rel="noopener noreferrer">ES Modules <span aria-hidden="true">↗</span></a></h3>
+            <p>JavaScript’s built-in import and export system keeps code organized into modules.</p>
+            <ul>
+              <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules" target="_blank" rel="noopener noreferrer">JavaScript modules</a></li>
+            </ul>
+          </article>
+        </div>
+      </section>
     </section>
 
     <section class="apps-heading-wrap" id="apps">
