@@ -26,6 +26,7 @@
       --warm-light: #e6cfa3;
       --brass: #c9a86a;
       --slate-light: #7c97aa;
+      --brand-indigo: #344271;
       --glass-border: rgba(255, 255, 255, 0.24);
       --glass-border-strong: rgba(255, 255, 255, 0.38);
       --glass-rim: rgba(255, 255, 255, 0.48);
@@ -133,6 +134,18 @@
         rgba(92, 118, 138, 0.09) 46%,
         rgba(6, 6, 8, 0) 72%
       );
+    }
+
+    .tonal-indigo-wash {
+      position:absolute;
+      top:4vh;
+      right:-18vw;
+      width:min(76vw, 980px);
+      height:min(62vw, 720px);
+      border-radius:50%;
+      background:radial-gradient(ellipse at center, var(--brand-indigo) 0%, transparent 72%);
+      filter:blur(34px);
+      opacity:.28;
     }
 
     .tonal-horizon-band {
@@ -1360,8 +1373,7 @@
     #group-touch .stack-card:nth-child(2) .stack-logo { color:#c1a7ff; }
     #group-touch .stack-card:nth-child(3) .stack-logo { color:#d6d1c6; }
     .help-widget { z-index:80; }
-    :root { --brand-indigo:#344271; }
-    .stack-logo { background:linear-gradient(145deg,rgba(52,66,113,.46),rgba(255,255,255,.11)); border-color:color-mix(in srgb,var(--brand-indigo) 70%,white); box-shadow:inset 0 0 0 1px var(--brand-indigo),inset 0 1px 0 rgba(255,255,255,.32),0 8px 22px rgba(7,10,24,.24); }
+    .stack-logo { background:linear-gradient(145deg,rgba(255,255,255,.18),rgba(255,255,255,.06)); border-color:rgba(255,255,255,.24); box-shadow:inset 0 1px 0 rgba(255,255,255,.36),0 8px 22px rgba(7,10,24,.24); }
     .provider-mark { display:block; width:31px; height:31px; overflow:visible; }
     .stack-card:nth-child(-n+3) .stack-logo { color:#f38020; }
     .stack-card:nth-child(4) .stack-logo { color:#fff; }
@@ -1424,6 +1436,7 @@
   <!-- Luminous Tonal Forms behind Glazed Glass -->
   <div class="ambient-stage" aria-hidden="true">
     <div class="tonal-horizon-band"></div>
+    <div class="tonal-indigo-wash"></div>
     <div class="tonal-form tonal-hero-arc"></div>
     <div class="tonal-form tonal-mid-left"></div>
     <div class="tonal-form tonal-mid-right"></div>
