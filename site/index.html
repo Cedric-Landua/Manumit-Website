@@ -1352,7 +1352,7 @@
     .help-panel-title { font-size:20px; font-weight:600; color:var(--ink); }
     .help-close { color:var(--ink-secondary); }
     .footer-heading { font-size:16px; font-weight:600; letter-spacing:0; text-transform:none; }
-    .stack-logo { width:auto; min-width:46px; padding:0 10px; font:700 11px/1 var(--font-sans); letter-spacing:-.02em; white-space:nowrap; }
+    .stack-logo { width:48px; height:48px; padding:0; }
     .stack-card:nth-child(-n+3) .stack-logo { color:#f5a052; }
     .stack-card:nth-child(4) .stack-logo { color:#f6f4ef; }
     #group-device .stack-logo { color:#84b8ff; }
@@ -1360,6 +1360,16 @@
     #group-touch .stack-card:nth-child(2) .stack-logo { color:#c1a7ff; }
     #group-touch .stack-card:nth-child(3) .stack-logo { color:#d6d1c6; }
     .help-widget { z-index:80; }
+    :root { --brand-indigo:#344271; }
+    .stack-logo { background:linear-gradient(145deg,rgba(52,66,113,.46),rgba(255,255,255,.11)); border-color:color-mix(in srgb,var(--brand-indigo) 70%,white); box-shadow:inset 0 0 0 1px var(--brand-indigo),inset 0 1px 0 rgba(255,255,255,.32),0 8px 22px rgba(7,10,24,.24); }
+    .provider-mark { display:block; width:31px; height:31px; overflow:visible; }
+    .stack-card:nth-child(-n+3) .stack-logo { color:#f38020; }
+    .stack-card:nth-child(4) .stack-logo { color:#fff; }
+    #group-device .stack-card:first-child .stack-logo { color:#6da8ff; }
+    #group-device .stack-card:nth-child(2) .stack-logo { color:#e6cfa3; }
+    #group-touch .stack-card:first-child .stack-logo { color:#61dafb; }
+    #group-touch .stack-card:nth-child(2) .stack-logo { color:#bd93f9; }
+    #group-touch .stack-card:nth-child(3) .stack-logo { color:#f0db4f; }
     .product-actions { display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
     .showcase-figure { margin:0; min-width:0; }
     .showcase-figure img { display:block; width:100%; height:auto; border:1px solid rgba(255,255,255,.16); border-radius:14px; }
@@ -1456,54 +1466,54 @@
           <div class="layer-group" id="group-backend">
             <div class="layer-group-meta">
               <h3 class="layer-group-title">The backend</h3>
-              <p class="layer-group-desc">Cloudflare serves the website and API. Account details and synced planner data are stored when you choose account sync; Resend sends support-ticket confirmation emails.</p>
+              <p class="layer-group-desc">The backend serves this site and API. Account details and synced planner data are stored when you choose account sync; support-ticket confirmations are sent by email.</p>
             </div>
 
             <div class="stack-grid">
               <article class="stack-card glass-surface">
                 <div class="stack-head">
-                  <span class="stack-logo" aria-hidden="true">Cloudflare</span>
+                  <span class="stack-logo"><svg class="provider-mark" viewBox="0 0 24 24" role="img" aria-label="Cloudflare"><path fill="currentColor" d="M16.509 16.845c.147-.507.09-.971-.155-1.316c-.225-.316-.605-.499-1.062-.52l-8.66-.113a.16.16 0 0 1-.133-.07a.2.2 0 0 1-.02-.156a.24.24 0 0 1 .203-.156l8.736-.113c1.035-.049 2.16-.886 2.554-1.913l.499-1.302a.27.27 0 0 0 .014-.168a5.689 5.689 0 0 0-10.937-.584a2.58 2.58 0 0 0-1.794-.498a2.56 2.56 0 0 0-2.223 3.18A3.634 3.634 0 0 0 0 16.751q.002.264.035.527a.174.174 0 0 0 .17.148h15.98a.22.22 0 0 0 .204-.155zm2.757-5.564c-.077 0-.161 0-.239.011c-.056 0-.105.042-.127.098l-.337 1.174c-.148.507-.092.971.154 1.317c.225.316.605.498 1.062.52l1.844.113c.056 0 .105.026.133.07a.2.2 0 0 1 .021.156a.24.24 0 0 1-.204.156l-1.92.112c-1.042.049-2.159.887-2.553 1.914l-.141.358c-.028.072.021.142.099.142h6.597a.174.174 0 0 0 .17-.126a5 5 0 0 0 .175-1.28a4.74 4.74 0 0 0-4.734-4.727"/></svg></span>
                 </div>
-                <h4 class="stack-name">Cloudflare Workers</h4>
+                <h4 class="stack-name">Workers API</h4>
                 <p class="stack-desc">Workers serve the API for account and optional sync requests.</p>
                 <a class="stack-doc-link" href="https://developers.cloudflare.com/workers/" target="_blank" rel="noopener noreferrer">
-                  <span>Workers docs</span>
+                  <span>Documentation</span>
                   <span class="stack-arrow" aria-hidden="true">&gt;</span>
                 </a>
               </article>
 
               <article class="stack-card glass-surface">
                 <div class="stack-head">
-                  <span class="stack-logo" aria-hidden="true">Cloudflare</span>
+                  <span class="stack-logo"><svg class="provider-mark" viewBox="0 0 24 24" role="img" aria-label="Cloudflare"><path fill="currentColor" d="M16.509 16.845c.147-.507.09-.971-.155-1.316c-.225-.316-.605-.499-1.062-.52l-8.66-.113a.16.16 0 0 1-.133-.07a.2.2 0 0 1-.02-.156a.24.24 0 0 1 .203-.156l8.736-.113c1.035-.049 2.16-.886 2.554-1.913l.499-1.302a.27.27 0 0 0 .014-.168a5.689 5.689 0 0 0-10.937-.584a2.58 2.58 0 0 0-1.794-.498a2.56 2.56 0 0 0-2.223 3.18A3.634 3.634 0 0 0 0 16.751q.002.264.035.527a.174.174 0 0 0 .17.148h15.98a.22.22 0 0 0 .204-.155zm2.757-5.564c-.077 0-.161 0-.239.011c-.056 0-.105.042-.127.098l-.337 1.174c-.148.507-.092.971.154 1.317c.225.316.605.498 1.062.52l1.844.113c.056 0 .105.026.133.07a.2.2 0 0 1 .021.156a.24.24 0 0 1-.204.156l-1.92.112c-1.042.049-2.159.887-2.553 1.914l-.141.358c-.028.072.021.142.099.142h6.597a.174.174 0 0 0 .17-.126a5 5 0 0 0 .175-1.28a4.74 4.74 0 0 0-4.734-4.727"/></svg></span>
                 </div>
-                <h4 class="stack-name">Cloudflare D1</h4>
+                <h4 class="stack-name">D1 database</h4>
                 <p class="stack-desc">D1 stores account details and synced planner records when you use account sync.</p>
                 <a class="stack-doc-link" href="https://developers.cloudflare.com/d1/" target="_blank" rel="noopener noreferrer">
-                  <span>D1 docs</span>
+                  <span>Documentation</span>
                   <span class="stack-arrow" aria-hidden="true">&gt;</span>
                 </a>
               </article>
 
               <article class="stack-card glass-surface">
                 <div class="stack-head">
-                  <span class="stack-logo" aria-hidden="true">Cloudflare</span>
+                  <span class="stack-logo"><svg class="provider-mark" viewBox="0 0 24 24" role="img" aria-label="Cloudflare"><path fill="currentColor" d="M16.509 16.845c.147-.507.09-.971-.155-1.316c-.225-.316-.605-.499-1.062-.52l-8.66-.113a.16.16 0 0 1-.133-.07a.2.2 0 0 1-.02-.156a.24.24 0 0 1 .203-.156l8.736-.113c1.035-.049 2.16-.886 2.554-1.913l.499-1.302a.27.27 0 0 0 .014-.168a5.689 5.689 0 0 0-10.937-.584a2.58 2.58 0 0 0-1.794-.498a2.56 2.56 0 0 0-2.223 3.18A3.634 3.634 0 0 0 0 16.751q.002.264.035.527a.174.174 0 0 0 .17.148h15.98a.22.22 0 0 0 .204-.155zm2.757-5.564c-.077 0-.161 0-.239.011c-.056 0-.105.042-.127.098l-.337 1.174c-.148.507-.092.971.154 1.317c.225.316.605.498 1.062.52l1.844.113c.056 0 .105.026.133.07a.2.2 0 0 1 .021.156a.24.24 0 0 1-.204.156l-1.92.112c-1.042.049-2.159.887-2.553 1.914l-.141.358c-.028.072.021.142.099.142h6.597a.174.174 0 0 0 .17-.126a5 5 0 0 0 .175-1.28a4.74 4.74 0 0 0-4.734-4.727"/></svg></span>
                 </div>
-                <h4 class="stack-name">Cloudflare Pages</h4>
+                <h4 class="stack-name">Pages hosting</h4>
                 <p class="stack-desc">Pages host the Manumit website and browser applications.</p>
                 <a class="stack-doc-link" href="https://developers.cloudflare.com/pages/" target="_blank" rel="noopener noreferrer">
-                  <span>Pages docs</span>
+                  <span>Documentation</span>
                   <span class="stack-arrow" aria-hidden="true">&gt;</span>
                 </a>
               </article>
 
               <article class="stack-card glass-surface">
                 <div class="stack-head">
-                  <span class="stack-logo" aria-hidden="true">Resend</span>
+                  <span class="stack-logo"><svg class="provider-mark" viewBox="0 0 24 24" role="img" aria-label="Resend"><path fill="currentColor" d="M14.679 0c4.648 0 7.413 2.765 7.413 6.434s-2.765 6.434-7.413 6.434H12.33L24 24h-8.245l-8.88-8.44c-.636-.588-.93-1.273-.93-1.86c0-.831.587-1.565 1.713-1.883l4.574-1.224c1.737-.465 2.936-1.81 2.936-3.572c0-2.153-1.761-3.4-3.939-3.4H0V0z"/></svg></span>
                 </div>
-                <h4 class="stack-name">Resend</h4>
-                <p class="stack-desc">Sends support-ticket confirmation email when you contact Manumit Studio for help.</p>
+                <h4 class="stack-name">Email delivery</h4>
+                <p class="stack-desc">Sends a confirmation email when you submit a support ticket.</p>
                 <a class="stack-doc-link" href="https://resend.com/docs" target="_blank" rel="noopener noreferrer">
-                  <span>Resend docs</span>
+                  <span>Documentation</span>
                   <span class="stack-arrow" aria-hidden="true">&gt;</span>
                 </a>
               </article>
@@ -1514,30 +1524,30 @@
           <div class="layer-group" id="group-device">
             <div class="layer-group-meta">
               <h3 class="layer-group-title">On your device</h3>
-              <p class="layer-group-desc">Capacitor packages our web app for Android. Web Crypto hashes passwords on your device before they reach the API.</p>
+              <p class="layer-group-desc">The Android app runs in a native shell. Passwords are hashed on your device before they reach the API.</p>
             </div>
 
             <div class="stack-grid">
               <article class="stack-card glass-surface">
                 <div class="stack-head">
-                  <span class="stack-logo" aria-hidden="true">Capacitor</span>
+                  <span class="stack-logo"><svg class="provider-mark" viewBox="0 0 24 24" role="img" aria-label="Capacitor"><path fill="currentColor" d="m24 3.7l-5.766 5.766l5.725 5.736l-3.713 3.712L5.073 3.742L8.786.03l5.736 5.726L20.284 0zM.029 8.785l3.713-3.713l15.173 15.173l-3.713 3.714l-5.732-5.726L3.7 24L0 20.285l5.754-5.764z"/></svg></span>
                 </div>
-                <h4 class="stack-name">Capacitor 6</h4>
+                <h4 class="stack-name">Android app shell</h4>
                 <p class="stack-desc">Wraps our web app in a native Android shell.</p>
                 <a class="stack-doc-link" href="https://capacitorjs.com/docs/v6" target="_blank" rel="noopener noreferrer">
-                  <span>Capacitor 6 docs</span>
+                  <span>Documentation</span>
                   <span class="stack-arrow" aria-hidden="true">&gt;</span>
                 </a>
               </article>
 
               <article class="stack-card glass-surface">
                 <div class="stack-head">
-                  <span class="stack-logo" aria-hidden="true">Web Crypto</span>
+                  <span class="stack-logo"><svg class="provider-mark" viewBox="0 0 24 24" role="img" aria-label="Web Crypto"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M7 10V7a5 5 0 0 1 10 0v3"/><rect x="4" y="10" width="16" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="15" r="1.2" fill="currentColor"/><path d="M12 16.5v1.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
                 </div>
                 <h4 class="stack-name">Web Crypto SHA-256</h4>
                 <p class="stack-desc">Hashes passwords with SHA-256 on your device; plain-text passwords are not sent to the API.</p>
                 <a class="stack-doc-link" href="https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/digest" target="_blank" rel="noopener noreferrer">
-                  <span>MDN SubtleCrypto</span>
+                  <span>Documentation</span>
                   <span class="stack-arrow" aria-hidden="true">&gt;</span>
                 </a>
               </article>
@@ -1548,42 +1558,42 @@
           <div class="layer-group" id="group-touch">
             <div class="layer-group-meta">
               <h3 class="layer-group-title">What you touch</h3>
-              <p class="layer-group-desc">The interface uses React 18. Vite 5 builds the web app with standard ES Modules.</p>
+              <p class="layer-group-desc">The interface is built from reusable components, compiled for the web, and organized with standard ES Modules.</p>
             </div>
 
             <div class="stack-grid">
               <article class="stack-card glass-surface">
                 <div class="stack-head">
-                  <span class="stack-logo" aria-hidden="true">React</span>
+                  <span class="stack-logo"><svg class="provider-mark" viewBox="0 0 24 24" role="img" aria-label="React"><g fill="none" stroke="currentColor" stroke-width="1.15"><ellipse cx="12" cy="12" rx="10" ry="3.8"/><ellipse cx="12" cy="12" rx="10" ry="3.8" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="3.8" transform="rotate(120 12 12)"/></g><circle cx="12" cy="12" r="1.45" fill="currentColor"/></svg></span>
                 </div>
-                <h4 class="stack-name">React 18</h4>
+                <h4 class="stack-name">Interface framework</h4>
                 <p class="stack-desc">Builds our interface from reusable components.</p>
                 <a class="stack-doc-link" href="https://react.dev/" target="_blank" rel="noopener noreferrer">
-                  <span>React docs</span>
+                  <span>Documentation</span>
                   <span class="stack-arrow" aria-hidden="true">&gt;</span>
                 </a>
               </article>
 
               <article class="stack-card glass-surface">
                 <div class="stack-head">
-                  <span class="stack-logo" aria-hidden="true">Vite</span>
+                  <span class="stack-logo"><svg class="provider-mark provider-mark-vite" viewBox="0 0 24 24" role="img" aria-label="Vite"><defs><linearGradient id="vite-mark-gradient" x1="2" y1="3" x2="21" y2="21" gradientUnits="userSpaceOnUse"><stop stop-color="#8b5cf6"/><stop offset="1" stop-color="#646cff"/></linearGradient></defs><path fill="url(#vite-mark-gradient)" d="M2.2 5.2 21.8 4 12.1 22 2.2 5.2Z"/><path fill="#ffdc5e" d="m14.2 2.6-5 10.1h3.4l-.7 7.1 6.2-11h-3.7l1.3-6.2h-1.5Z"/></svg></span>
                 </div>
-                <h4 class="stack-name">Vite 5</h4>
-                <p class="stack-desc">Vite compiles the web app for development and release.</p>
+                <h4 class="stack-name">Web build</h4>
+                <p class="stack-desc">Compiles the web app for development and release.</p>
                 <a class="stack-doc-link" href="https://vite.dev/guide/" target="_blank" rel="noopener noreferrer">
-                  <span>Vite 5 docs</span>
+                  <span>Documentation</span>
                   <span class="stack-arrow" aria-hidden="true">&gt;</span>
                 </a>
               </article>
 
               <article class="stack-card glass-surface">
                 <div class="stack-head">
-                  <span class="stack-logo" aria-hidden="true">ECMAScript</span>
+                  <span class="stack-logo"><svg class="provider-mark" viewBox="0 0 24 24" role="img" aria-label="ECMAScript modules"><path d="M8 5H6v14h2M16 5h2v14h-2M14 8l-4 4 4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
                 </div>
                 <h4 class="stack-name">ES Modules</h4>
                 <p class="stack-desc">ES Modules are the standard JavaScript module format used by the frontend.</p>
                 <a class="stack-doc-link" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules" target="_blank" rel="noopener noreferrer">
-                  <span>MDN ES Modules</span>
+                  <span>Documentation</span>
                   <span class="stack-arrow" aria-hidden="true">&gt;</span>
                 </a>
               </article>
@@ -1611,13 +1621,10 @@
         <h2 class="help-panel-title">Help and policies</h2>
         <button type="button" class="help-close" id="helpClose" aria-label="Close help menu">Close</button>
       </div>
-      <a class="help-option" href="/help/"><span>Help center</span><span aria-hidden="true">&gt;</span></a>
-      <a class="help-option" href="mailto:hello@manumit.studio"><span>Contact Cedric</span><span aria-hidden="true">&gt;</span></a>
-      <a class="help-option" href="/policies/"><span>All policies</span><span aria-hidden="true">&gt;</span></a>
-      <a class="help-option" href="/policies/privacy/"><span>Privacy policy</span><span aria-hidden="true">&gt;</span></a>
-      <a class="help-option" href="/policies/eula/"><span>End user license agreement</span><span aria-hidden="true">&gt;</span></a>
-      <a class="help-option" href="/data/"><span>Data and account details</span><span aria-hidden="true">&gt;</span></a>
-    </div>
+      <a class="help-option" href="/help/"><span>Tickets</span><span aria-hidden="true">&gt;</span></a>
+      <a class="help-option" href="mailto:hello@manumit.studio"><span>Contact</span><span aria-hidden="true">&gt;</span></a>
+      <a class="help-option" href="/policies/"><span>Policies</span><span aria-hidden="true">&gt;</span></a>
+      <a class="help-option" href="/data/"><span>Data and account</span><span aria-hidden="true">&gt;</span></a></div>
     <button type="button" class="help-trigger glass-chrome" id="helpTrigger" aria-expanded="false" aria-controls="helpPanel">Need help?</button>
   </div>
 
