@@ -120,3 +120,8 @@
 }
 .help-widget .help-option:hover { color: #fff; background: rgba(255,255,255,.14); border-color: rgba(255,255,255,.3); }
 .help-widget .help-option-arrow { margin-left: auto; color: #fff; font-size: 17px; }
+
+/* Keep policy-tab icons as legible as the matching Split Task policy cards. */
+.pol-redesign .pol-card-icon {
+  color: #d5eafa; background: rgba(26,47,67,.72); border-color: rgba(208,230,247,.24);
+}
