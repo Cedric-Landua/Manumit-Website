@@ -1,1675 +1,225 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Small, well-made apps that keep your data on your device and cost nothing.">
-  <meta name="theme-color" content="#070707">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Manumit — Private software for a clearer day</title>
+  <meta name="description" content="Thoughtful, free software for planning your day. Your data stays on your device unless you choose to sync.">
+  <meta name="theme-color" content="#111214">
   <link rel="canonical" href="https://manumit.studio/">
-  <meta property="og:title" content="Manumit — Quality. Private. Free.">
-  <meta property="og:description" content="Small, well-made apps that keep your data on your device and cost nothing.">
+  <meta property="og:title" content="Manumit — Private software for a clearer day">
+  <meta property="og:description" content="Thoughtful, free software for planning your day. Your data stays on your device unless you choose to sync.">
   <meta property="og:image" content="https://manumit.studio/og-home-preview.jpg">
   <meta property="og:url" content="https://manumit.studio/">
   <meta property="og:type" content="website">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <title>Manumit — Quality. Private. Free.</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg-void: #000000;
-      --bg-hero: #070707;
-      --bg-app: #111111;
-      --ink-white: #ffffff;
-      --ink-light: #c8c8c8;
-      --ink-muted: #888888;
-      --ink-dim: #303030;
-      --glass-nav: rgba(36, 36, 36, 0.6);
-      --glass-card: rgba(17, 17, 17, 0.8);
-      --border-nav: #303030;
-      --accent-split: #556cff;
-      --emblem-split: #3039a6;
-      --accent-syllable: #ffac00;
-      --emblem-syllable: #e47d00;
-      --hover-dark: #242424;
-      --hover-light: #f0f0f0;
-    }
-
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      background-color: var(--bg-void);
-      color: var(--ink-white);
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-    }
-
-    body {
-      background-color: var(--bg-void);
-      color: var(--ink-white);
-      overflow-x: hidden;
-      line-height: 1.5;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    /* Hero Section */
-    .hero {
-      position: relative;
-      width: 100%;
-      height: 770px;
-      background-color: var(--bg-hero);
-      overflow: hidden;
-    }
-
-    .hero-bg-wrap {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-    }
-
-    .hero-bg {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center;
-      display: block;
-      opacity: 0;
-      transform: scale(1.04);
-      animation: heroReveal 1200ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
-      will-change: transform, opacity;
-    }
-
-    @keyframes heroReveal {
-      from {
-        opacity: 0;
-        transform: scale(1.04);
-      }
-      to {
-        opacity: 1;
-        transform: scale(1);
-      }
-    }
-
-    /* Navigation Capsule */
-    .nav-capsule {
-      position: absolute;
-      top: 16px;
-      left: 32px;
-      right: 32px;
-      height: 45px;
-      background-color: var(--glass-nav);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid var(--border-nav);
-      border-radius: 30px;
-      padding: 12px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      z-index: 10;
-      opacity: 0;
-      transform: translateY(-8px);
-      animation: navReveal 500ms cubic-bezier(0.16, 1, 0.3, 1) 800ms forwards;
-    }
-
-    @keyframes navReveal {
-      from {
-        opacity: 0;
-        transform: translateY(-8px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    .nav-left, .nav-right {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-    }
-
-    .nav-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 12px;
-      line-height: 16px;
-      font-weight: 400;
-      color: var(--ink-white);
-      transition: color 150ms ease;
-    }
-
-    .nav-link:hover {
-      color: var(--ink-light);
-    }
-
-    .nav-dot {
-      width: 4px;
-      height: 4px;
-      border-radius: 50%;
-      background-color: var(--hover-dark);
-      transition: background-color 180ms ease;
-    }
-
-    .nav-link--home .nav-dot,
-    .nav-link--home:hover .nav-dot {
-      background-color: var(--ink-white);
-    }
-
-    .nav-icon {
-      width: 14px;
-      height: 14px;
-      flex-shrink: 0;
-    }
-
-    /* Hero Title */
-    .hero-title-wrap {
-      position: absolute;
-      left: 32px;
-      top: 50%;
-      transform: translateY(-50%);
-      overflow: hidden;
-      z-index: 5;
-    }
-
-    .hero-title {
-      font-size: 64px;
-      line-height: 69px;
-      font-weight: 400;
-      letter-spacing: -2px;
-      color: var(--ink-white);
-      transform: translateY(100%);
-      animation: titleUncover 800ms cubic-bezier(0.16, 1, 0.3, 1) 400ms forwards;
-    }
-
-    @keyframes titleUncover {
-      from {
-        transform: translateY(100%);
-      }
-      to {
-        transform: translateY(0);
-      }
-    }
-
-    .hero-chevron {
-      position: absolute;
-      right: 32px;
-      bottom: 32px;
-      font-size: 28px;
-      line-height: 1;
-      color: var(--ink-white);
-      z-index: 5;
-      transition: color 150ms ease, transform 200ms ease;
-    }
-
-    .hero-chevron:hover {
-      color: var(--ink-light);
-      transform: translateY(2px);
-    }
-
-    /* Intro */
-    .intro {
-      padding: 190px 32px 220px;
-      display: flex;
-      justify-content: center;
-    }
-
-    .intro-text {
-      width: 260px;
-      font-size: 16px;
-      line-height: 23px;
-      font-weight: 400;
-      color: var(--ink-light);
-      text-align: center;
-    }
-
-    /* Principles Grid */
-    .principles {
-      padding: 0 48px;
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 16px;
-    }
-
-    .principle-card {
-      background-color: var(--glass-card);
-      border-radius: 8px;
-      padding: 32px;
-      min-height: 274px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      opacity: 0;
-      transform: translateY(12px);
-      transition: opacity 600ms cubic-bezier(0.16, 1, 0.3, 1), transform 600ms cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .principle-card.is-visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .principle-title {
-      font-size: 30px;
-      line-height: 36px;
-      font-weight: 500;
-      letter-spacing: -0.5px;
-      color: var(--ink-white);
-    }
-
-    .principle-desc {
-      font-size: 14px;
-      line-height: 21px;
-      font-weight: 400;
-      color: var(--ink-muted);
-      margin-top: 40px;
-    }
-
-    /* Statement */
-    .statement-section {
-      padding: 170px 32px 210px;
-    }
-
-    .statement-text {
-      max-width: 960px;
-      font-size: 38px;
-      line-height: 49px;
-      font-weight: 400;
-      letter-spacing: -0.5px;
-      color: var(--ink-light);
-      opacity: 0;
-      transition: opacity 900ms ease;
-    }
-
-    .statement-text.is-visible {
-      opacity: 1;
-    }
-
-    /* Our Apps Heading */
-    .apps-heading-wrap {
-      padding: 20px 32px 40px;
-    }
-
-    .apps-heading {
-      font-size: 44px;
-      line-height: 51px;
-      font-weight: 400;
-      letter-spacing: -1px;
-      color: var(--ink-white);
-    }
-
-    /* App Bands */
-    .app-band {
-      position: relative;
-      width: 100%;
-      height: 770px;
-      overflow: hidden;
-    }
-
-    .app-band--split {
-      background-color: var(--accent-split);
-    }
-
-    .app-band--syllable {
-      background-color: var(--accent-syllable);
-    }
-
-    .app-copy {
-      position: relative;
-      z-index: 5;
-      padding: 32px;
-      max-width: 680px;
-    }
-
-    .app-header {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .app-emblem {
-      width: 78px;
-      height: 78px;
-      flex-shrink: 0;
-      border-radius: 18px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .app-emblem--split {
-      background-color: var(--emblem-split);
-    }
-
-    .app-emblem--syllable {
-      background-color: var(--emblem-syllable);
-    }
-
-    .app-name {
-      font-size: 80px;
-      line-height: 86px;
-      font-weight: 500;
-      letter-spacing: -2px;
-      color: var(--ink-white);
-      white-space: nowrap;
-    }
-
-    .app-desc {
-      margin-top: 10px;
-      font-size: 14px;
-      line-height: 20px;
-      font-weight: 400;
-      color: var(--ink-white);
-    }
-
-    .pill-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      background-color: var(--bg-void);
-      color: var(--ink-white);
-      font-size: 12px;
-      line-height: 16px;
-      font-weight: 400;
-      padding: 9px 16px;
-      border-radius: 30px;
-      margin-top: 20px;
-      transition: background-color 160ms ease, color 160ms ease;
-    }
-
-    .pill-btn:hover {
-      background-color: var(--hover-dark);
-    }
-
-    .pill-btn:active {
-      background-color: var(--bg-app);
-      transition-duration: 120ms;
-    }
-
-    /* Split Task Illustration */
-    .split-visual {
-      position: absolute;
-      right: 48px;
-      bottom: -20px;
-      width: 760px;
-      height: 540px;
-      pointer-events: none;
-      will-change: transform;
-    }
-
-    .split-visual img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      border-radius: 12px 12px 0 0;
-      display: block;
-    }
-
-    /* Syllable Coded Tablet Device */
-    .syllable-visual {
-      position: absolute;
-      right: 64px;
-      bottom: -36px;
-      width: 620px;
-      height: 460px;
-      pointer-events: none;
-      will-change: transform;
-      perspective: 1200px;
-    }
-
-    .tablet-frame {
-      width: 100%;
-      height: 100%;
-      background-color: #111111;
-      border: 8px solid #1a1a1a;
-      border-radius: 24px;
-      transform: rotateX(8deg) rotateY(-10deg) rotateZ(2deg);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .tablet-screen {
-      flex: 1;
-      background-color: #ffffff;
-      color: #111111;
-      display: flex;
-      flex-direction: column;
-      font-family: 'Inter', sans-serif;
-    }
-
-    .tablet-topbar {
-      height: 44px;
-      padding: 0 20px;
-      border-bottom: 1px solid #eeeeee;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 13px;
-      font-weight: 500;
-    }
-
-    .tablet-controls {
-      display: flex;
-      gap: 8px;
-    }
-
-    .tablet-pill {
-      padding: 4px 10px;
-      border-radius: 12px;
-      background-color: #f4f4f4;
-      font-size: 11px;
-      color: #555555;
-    }
-
-    .tablet-body {
-      flex: 1;
-      display: grid;
-      grid-template-columns: 180px 1fr;
-    }
-
-    .tablet-sidebar {
-      border-right: 1px solid #eeeeee;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .tablet-sidebar-label {
-      font-size: 10px;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      color: #888888;
-      margin-bottom: 4px;
-    }
-
-    .tablet-word-item {
-      font-size: 13px;
-      color: #333333;
-      padding: 6px 8px;
-      border-radius: 6px;
-    }
-
-    .tablet-word-item.is-active {
-      background-color: #fff6e0;
-      color: #e47d00;
-      font-weight: 500;
-    }
-
-    .tablet-main {
-      padding: 16px 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .tablet-main-title {
-      font-size: 14px;
-      font-weight: 500;
-      color: #111111;
-      margin-bottom: 4px;
-    }
-
-    .review-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 10px 12px;
-      border: 1px solid #f0f0f0;
-      border-radius: 8px;
-      font-size: 13px;
-    }
-
-    .review-word {
-      font-weight: 500;
-      color: #111111;
-    }
-
-    .review-pos {
-      font-size: 11px;
-      color: #888888;
-      margin-left: 6px;
-      font-weight: 400;
-    }
-
-    .status-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-    }
-
-    .status-green { background-color: #22c55e; }
-    .status-amber { background-color: #f59e0b; }
-    .status-red { background-color: #ef4444; }
-
-    /* Studio Cards */
-    .studio-cards-section {
-      padding: 160px 32px 0;
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 16px;
-      align-items: start;
-    }
-
-    .studio-card {
-      position: relative;
-      height: 500px;
-      border-radius: 8px;
-      overflow: hidden;
-      background-color: var(--bg-hero);
-      padding: 32px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      will-change: transform;
-    }
-
-    .studio-card--right {
-      margin-top: 120px;
-    }
-
-    .studio-card-bg {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      z-index: 0;
-      transition: transform 250ms ease;
-    }
-
-    .studio-card:hover .studio-card-bg {
-      transform: scale(1.02);
-    }
-
-    .studio-card-scrim {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, rgba(7,7,7,0.75) 0%, rgba(7,7,7,0.25) 60%, rgba(7,7,7,0.6) 100%);
-      z-index: 1;
-    }
-
-    .studio-card-content {
-      position: relative;
-      z-index: 2;
-      max-width: 380px;
-    }
-
-    .studio-card-title {
-      font-size: 24px;
-      line-height: 30px;
-      font-weight: 500;
-      letter-spacing: -0.3px;
-      color: var(--ink-white);
-    }
-
-    .studio-card-copy {
-      margin-top: 20px;
-      font-size: 14px;
-      line-height: 20px;
-      font-weight: 400;
-      color: var(--ink-muted);
-    }
-
-    .studio-card-btn {
-      position: relative;
-      z-index: 2;
-      align-self: flex-start;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      background-color: var(--bg-void);
-      color: var(--ink-white);
-      font-size: 12px;
-      line-height: 16px;
-      font-weight: 400;
-      padding: 9px 16px;
-      border-radius: 30px;
-      transition: background-color 180ms ease, color 180ms ease;
-    }
-
-    .studio-card:hover .studio-card-btn {
-      background-color: var(--ink-white);
-      color: var(--bg-void);
-    }
-
-    /* Contact Section */
-    .contact-section {
-      padding: 210px 32px 230px;
-    }
-
-    .contact-inner {
-      max-width: 420px;
-    }
-
-    .contact-lead {
-      font-size: 24px;
-      line-height: 32px;
-      font-weight: 400;
-      letter-spacing: -0.3px;
-      color: var(--ink-light);
-    }
-
-    .contact-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      margin-top: 18px;
-      background-color: var(--ink-white);
-      color: var(--bg-void);
-      font-size: 14px;
-      line-height: 20px;
-      font-weight: 400;
-      padding: 12px 20px;
-      border-radius: 30px;
-      transition: background-color 160ms ease;
-    }
-
-    .contact-btn:hover {
-      background-color: var(--hover-light);
-    }
-
-    /* Footer */
-    .footer {
-      padding: 0 32px 64px;
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 40px;
-      min-height: 210px;
-    }
-
-    .footer-wordmark {
-      font-size: 190px;
-      line-height: 152px;
-      font-weight: 500;
-      letter-spacing: -10px;
-      color: var(--ink-white);
-      display: inline-block;
-    }
-
-    .footer-info {
-      padding-top: 80px;
-      width: 320px;
-      display: flex;
-      flex-direction: column;
-      gap: 40px;
-    }
-
-    .footer-group-label {
-      font-size: 12px;
-      line-height: 16px;
-      font-weight: 400;
-      color: var(--ink-muted);
-      margin-bottom: 8px;
-    }
-
-    .footer-links {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .footer-link {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 16px;
-      line-height: 22px;
-      font-weight: 400;
-      color: var(--ink-light);
-      width: fit-content;
-    }
-
-    .footer-link::after {
-      content: '';
-      position: absolute;
-      left: 0;
-      bottom: -1px;
-      width: 100%;
-      height: 1px;
-      background-color: var(--ink-light);
-      transform: scaleX(0);
-      transform-origin: left;
-      transition: transform 200ms ease;
-    }
-
-    .footer-link:hover::after {
-      transform: scaleX(1);
-    }
-
-    .footer-icon {
-      width: 12px;
-      height: 12px;
-      flex-shrink: 0;
-    }
-
-    /* Copyright Bar */
-    .copyright-bar {
-      width: 100%;
-      background-color: var(--bg-void);
-      padding: 16px 32px;
-      text-align: center;
-      font-size: 12px;
-      line-height: 16px;
-      font-weight: 400;
-      color: var(--ink-muted);
-    }
-
-    /* Responsive: 900px and below */
-    @media (max-width: 900px) {
-      .hero, .app-band {
-        height: 650px;
-      }
-
-      .hero-title {
-        font-size: 52px;
-        line-height: 58px;
-      }
-
-      .app-name {
-        font-size: 60px;
-        line-height: 66px;
-      }
-
-      .app-emblem {
-        width: 60px;
-        height: 60px;
-        border-radius: 14px;
-      }
-
-      .principle-card {
-        padding: 26px;
-      }
-
-      .principle-title {
-        font-size: 25px;
-        line-height: 31px;
-      }
-
-      .statement-text {
-        font-size: 32px;
-        line-height: 42px;
-      }
-
-      .footer-wordmark {
-        font-size: 150px;
-        line-height: 120px;
-      }
-
-      .split-visual {
-        width: 560px;
-        height: 400px;
-        right: 24px;
-      }
-
-      .syllable-visual {
-        width: 480px;
-        height: 360px;
-        right: 24px;
-      }
-    }
-
-    /* Responsive: 600px and below */
-    @media (max-width: 600px) {
-      .nav-capsule {
-        left: 20px;
-        right: 20px;
-      }
-
-      .hero {
-        height: 560px;
-      }
-
-      .hero-title-wrap {
-        left: 20px;
-      }
-
-      .hero-title {
-        font-size: 46px;
-        line-height: 52px;
-      }
-
-      .hero-chevron {
-        right: 20px;
-        bottom: 20px;
-      }
-
-      .intro {
-        padding: 120px 20px 140px;
-      }
-
-      .principles {
-        padding: 0 20px;
-        grid-template-columns: 1fr;
-      }
-
-      .statement-section {
-        padding: 120px 20px 140px;
-      }
-
-      .apps-heading-wrap {
-        padding: 20px 20px 32px;
-      }
-
-      .app-band {
-        height: 600px;
-      }
-
-      .app-copy {
-        padding: 20px;
-      }
-
-      .app-name {
-        font-size: 44px;
-        line-height: 50px;
-      }
-
-      .app-emblem {
-        width: 48px;
-        height: 48px;
-        border-radius: 12px;
-      }
-
-      .split-visual {
-        width: 100%;
-        height: 300px;
-        right: -25%;
-        bottom: 0;
-      }
-
-      .syllable-visual {
-        width: 380px;
-        height: 280px;
-        right: -25%;
-        bottom: -16px;
-      }
-
-      .studio-cards-section {
-        padding: 100px 20px 0;
-        grid-template-columns: 1fr;
-      }
-
-      .studio-card--right {
-        margin-top: 0;
-      }
-
-      .contact-section {
-        padding: 120px 20px 140px;
-      }
-
-      .footer {
-        padding: 0 20px 48px;
-        grid-template-columns: 1fr;
-      }
-
-      .footer-wordmark {
-        font-size: 140px;
-        line-height: 112px;
-      }
-
-      .footer-info {
-        padding-top: 24px;
-        width: 100%;
-      }
-    }
-
-    /* Reduced Motion */
-    @media (prefers-reduced-motion: reduce) {
-      html {
-        scroll-behavior: auto;
-      }
-
-      .hero-bg,
-      .nav-capsule,
-      .hero-title,
-      .principle-card,
-      .statement-text {
-        animation: none !important;
-        opacity: 1 !important;
-        transform: none !important;
-        transition: none !important;
-      }
-
-      .split-visual,
-      .syllable-visual,
-      .studio-card {
-        transform: none !important;
-      }
-    }
-  /* Manumit homepage refinements */
-    :focus-visible { outline: 2px solid #ffbd55; outline-offset: 4px; }
-    .hero-bg-wrap::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,.75), rgba(0,0,0,.12) 72%), linear-gradient(0deg, rgba(0,0,0,.34), transparent 35%); }
-    .nav-capsule { position: fixed; }
-    .nav-link--home { gap: 9px; font-weight: 500; }
-    .nav-link--home img { border-radius: 5px; object-fit: cover; }
-    .nav-right { gap: clamp(12px, 2.5vw, 30px); }
-    .hero-title-wrap { left: clamp(24px, 8vw, 128px); max-width: 780px; width: calc(100% - 48px); }
-    .hero-kicker, .section-eyebrow, .app-index, .card-kicker, .contact-kicker { color: #f4b544; font: 11px/1.4 'Courier New', monospace; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 20px; }
-    .hero-title { font-size: clamp(54px, 9vw, 112px); line-height: .98; letter-spacing: -.065em; font-weight: 400; }
-    .hero-subtitle { margin-top: 24px; color: #e2e2e2; font-size: clamp(16px, 2vw, 21px); max-width: 36ch; }
-    .hero-cta { display: inline-flex; gap: 20px; align-items: center; margin-top: 28px; border-bottom: 1px solid #f4b544; padding: 0 0 9px; font-size: 14px; }
-    .hero-cta span { color: #f4b544; }
-    .hero-chevron { font-size: 20px; }
-    .intro-text { width: min(760px, 90vw); font-size: clamp(19px, 3vw, 28px); line-height: 1.45; color: #e5e5e5; }
-    .principles { gap: 2px; padding-inline: clamp(20px, 7vw, 110px); }
-    .principle-card { min-height: 245px; padding: clamp(22px, 4vw, 44px); border: 1px solid #272727; background: #101010; border-radius: 2px; }
-    .principle-title { font-size: clamp(23px, 3vw, 34px); letter-spacing: -.035em; }
-    .principle-desc { max-width: 35ch; font-size: 15px; line-height: 1.6; color: #aaa; }
-    .statement-section { padding-inline: clamp(24px, 8vw, 128px); }
-    .statement-text { font-size: clamp(28px, 5vw, 58px); line-height: 1.18; max-width: 1000px; letter-spacing: -.045em; color: #ededed; }
-    .apps-heading-wrap { padding: 20px clamp(24px, 7vw, 110px) 44px; }
-    .apps-heading { font-size: clamp(38px, 7vw, 78px); letter-spacing: -.055em; }
-    .app-band { height: 760px; }
-    .app-band--split { background: #4265ff; }
-    .app-band--syllable { background: #c77b0d; }
-    .app-copy { padding: clamp(24px, 5vw, 72px); max-width: 660px; }
-    .app-index { color: rgba(255,255,255,.82); margin-bottom: 22px; }
-    .app-header { gap: 18px; }
-    .app-emblem { width: 66px; height: 66px; border-radius: 16px; }
-    .app-name { font-size: clamp(46px, 7vw, 84px); letter-spacing: -.06em; }
-    .app-desc { margin-top: 24px; max-width: 31ch; font-size: 18px; line-height: 1.5; }
-    .pill-btn { font-size: 14px; padding: 13px 18px; }
-    .pill-btn span { margin-left: 8px; color: #f4b544; }
-    .app-note { margin-top: 18px; font: 11px/1.5 'Courier New', monospace; letter-spacing: .06em; color: rgba(255,255,255,.8); }
-    .split-visual { width: min(58vw, 820px); height: auto; right: 3vw; bottom: 0; }
-    .split-visual img { width: 100%; height: auto; max-height: 610px; object-fit: contain; object-position: bottom; border-radius: 12px 12px 0 0; box-shadow: 0 30px 90px rgba(0,0,0,.3); }
-    .syllable-visual { position: absolute; right: clamp(24px, 8vw, 130px); bottom: -1px; width: min(28vw, 340px); height: auto; margin: 0; perspective: none; }
-    .syllable-visual img { display: block; width: 100%; height: auto; max-height: 690px; object-fit: contain; object-position: bottom; border-radius: 24px 24px 0 0; box-shadow: 0 24px 80px rgba(0,0,0,.28); }
-    .studio-cards-section { padding-inline: clamp(20px, 7vw, 110px); gap: 2px; }
-    .studio-card { border-radius: 2px; }
-    .studio-card--right { margin-top: 120px; }
-    .card-kicker { color: #f4b544; margin-bottom: 15px; }
-    .studio-card-title { font-size: clamp(28px, 4vw, 42px); line-height: 1.08; letter-spacing: -.04em; }
-    .studio-card-copy { max-width: 36ch; font-size: 16px; line-height: 1.6; color: #e1e1e1; }
-    .contact-section { padding: clamp(120px, 16vw, 230px) clamp(24px, 8vw, 128px); }
-    .contact-inner { max-width: 720px; }
-    .contact-kicker { color: #f4b544; }
-    .contact-heading { font-size: clamp(32px, 5vw, 60px); line-height: 1.12; letter-spacing: -.045em; margin: 0 0 28px; font-weight: 400; }
-    .contact-btn { font-size: 16px; border-bottom: 1px solid #f4b544; padding: 0 0 10px; border-radius: 0; }
-    .contact-btn span { color: #f4b544; margin-left: 12px; }
-    .footer { padding: 42px clamp(24px, 7vw, 110px) 58px; }
-    .footer-wordmark { font-size: 100px; line-height: .9; }
-    .footer-info { gap: clamp(24px, 4vw, 60px); }
-    .footer-email { grid-column: 1 / -1; margin-top: 10px; }
-    .copyright-bar { padding: 20px clamp(24px, 7vw, 110px); border-top: 1px solid #262626; color: #777; font: 11px 'Courier New', monospace; }
-    @media (max-width: 900px) {
-      .hero-title-wrap { left: 32px; }
-      .app-band { height: 720px; }
-      .split-visual { width: 57vw; right: 0; }
-      .syllable-visual { width: 30vw; right: 5vw; }
-      .studio-cards-section { padding-inline: 24px; }
-    }
-    @media (max-width: 600px) {
-      .nav-capsule { left: 12px; right: 12px; padding-inline: 12px; }
-      .nav-right { gap: 11px; }
-      .nav-link { font-size: 10px; gap: 4px; }
-      .nav-link--home img { width: 16px; height: 16px; }
-      .hero-title-wrap { left: 22px; width: calc(100% - 44px); }
-      .hero-kicker { font-size: 9px; }
-      .hero-title { font-size: clamp(48px, 13vw, 72px); line-height: 1; }
-      .hero-subtitle { max-width: 26ch; font-size: 16px; }
-      .principles { padding-inline: 16px; }
-      .principle-card { min-height: 180px; }
-      .app-band { height: auto; min-height: 780px; }
-      .app-copy { padding: 32px 22px; }
-      .app-name { font-size: 44px; line-height: 1.05; }
-      .app-desc { max-width: 27ch; font-size: 16px; }
-      .split-visual { width: 100%; right: 0; bottom: 0; height: auto; }
-      .split-visual img { width: 100%; max-height: 330px; }
-      .syllable-visual { width: 190px; right: 22px; bottom: 0; }
-      .syllable-visual img { max-height: 380px; }
-      .studio-cards-section { grid-template-columns: 1fr; padding-inline: 16px; }
-      .studio-card--right { margin-top: 12px; }
-      .footer { padding-inline: 20px; }
-      .footer-info { grid-template-columns: 1fr 1fr; }
-      .footer-email { grid-column: 1 / -1; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .hero-bg { opacity: 1; transform: none; }
-    }
-
-
-  /* Refined glass system and homepage layout */
-    :root {
-      --glass-fill: rgba(255,255,255,.075);
-      --glass-edge: rgba(255,255,255,.2);
-      --glass-shadow: 0 18px 56px rgba(0,0,0,.24), inset 0 1px 0 rgba(255,255,255,.16);
-    }
-    .nav-capsule,
-    .hero-glass-note,
-    .principle-card,
-    .stack-card,
-    .split-visual,
-    .syllable-visual,
-    .studio-card,
-    .footer-proof {
-      background: var(--glass-fill);
-      border: 1px solid var(--glass-edge);
-      box-shadow: var(--glass-shadow);
-      backdrop-filter: blur(20px) saturate(135%);
-      -webkit-backdrop-filter: blur(20px) saturate(135%);
-    }
-    .hero-bg-wrap::after { background: linear-gradient(90deg,rgba(0,0,0,.72),rgba(0,0,0,.18) 76%),linear-gradient(0deg,rgba(0,0,0,.48),transparent 42%); }
-    .nav-capsule { top:18px; left:clamp(16px,4vw,58px); right:clamp(16px,4vw,58px); height:58px; padding:0 22px; border-radius:18px; background:rgba(18,20,27,.46); border-color:rgba(255,255,255,.22); }
-    .nav-link--home { font-size:14px; letter-spacing:.03em; }
-    .nav-link--home img { width:26px; height:26px; border-radius:7px; }
-    .nav-right { gap:clamp(14px,2.5vw,34px); }
-    .nav-right .nav-link { color:rgba(255,255,255,.84); }
-    .nav-right .nav-link:hover { color:#fff; }
-    .hero-title-wrap { left:clamp(24px,8vw,128px); width:min(820px,calc(100% - 48px)); }
-    .hero-title { font-size:clamp(62px,10vw,128px); line-height:.91; letter-spacing:-.075em; }
-    .hero-title span { color:#f4b544; }
-    .hero-subtitle { margin-top:28px; max-width:34ch; color:rgba(255,255,255,.8); font-size:clamp(16px,1.8vw,20px); }
-    .hero-cta { border:1px solid rgba(255,255,255,.28); border-radius:14px; padding:13px 18px; margin-top:24px; background:rgba(255,255,255,.09); backdrop-filter:blur(14px); }
-    .hero-glass-note { position:absolute; z-index:4; right:clamp(24px,7vw,100px); bottom:54px; display:flex; align-items:center; gap:14px; padding:16px 20px; border-radius:16px; color:#c8c8c8; font-size:12px; line-height:1.45; }
-    .hero-glass-note b { color:#fff; font-weight:500; }
-    .glass-spark { display:block; width:10px; height:10px; border-radius:50%; background:#f4b544; box-shadow:0 0 22px #f4b544; }
-    .hero-chevron { right:clamp(20px,4vw,58px); bottom:52px; font-size:18px; opacity:.8; }
-    .intro { padding:clamp(100px,15vw,200px) 24px clamp(80px,10vw,132px); }
-    .intro-text { width:min(840px,90vw); font-size:clamp(25px,4.2vw,52px); line-height:1.17; letter-spacing:-.045em; color:#ededed; }
-    .principles { padding:0 clamp(18px,7vw,110px); gap:10px; }
-    .principle-card { border-radius:16px; min-height:226px; padding:clamp(22px,3.2vw,38px); }
-    .principle-title { font-size:clamp(22px,2.6vw,31px); letter-spacing:-.04em; }
-    .principle-desc { color:#c1c1c1; max-width:34ch; font-size:15px; line-height:1.6; }
-    .statement-section { padding:clamp(110px,14vw,190px) clamp(24px,8vw,128px); }
-    .statement-text { max-width:1000px; font-size:clamp(31px,5.6vw,68px); line-height:1.1; letter-spacing:-.055em; color:#f3f3f3; }
-    .stack-section { padding:32px clamp(18px,7vw,110px) clamp(100px,14vw,180px); }
-    .stack-heading { max-width:850px; display:flex; align-items:end; justify-content:space-between; gap:32px; margin:0 0 36px; }
-    .stack-heading h2 { max-width:15ch; font-size:clamp(34px,5vw,62px); font-weight:400; line-height:1.04; letter-spacing:-.055em; }
-    .stack-heading p { max-width:34ch; color:#aaa; font-size:15px; line-height:1.6; }
-    .stack-flow { display:grid; grid-template-columns:minmax(0,1fr) 30px minmax(0,1fr) 30px minmax(0,1fr); align-items:stretch; gap:12px; }
-    .stack-card { padding:clamp(22px,3vw,36px); border-radius:16px; min-height:230px; display:flex; flex-direction:column; }
-    .stack-step { color:#f4b544; font:11px 'Courier New',monospace; margin-bottom:auto; }
-    .stack-card h3 { font-size:clamp(19px,2.3vw,27px); font-weight:500; letter-spacing:-.035em; margin:24px 0 10px; }
-    .stack-card p { color:#bbb; font-size:14px; line-height:1.55; max-width:35ch; }
-    .stack-tag { margin-top:20px; color:#f4b544; font:10px 'Courier New',monospace; letter-spacing:.1em; }
-    .stack-connector { align-self:center; justify-self:center; color:#f4b544; font-size:20px; }
-    .stack-foot { margin-top:18px; display:flex; align-items:center; flex-wrap:wrap; gap:12px 26px; color:#909090; font:11px 'Courier New',monospace; }
-    .stack-foot a { color:#e5e5e5; border-bottom:1px solid rgba(255,255,255,.3); padding-bottom:3px; }
-    .stack-foot a span { color:#f4b544; }
-    .apps-heading-wrap { padding:12px clamp(24px,7vw,110px) 50px; }
-    .section-eyebrow { color:#b7b7b7; font:14px/1.5 Inter,sans-serif; letter-spacing:0; text-transform:none; margin-bottom:20px; }
-    .apps-heading { font-size:clamp(38px,6.5vw,74px); line-height:1; letter-spacing:-.065em; }
-    .app-band { height:auto; min-height:580px; display:grid; grid-template-columns:minmax(0,1fr) minmax(300px,.9fr); align-items:center; gap:clamp(18px,5vw,70px); padding:clamp(24px,4vw,58px); margin:0 clamp(10px,2vw,28px) 14px; border:1px solid rgba(255,255,255,.12); border-radius:22px; overflow:hidden; }
-    .app-band--split { background:radial-gradient(ellipse at 84% 60%,rgba(75,101,255,.28),transparent 50%),#11131b; }
-    .app-band--syllable { background:radial-gradient(ellipse at 82% 54%,rgba(230,145,30,.25),transparent 50%),#17140f; }
-    .app-copy { max-width:620px; padding:clamp(8px,2vw,24px); }
-    .app-header { gap:16px; }
-    .app-emblem { width:54px; height:54px; border-radius:15px; background:rgba(255,255,255,.11); border:1px solid rgba(255,255,255,.22); }
-    .app-emblem--split,.app-emblem--syllable { background:rgba(255,255,255,.1); }
-    .app-name { white-space:normal; font-size:clamp(44px,6.5vw,76px); line-height:1; letter-spacing:-.065em; }
-    .app-desc { max-width:37ch; margin:24px 0 0; color:#c8c8c8; font-size:17px; line-height:1.6; }
-    .app-actions { display:flex; align-items:center; flex-wrap:wrap; gap:18px; margin-top:24px; }
-    .pill-btn { margin:0; padding:13px 18px; border:1px solid rgba(255,255,255,.22); border-radius:12px; background:rgba(255,255,255,.12); backdrop-filter:blur(15px); }
-    .pill-btn span { margin-left:9px; color:#f4b544; }
-    .app-text-link { color:#ddd; font-size:13px; border-bottom:1px solid rgba(255,255,255,.32); padding:6px 0; }
-    .app-note { margin-top:18px; font:11px/1.5 'Courier New',monospace; color:#aaa; }
-    .split-visual,.syllable-visual { position:relative; inset:auto; width:100%; height:auto; margin:0; padding:12px; border-radius:18px; background:rgba(255,255,255,.075); border-color:rgba(255,255,255,.22); }
-    .split-visual img { display:block; width:100%; height:auto; max-height:none; object-fit:contain; border-radius:10px; box-shadow:none; }
-    .syllable-visual { justify-self:center; width:min(78%,340px); }
-    .syllable-visual img { display:block; width:100%; height:auto; max-height:550px; object-fit:contain; border-radius:10px; box-shadow:none; }
-    .studio-cards-section { padding:clamp(80px,12vw,150px) clamp(18px,7vw,110px) 30px; gap:14px; }
-    .studio-card { height:440px; padding:30px; border-radius:18px; }
-    .studio-card--right { margin-top:82px; }
-    .studio-card-scrim { background:linear-gradient(180deg,rgba(5,6,8,.76),rgba(5,6,8,.20) 50%,rgba(5,6,8,.78)); }
-    .studio-card-title { font-size:clamp(26px,3.5vw,40px); line-height:1.08; letter-spacing:-.045em; }
-    .studio-card-copy { color:#ddd; font-size:15px; line-height:1.55; }
-    .card-kicker { color:#f4b544; font:11px 'Courier New',monospace; letter-spacing:.09em; text-transform:uppercase; margin-bottom:18px; }
-    .studio-card-btn { border:1px solid rgba(255,255,255,.26); background:rgba(255,255,255,.12); backdrop-filter:blur(12px); border-radius:12px; padding:12px 16px; }
-    .studio-card-btn span { color:#f4b544; margin-left:8px; }
-    .contact-section { padding:clamp(100px,14vw,180px) clamp(24px,8vw,128px); }
-    .contact-inner { max-width:760px; }
-    .contact-kicker { color:#f4b544; font:11px 'Courier New',monospace; text-transform:uppercase; letter-spacing:.12em; margin-bottom:18px; }
-    .contact-heading { margin:0; font-size:clamp(34px,5vw,58px); font-weight:400; line-height:1.08; letter-spacing:-.05em; }
-    .contact-copy { color:#aaa; margin-top:15px; font-size:15px; }
-    .contact-actions { display:flex; align-items:center; flex-wrap:wrap; gap:24px; margin-top:26px; }
-    .contact-btn { border:1px solid rgba(255,255,255,.26); border-radius:12px; background:rgba(255,255,255,.1); padding:13px 16px; }
-    .contact-btn span { color:#f4b544; margin-left:10px; }
-    .contact-secondary { color:#ccc; font-size:13px; border-bottom:1px solid #555; padding:7px 0; }
-    .footer { min-height:0; padding:44px clamp(20px,7vw,110px) 24px; display:grid; grid-template-columns:minmax(190px,.8fr) minmax(0,2fr); gap:32px; align-items:start; border-top:1px solid rgba(255,255,255,.13); }
-    .footer-brand-block { padding-top:4px; }
-    .footer-brand { display:inline-flex; align-items:center; gap:11px; font-size:19px; font-weight:500; }
-    .footer-brand img { width:34px; height:34px; object-fit:cover; border-radius:8px; }
-    .footer-blurb { margin-top:14px; max-width:24ch; color:#929292; font-size:13px; line-height:1.55; }
-    .footer-info { width:auto; padding:4px 0 0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px; }
-    .footer-group-label { color:#f4b544; font:11px 'Courier New',monospace; text-transform:uppercase; letter-spacing:.1em; margin-bottom:14px; }
-    .footer-links { gap:9px; }
-    .footer-link { font-size:13px; line-height:1.4; color:#c7c7c7; }
-    .footer-proof { grid-column:1/-1; display:flex; justify-content:space-between; align-items:center; gap:16px; padding:13px 16px; border-radius:12px; color:#888; font:10px 'Courier New',monospace; background:rgba(255,255,255,.045); }
-    .footer-proof small { font:inherit; }
-    @media(max-width:900px) {
-      .stack-heading { display:block; }
-      .stack-heading p { margin-top:18px; }
-      .stack-flow { grid-template-columns:1fr; }
-      .stack-connector { transform:rotate(90deg); }
-      .app-band { grid-template-columns:minmax(0,1fr) minmax(240px,.8fr); min-height:500px; }
-      .studio-card--right { margin-top:40px; }
-      .footer { grid-template-columns:1fr; }
-      .footer-info { grid-template-columns:repeat(3,minmax(0,1fr)); }
-    }
-    @media(max-width:600px) {
-      .nav-capsule { top:10px; left:10px; right:10px; height:52px; padding:0 12px; border-radius:14px; }
-      .nav-link { gap:6px; font-size:10px; }
-      .nav-link--home { font-size:12px; }
-      .nav-link--home img { width:20px; height:20px; }
-      .nav-right { gap:11px; }
-      .hero { height:760px; }
-      .hero-title-wrap { left:22px; width:calc(100% - 44px); }
-      .hero-title { font-size:clamp(56px,14vw,82px); }
-      .hero-subtitle { margin-top:21px; font-size:16px; }
-      .hero-glass-note { left:22px; right:auto; bottom:30px; }
-      .hero-chevron { right:24px; bottom:45px; }
-      .principles { grid-template-columns:1fr; padding-inline:15px; }
-      .principle-card { min-height:164px; }
-      .stack-section { padding-inline:16px; }
-      .stack-heading h2 { font-size:37px; }
-      .stack-flow { gap:7px; }
-      .stack-connector { line-height:1; }
-      .stack-foot { align-items:flex-start; flex-direction:column; }
-      .apps-heading-wrap { padding-inline:20px; }
-      .app-band { grid-template-columns:1fr; min-height:0; padding:18px; margin:0 10px 12px; gap:24px; }
-      .app-copy { padding:8px 6px; }
-      .app-name { font-size:46px; }
-      .app-desc { margin-top:18px; font-size:15px; }
-      .split-visual { width:100%; }
-      .syllable-visual { width:min(72%,280px); }
-      .studio-cards-section { grid-template-columns:1fr; padding-inline:14px; }
-      .studio-card,.studio-card--right { height:350px; margin-top:0; }
-      .contact-section { padding-inline:24px; }
-      .contact-actions { align-items:flex-start; flex-direction:column; gap:15px; }
-      .footer-info { grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px 16px; }
-      .footer-proof { align-items:flex-start; flex-direction:column; }
-    }
-    @media(prefers-reduced-motion:reduce) {
-      .hero-bg { opacity:1; transform:none; animation:none; }
-    }
-
-/* Refined glass system and homepage layout */
-    :root {
-      --glass-fill: rgba(255,255,255,.075);
-      --glass-edge: rgba(255,255,255,.2);
-      --glass-shadow: 0 18px 56px rgba(0,0,0,.24), inset 0 1px 0 rgba(255,255,255,.16);
-    }
-    .nav-capsule,
-    .hero-glass-note,
-    .principle-card,
-    .stack-card,
-    .split-visual,
-    .syllable-visual,
-    .studio-card,
-    .footer-proof {
-      background: var(--glass-fill);
-      border: 1px solid var(--glass-edge);
-      box-shadow: var(--glass-shadow);
-      backdrop-filter: blur(20px) saturate(135%);
-      -webkit-backdrop-filter: blur(20px) saturate(135%);
-    }
-    .hero-bg-wrap::after { background: linear-gradient(90deg,rgba(0,0,0,.72),rgba(0,0,0,.18) 76%),linear-gradient(0deg,rgba(0,0,0,.48),transparent 42%); }
-    .nav-capsule { top:18px; left:clamp(16px,4vw,58px); right:clamp(16px,4vw,58px); height:58px; padding:0 22px; border-radius:18px; background:rgba(18,20,27,.46); border-color:rgba(255,255,255,.22); }
-    .nav-link--home { font-size:14px; letter-spacing:.03em; }
-    .nav-link--home img { width:26px; height:26px; border-radius:7px; }
-    .nav-right { gap:clamp(14px,2.5vw,34px); }
-    .nav-right .nav-link { color:rgba(255,255,255,.84); }
-    .nav-right .nav-link:hover { color:#fff; }
-    .hero-title-wrap { left:clamp(24px,8vw,128px); width:min(820px,calc(100% - 48px)); }
-    .hero-title { font-size:clamp(62px,10vw,128px); line-height:.91; letter-spacing:-.075em; }
-    .hero-title span { color:#f4b544; }
-    .hero-subtitle { margin-top:28px; max-width:34ch; color:rgba(255,255,255,.8); font-size:clamp(16px,1.8vw,20px); }
-    .hero-cta { border:1px solid rgba(255,255,255,.28); border-radius:14px; padding:13px 18px; margin-top:24px; background:rgba(255,255,255,.09); backdrop-filter:blur(14px); }
-    .hero-glass-note { position:absolute; z-index:4; right:clamp(24px,7vw,100px); bottom:54px; display:flex; align-items:center; gap:14px; padding:16px 20px; border-radius:16px; color:#c8c8c8; font-size:12px; line-height:1.45; }
-    .hero-glass-note b { color:#fff; font-weight:500; }
-    .glass-spark { display:block; width:10px; height:10px; border-radius:50%; background:#f4b544; box-shadow:0 0 22px #f4b544; }
-    .hero-chevron { right:clamp(20px,4vw,58px); bottom:52px; font-size:18px; opacity:.8; }
-    .intro { padding:clamp(100px,15vw,200px) 24px clamp(80px,10vw,132px); }
-    .intro-text { width:min(840px,90vw); font-size:clamp(25px,4.2vw,52px); line-height:1.17; letter-spacing:-.045em; color:#ededed; }
-    .principles { padding:0 clamp(18px,7vw,110px); gap:10px; }
-    .principle-card { border-radius:16px; min-height:226px; padding:clamp(22px,3.2vw,38px); }
-    .principle-title { font-size:clamp(22px,2.6vw,31px); letter-spacing:-.04em; }
-    .principle-desc { color:#c1c1c1; max-width:34ch; font-size:15px; line-height:1.6; }
-    .statement-section { padding:clamp(110px,14vw,190px) clamp(24px,8vw,128px); }
-    .statement-text { max-width:1000px; font-size:clamp(31px,5.6vw,68px); line-height:1.1; letter-spacing:-.055em; color:#f3f3f3; }
-    .stack-section { padding:32px clamp(18px,7vw,110px) clamp(100px,14vw,180px); }
-    .stack-heading { max-width:850px; display:flex; align-items:end; justify-content:space-between; gap:32px; margin:0 0 36px; }
-    .stack-heading h2 { max-width:15ch; font-size:clamp(34px,5vw,62px); font-weight:400; line-height:1.04; letter-spacing:-.055em; }
-    .stack-heading p { max-width:34ch; color:#aaa; font-size:15px; line-height:1.6; }
-    .stack-flow { display:grid; grid-template-columns:minmax(0,1fr) 30px minmax(0,1fr) 30px minmax(0,1fr); align-items:stretch; gap:12px; }
-    .stack-card { padding:clamp(22px,3vw,36px); border-radius:16px; min-height:230px; display:flex; flex-direction:column; }
-    .stack-step { color:#f4b544; font:11px 'Courier New',monospace; margin-bottom:auto; }
-    .stack-card h3 { font-size:clamp(19px,2.3vw,27px); font-weight:500; letter-spacing:-.035em; margin:24px 0 10px; }
-    .stack-card p { color:#bbb; font-size:14px; line-height:1.55; max-width:35ch; }
-    .stack-tag { margin-top:20px; color:#f4b544; font:10px 'Courier New',monospace; letter-spacing:.1em; }
-    .stack-connector { align-self:center; justify-self:center; color:#f4b544; font-size:20px; }
-    .stack-foot { margin-top:18px; display:flex; align-items:center; flex-wrap:wrap; gap:12px 26px; color:#909090; font:11px 'Courier New',monospace; }
-    .stack-foot a { color:#e5e5e5; border-bottom:1px solid rgba(255,255,255,.3); padding-bottom:3px; }
-    .stack-foot a span { color:#f4b544; }
-    .apps-heading-wrap { padding:12px clamp(24px,7vw,110px) 50px; }
-    .section-eyebrow { color:#b7b7b7; font:14px/1.5 Inter,sans-serif; letter-spacing:0; text-transform:none; margin-bottom:20px; }
-    .apps-heading { font-size:clamp(38px,6.5vw,74px); line-height:1; letter-spacing:-.065em; }
-    .app-band { height:auto; min-height:580px; display:grid; grid-template-columns:minmax(0,1fr) minmax(300px,.9fr); align-items:center; gap:clamp(18px,5vw,70px); padding:clamp(24px,4vw,58px); margin:0 clamp(10px,2vw,28px) 14px; border:1px solid rgba(255,255,255,.12); border-radius:22px; overflow:hidden; }
-    .app-band--split { background:radial-gradient(ellipse at 84% 60%,rgba(75,101,255,.28),transparent 50%),#11131b; }
-    .app-band--syllable { background:radial-gradient(ellipse at 82% 54%,rgba(230,145,30,.25),transparent 50%),#17140f; }
-    .app-copy { max-width:620px; padding:clamp(8px,2vw,24px); }
-    .app-header { gap:16px; }
-    .app-emblem { width:54px; height:54px; border-radius:15px; background:rgba(255,255,255,.11); border:1px solid rgba(255,255,255,.22); }
-    .app-emblem--split,.app-emblem--syllable { background:rgba(255,255,255,.1); }
-    .app-name { white-space:normal; font-size:clamp(44px,6.5vw,76px); line-height:1; letter-spacing:-.065em; }
-    .app-desc { max-width:37ch; margin:24px 0 0; color:#c8c8c8; font-size:17px; line-height:1.6; }
-    .app-actions { display:flex; align-items:center; flex-wrap:wrap; gap:18px; margin-top:24px; }
-    .pill-btn { margin:0; padding:13px 18px; border:1px solid rgba(255,255,255,.22); border-radius:12px; background:rgba(255,255,255,.12); backdrop-filter:blur(15px); }
-    .pill-btn span { margin-left:9px; color:#f4b544; }
-    .app-text-link { color:#ddd; font-size:13px; border-bottom:1px solid rgba(255,255,255,.32); padding:6px 0; }
-    .app-note { margin-top:18px; font:11px/1.5 'Courier New',monospace; color:#aaa; }
-    .split-visual,.syllable-visual { position:relative; inset:auto; width:100%; height:auto; margin:0; padding:12px; border-radius:18px; background:rgba(255,255,255,.075); border-color:rgba(255,255,255,.22); }
-    .split-visual img { display:block; width:100%; height:auto; max-height:none; object-fit:contain; border-radius:10px; box-shadow:none; }
-    .syllable-visual { justify-self:center; width:min(78%,340px); }
-    .syllable-visual img { display:block; width:100%; height:auto; max-height:550px; object-fit:contain; border-radius:10px; box-shadow:none; }
-    .studio-cards-section { padding:clamp(80px,12vw,150px) clamp(18px,7vw,110px) 30px; gap:14px; }
-    .studio-card { height:440px; padding:30px; border-radius:18px; }
-    .studio-card--right { margin-top:82px; }
-    .studio-card-scrim { background:linear-gradient(180deg,rgba(5,6,8,.76),rgba(5,6,8,.20) 50%,rgba(5,6,8,.78)); }
-    .studio-card-title { font-size:clamp(26px,3.5vw,40px); line-height:1.08; letter-spacing:-.045em; }
-    .studio-card-copy { color:#ddd; font-size:15px; line-height:1.55; }
-    .card-kicker { color:#f4b544; font:11px 'Courier New',monospace; letter-spacing:.09em; text-transform:uppercase; margin-bottom:18px; }
-    .studio-card-btn { border:1px solid rgba(255,255,255,.26); background:rgba(255,255,255,.12); backdrop-filter:blur(12px); border-radius:12px; padding:12px 16px; }
-    .studio-card-btn span { color:#f4b544; margin-left:8px; }
-    .contact-section { padding:clamp(100px,14vw,180px) clamp(24px,8vw,128px); }
-    .contact-inner { max-width:760px; }
-    .contact-kicker { color:#f4b544; font:11px 'Courier New',monospace; text-transform:uppercase; letter-spacing:.12em; margin-bottom:18px; }
-    .contact-heading { margin:0; font-size:clamp(34px,5vw,58px); font-weight:400; line-height:1.08; letter-spacing:-.05em; }
-    .contact-copy { color:#aaa; margin-top:15px; font-size:15px; }
-    .contact-actions { display:flex; align-items:center; flex-wrap:wrap; gap:24px; margin-top:26px; }
-    .contact-btn { border:1px solid rgba(255,255,255,.26); border-radius:12px; background:rgba(255,255,255,.1); padding:13px 16px; }
-    .contact-btn span { color:#f4b544; margin-left:10px; }
-    .contact-secondary { color:#ccc; font-size:13px; border-bottom:1px solid #555; padding:7px 0; }
-    .footer { min-height:0; padding:44px clamp(20px,7vw,110px) 24px; display:grid; grid-template-columns:minmax(190px,.8fr) minmax(0,2fr); gap:32px; align-items:start; border-top:1px solid rgba(255,255,255,.13); }
-    .footer-brand-block { padding-top:4px; }
-    .footer-brand { display:inline-flex; align-items:center; gap:11px; font-size:19px; font-weight:500; }
-    .footer-brand img { width:34px; height:34px; object-fit:cover; border-radius:8px; }
-    .footer-blurb { margin-top:14px; max-width:24ch; color:#929292; font-size:13px; line-height:1.55; }
-    .footer-info { width:auto; padding:4px 0 0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px; }
-    .footer-group-label { color:#f4b544; font:11px 'Courier New',monospace; text-transform:uppercase; letter-spacing:.1em; margin-bottom:14px; }
-    .footer-links { gap:9px; }
-    .footer-link { font-size:13px; line-height:1.4; color:#c7c7c7; }
-    .footer-proof { grid-column:1/-1; display:flex; justify-content:space-between; align-items:center; gap:16px; padding:13px 16px; border-radius:12px; color:#888; font:10px 'Courier New',monospace; background:rgba(255,255,255,.045); }
-    .footer-proof small { font:inherit; }
-    @media(max-width:900px) {
-      .stack-heading { display:block; }
-      .stack-heading p { margin-top:18px; }
-      .stack-flow { grid-template-columns:1fr; }
-      .stack-connector { transform:rotate(90deg); }
-      .app-band { grid-template-columns:minmax(0,1fr) minmax(240px,.8fr); min-height:500px; }
-      .studio-card--right { margin-top:40px; }
-      .footer { grid-template-columns:1fr; }
-      .footer-info { grid-template-columns:repeat(3,minmax(0,1fr)); }
-    }
-    @media(max-width:600px) {
-      .nav-capsule { top:10px; left:10px; right:10px; height:52px; padding:0 12px; border-radius:14px; }
-      .nav-link { gap:6px; font-size:10px; }
-      .nav-link--home { font-size:12px; }
-      .nav-link--home img { width:20px; height:20px; }
-      .nav-right { gap:11px; }
-      .hero { height:760px; }
-      .hero-title-wrap { left:22px; width:calc(100% - 44px); }
-      .hero-title { font-size:clamp(56px,14vw,82px); }
-      .hero-subtitle { margin-top:21px; font-size:16px; }
-      .hero-glass-note { left:22px; right:auto; bottom:30px; }
-      .hero-chevron { right:24px; bottom:45px; }
-      .principles { grid-template-columns:1fr; padding-inline:15px; }
-      .principle-card { min-height:164px; }
-      .stack-section { padding-inline:16px; }
-      .stack-heading h2 { font-size:37px; }
-      .stack-flow { gap:7px; }
-      .stack-connector { line-height:1; }
-      .stack-foot { align-items:flex-start; flex-direction:column; }
-      .apps-heading-wrap { padding-inline:20px; }
-      .app-band { grid-template-columns:1fr; min-height:0; padding:18px; margin:0 10px 12px; gap:24px; }
-      .app-copy { padding:8px 6px; }
-      .app-name { font-size:46px; }
-      .app-desc { margin-top:18px; font-size:15px; }
-      .split-visual { width:100%; }
-      .syllable-visual { width:min(72%,280px); }
-      .studio-cards-section { grid-template-columns:1fr; padding-inline:14px; }
-      .studio-card,.studio-card--right { height:350px; margin-top:0; }
-      .contact-section { padding-inline:24px; }
-      .contact-actions { align-items:flex-start; flex-direction:column; gap:15px; }
-      .footer-info { grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px 16px; }
-      .footer-proof { align-items:flex-start; flex-direction:column; }
-    }
-    @media(prefers-reduced-motion:reduce) {
-      .hero-bg { opacity:1; transform:none; animation:none; }
-    }
-    .principle-card,.statement-text { opacity:1; transform:none; transition:none; }
-    .studio-card-content { padding:20px; border:1px solid rgba(255,255,255,.17); border-radius:14px; background:rgba(14,15,19,.38); backdrop-filter:blur(15px) saturate(125%); -webkit-backdrop-filter:blur(15px) saturate(125%); box-shadow:inset 0 1px 0 rgba(255,255,255,.12); }
-    .studio-card-btn { align-self:flex-start; }
-
-
-/* Transparent implementation layers */
-    .mm-layers { padding-top:clamp(34px,6vw,72px); padding-bottom:clamp(100px,13vw,170px); }
-    .layer-heading { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(280px,.9fr); gap:clamp(30px,7vw,100px); align-items:end; margin-bottom:clamp(44px,7vw,84px); }
-    .layer-heading h2 { font-size:clamp(44px,7.6vw,92px); line-height:.94; letter-spacing:-.075em; font-weight:400; }
-    .layer-heading h2 span { color:#f4b544; }
-    .layer-heading > div { max-width:460px; padding-bottom:6px; }
-    .layer-heading > div > p:first-child { color:#e1e1e1; font-size:clamp(17px,2vw,21px); line-height:1.5; }
-    .layer-policy-links { margin-top:14px; color:#999; font-size:13px; line-height:1.8; }
-    .layer-policy-links a { color:#f0c36f; border-bottom:1px solid rgba(240,195,111,.4); }
-    .layer-group { position:relative; padding-left:28px; margin-top:34px; }
-    .layer-group::before { content:""; position:absolute; left:5px; top:6px; bottom:4px; width:1px; background:linear-gradient(#f4b544,rgba(255,255,255,.1)); }
-    .layer-intro { display:flex; align-items:baseline; flex-wrap:wrap; gap:8px 16px; margin:0 0 16px; }
-    .layer-intro strong { color:#f3f3f3; font:500 14px/1.5 Inter,sans-serif; }
-    .layer-intro span { color:#999; font-size:13px; line-height:1.55; }
-    .layer-cards { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
-    .layer-cards--three { grid-template-columns:repeat(3,minmax(0,1fr)); }
-    .layer-card { --layer-tint:rgba(255,255,255,.055); --layer-edge:rgba(255,255,255,.17); position:relative; min-width:0; padding:clamp(20px,3vw,32px); border:1px solid var(--layer-edge); border-radius:17px; background:linear-gradient(135deg,var(--layer-tint),rgba(255,255,255,.025)); box-shadow:0 18px 48px rgba(0,0,0,.16),inset 0 1px 0 rgba(255,255,255,.13); backdrop-filter:blur(20px) saturate(135%); -webkit-backdrop-filter:blur(20px) saturate(135%); transition:border-color .2s ease,transform .2s ease,background .2s ease; }
-    .layer-card:hover { border-color:rgba(255,255,255,.34); transform:translateY(-2px); background:linear-gradient(135deg,rgba(255,255,255,.11),rgba(255,255,255,.035)); }
-    .layer-card h3 { margin:0 0 12px; font-size:clamp(20px,2.5vw,27px); font-weight:500; letter-spacing:-.04em; }
-    .layer-card h3 a { color:#f6f6f6; }
-    .layer-card h3 a span { color:#f4b544; font-size:.65em; margin-left:5px; }
-    .layer-card p { min-height:48px; margin:0 0 20px; max-width:45ch; color:#b7b7b7; font-size:14px; line-height:1.65; }
-    .layer-card ul { display:flex; flex-wrap:wrap; gap:8px; list-style:none; margin:0; padding:0; }
-    .layer-card li a { display:inline-flex; align-items:center; padding:7px 10px; border:1px solid rgba(255,255,255,.16); border-radius:9px; background:rgba(255,255,255,.055); color:#dedede; font-size:11px; line-height:1.2; transition:background .15s ease,border-color .15s ease; }
-    .layer-card li a:hover { background:rgba(255,255,255,.13); border-color:rgba(255,255,255,.33); }
-    .layer-card--cloud { --layer-tint:rgba(243,128,32,.12); --layer-edge:rgba(243,128,32,.28); }
-    .layer-card--resend { --layer-tint:rgba(230,230,240,.065); }
-    .layer-card--capacitor { --layer-tint:rgba(17,158,255,.1); --layer-edge:rgba(17,158,255,.25); }
-    .layer-card--crypto { --layer-tint:rgba(50,133,193,.09); --layer-edge:rgba(50,133,193,.23); }
-    .layer-card--react { --layer-tint:rgba(97,218,251,.085); --layer-edge:rgba(97,218,251,.23); }
-    .layer-card--vite { --layer-tint:rgba(100,108,255,.09); --layer-edge:rgba(130,136,255,.24); }
-    .layer-card--modules { --layer-tint:rgba(255,255,255,.05); }
-    @media(max-width:900px) {
-      .layer-heading { grid-template-columns:1fr; gap:22px; }
-      .layer-cards--three { grid-template-columns:repeat(2,minmax(0,1fr)); }
-    }
-    @media(max-width:600px) {
-      .layer-heading { gap:18px; }
-      .layer-heading h2 { font-size:clamp(42px,13vw,64px); }
-      .layer-group { padding-left:18px; }
-      .layer-cards,.layer-cards--three { grid-template-columns:1fr; }
-      .layer-card p { min-height:0; }
-      .layer-intro { display:block; }
-      .layer-intro span { display:block; margin-top:4px; }
-    }
-    @media(prefers-reduced-motion:reduce) {
-      .layer-card { transition:none; }
-      .layer-card:hover { transform:none; }
-    }
-
-</style>
+  <link rel="stylesheet" href="/manumit-home.css">
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"Manumit","url":"https://manumit.studio/","description":"Local-first software for everyday work."},{"@type":"Organization","name":"Manumit","url":"https://manumit.studio/","email":"hello@manumit.studio","makesOffer":[{"@type":"Offer","name":"Split Task","price":"0","priceCurrency":"USD","url":"https://manumit.studio/products/split-task/"},{"@type":"Offer","name":"Syllable","price":"0","priceCurrency":"USD","url":"https://manumit.studio/products/syllable/"}]}]}
-  </script></head>
+  {"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"Manumit","url":"https://manumit.studio/","description":"Local-first software for everyday work."},{"@type":"Organization","name":"Manumit","url":"https://manumit.studio/","email":"hello@manumit.studio","makesOffer":[{"@type":"Offer","name":"Split Task","price":"0","priceCurrency":"USD","url":"https://manumit.studio/products/split-task/"}]}]}
+  </script>
+</head>
 <body class="manumit-home-page">
   <header class="hero" id="top">
-    <div class="hero-bg-wrap">
-      <img src="https://images.tryjuice.ai/assets/gen_lgJQN8Bdms_G-DcGX90wGP1k/0.jpg" alt="A vast, contemporary passage opening toward a distant light" class="hero-bg">
-    </div>
-    <nav class="nav-capsule" aria-label="Main navigation">
-      <a href="/" class="nav-link nav-link--home"><img src="/docs/icons/icon.png" alt="" width="22" height="22"><span>Manumit</span></a>
-      <div class="nav-right">
-        <a href="#apps" class="nav-link">Apps</a>
-        <a href="#stack" class="nav-link">How it works</a>
-        <a href="/data/" class="nav-link">Your data</a>
-        <a href="#contact" class="nav-link">Contact</a>
+    <div class="site-width">
+      <nav class="home-nav" aria-label="Main navigation">
+        <a class="home-brand" href="/" aria-label="Manumit home">
+          <img src="/docs/icons/icon.png" alt="" width="28" height="28">
+          <span>Manumit</span>
+        </a>
+        <div class="nav-links">
+          <a href="#split-task">Split Task</a>
+          <a href="/data/">Your data</a>
+          <a href="/policies/privacy/">Privacy</a>
+          <a class="nav-contact" href="#contact">Contact</a>
+        </div>
+      </nav>
+
+      <div class="hero-content">
+        <div class="hero-copy">
+          <h1>Plan your day.<br><span>Keep the rest simple.</span></h1>
+          <p>Split Task brings tasks, appointments, notes, and the week ahead into one calm workspace.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="/products/split-task/app/">Open Split Task <span aria-hidden="true">↗</span></a>
+            <a class="button button-secondary" href="/products/split-task/">About the app</a>
+          </div>
+          <p class="hero-note">Free to use. No ads or paywalls.</p>
+        </div>
+        <figure class="hero-preview">
+          <div class="preview-topline"><span>Split Task</span><span>Thursday</span></div>
+          <img src="/screenshots/split-task.svg" alt="Split Task calendar showing a Thursday plan with three tasks and scheduled events" width="1200" height="780">
+          <figcaption><span>Tasks, appointments, and notes</span><span>On one screen</span></figcaption>
+        </figure>
       </div>
-    </nav>
-    <div class="hero-title-wrap">
-      <h1 class="hero-title">Quality.<br>Private.<br><span>Free.</span></h1>
-      <p class="hero-subtitle">Thoughtful software for everyday life, made to respect your time and your data.</p>
-      <a href="#apps" class="hero-cta">Meet the apps <span aria-hidden="true">↓</span></a>
+      <a class="scroll-cue" href="#principles">Scroll to learn more <span aria-hidden="true">↓</span></a>
     </div>
-    <div class="hero-glass-note"><span class="glass-spark" aria-hidden="true"></span><span>Independent software<br><b>Built by one person</b></span></div>
-    <a href="#intro" class="hero-chevron" aria-label="Scroll to introduction">&#8595;</a>
   </header>
 
   <main>
-    <section class="intro" id="intro">
-      <p class="intro-text">Tools for getting your day in order and keeping your curiosity alive.</p>
+    <section class="intro section-width" id="principles">
+      <div class="intro-lead">
+        <h2>Useful software should respect your time and your data.</h2>
+        <p>Manumit is an independent studio making small, dependable apps for everyday life.</p>
+      </div>
+      <div class="principle-list">
+        <article>
+          <span class="principle-number">01</span>
+          <div><h3>Your device first</h3><p>Guest content stays in local storage on your device or browser.</p></div>
+        </article>
+        <article>
+          <span class="principle-number">02</span>
+          <div><h3>Sync by choice</h3><p>Sign in when you want account sync. Passwords are hashed on your device before they reach the API.</p></div>
+        </article>
+        <article>
+          <span class="principle-number">03</span>
+          <div><h3>Free, without ads</h3><p>No paywalls, advertising, or selling your personal information or app content.</p></div>
+        </article>
+      </div>
     </section>
 
-    <section class="principles" aria-label="How Manumit apps handle your data">
-      <article class="principle-card">
-        <h2 class="principle-title">Your device first</h2>
-        <p class="principle-desc">Use guest mode and your app content stays in local storage on your device or browser.</p>
-      </article>
-      <article class="principle-card">
-        <h2 class="principle-title">Sync is your choice</h2>
-        <p class="principle-desc">Sign in when you want account sync. Your password hash is created on your device; the plain-text password is never sent.</p>
-      </article>
-      <article class="principle-card">
-        <h2 class="principle-title">Free, by design</h2>
-        <p class="principle-desc">No paywalls, ads, or selling your personal information or app content.</p>
-      </article>
-      <article class="principle-card">
-        <h2 class="principle-title">No lock-in</h2>
-        <p class="principle-desc">Clear local storage on your device, or delete your account and synced data from the service.</p>
-      </article>
-    </section>
-
-    <section class="statement-section">
-      <p class="statement-text">Your information should be understandable, manageable, and yours to control.</p>
-    </section>
-
-    <section class="stack-section mm-layers" id="stack" aria-labelledby="stack-title">
-      <div class="layer-heading">
-        <h2 id="stack-title">Every layer,<br><span>in the open.</span></h2>
+    <section class="stack-section section-width" id="stack" aria-labelledby="stack-title">
+      <div class="stack-heading">
         <div>
+          <p class="section-index">How it works</p>
+          <h2 id="stack-title">Every layer,<br>in the open.</h2>
+        </div>
+        <div class="stack-summary">
           <p>What runs the backend, what ships to your device, and what you touch.</p>
-          <p class="layer-policy-links">Read the <a href="/policies/privacy/">privacy policy</a>, <a href="/data/">data and account details</a>, and <a href="/policies/eula/">EULA</a>.</p>
+          <p>Read the <a href="/policies/privacy/">privacy policy</a>, <a href="/data/">data and account details</a>, and <a href="/policies/eula/">EULA</a>.</p>
         </div>
       </div>
 
-      <section class="layer-group" aria-labelledby="layer-backend">
-        <div class="layer-intro">
-          <strong id="layer-backend">01 · The backend</strong>
-          <span>Manumit code on Cloudflare’s servers: API and data. Resend delivers support ticket confirmation emails.</span>
+      <div class="layer">
+        <div class="layer-heading">
+          <span class="layer-number">01</span>
+          <div><h3>The backend</h3><p>Manumit code on Cloudflare’s servers: API and data. Resend sends support ticket confirmation emails.</p></div>
         </div>
-        <div class="layer-cards">
-          <article class="layer-card layer-card--cloud">
-            <h3><a href="https://www.cloudflare.com/" target="_blank" rel="noopener noreferrer">Cloudflare <span aria-hidden="true">↗</span></a></h3>
+        <div class="tech-grid tech-grid-backend">
+          <article class="tech-card">
+            <h4><a href="https://www.cloudflare.com/" target="_blank" rel="noopener noreferrer">Cloudflare <span aria-hidden="true">↗</span></a></h4>
             <p>Workers serve the API; D1 stores the database; Pages host the website.</p>
-            <ul>
+            <ul class="tech-links">
               <li><a href="https://developers.cloudflare.com/workers/" target="_blank" rel="noopener noreferrer">Workers</a></li>
               <li><a href="https://developers.cloudflare.com/d1/" target="_blank" rel="noopener noreferrer">D1</a></li>
               <li><a href="https://pages.cloudflare.com/" target="_blank" rel="noopener noreferrer">Pages</a></li>
             </ul>
           </article>
-          <article class="layer-card layer-card--resend">
-            <h3><a href="https://resend.com/" target="_blank" rel="noopener noreferrer">Resend <span aria-hidden="true">↗</span></a></h3>
+          <article class="tech-card">
+            <h4><a href="https://resend.com/" target="_blank" rel="noopener noreferrer">Resend <span aria-hidden="true">↗</span></a></h4>
             <p>Sends the confirmation email when a support ticket arrives.</p>
-            <ul>
+            <ul class="tech-links">
               <li><a href="https://resend.com/docs/api-reference/introduction" target="_blank" rel="noopener noreferrer">Email API</a></li>
             </ul>
           </article>
         </div>
-      </section>
+      </div>
 
-      <section class="layer-group" aria-labelledby="layer-device">
-        <div class="layer-intro">
-          <strong id="layer-device">02 · On your device</strong>
-          <span>What ships with the app: a native shell and on-device password hashing.</span>
+      <div class="layer">
+        <div class="layer-heading">
+          <span class="layer-number">02</span>
+          <div><h3>On your device</h3><p>A native Android shell and password hashing that runs locally.</p></div>
         </div>
-        <div class="layer-cards">
-          <article class="layer-card layer-card--capacitor">
-            <h3><a href="https://capacitorjs.com/" target="_blank" rel="noopener noreferrer">Capacitor <span aria-hidden="true">↗</span></a></h3>
-            <p>Wraps the web build in a native shell so the apps can run on Android.</p>
-            <ul>
-              <li><a href="https://capacitorjs.com/docs" target="_blank" rel="noopener noreferrer">Capacitor 6 · Split Task</a></li>
-              <li><a href="https://capacitorjs.com/docs" target="_blank" rel="noopener noreferrer">Capacitor 8 · Syllable</a></li>
+        <div class="tech-grid">
+          <article class="tech-card">
+            <h4><a href="https://capacitorjs.com/" target="_blank" rel="noopener noreferrer">Capacitor <span aria-hidden="true">↗</span></a></h4>
+            <p>Wraps the web build in a native shell so Split Task can run on Android.</p>
+            <ul class="tech-links">
+              <li><a href="https://capacitorjs.com/docs/v6" target="_blank" rel="noopener noreferrer">Capacitor 6</a></li>
               <li><a href="https://developer.android.com/" target="_blank" rel="noopener noreferrer">Android</a></li>
             </ul>
           </article>
-          <article class="layer-card layer-card--crypto">
-            <h3><a href="https://www.w3.org/TR/WebCryptoAPI/" target="_blank" rel="noopener noreferrer">Web Crypto <span aria-hidden="true">↗</span></a></h3>
-            <p>Hashes passwords with SHA-256 on your device; plain-text passwords are not sent to the API.</p>
-            <ul>
+          <article class="tech-card">
+            <h4><a href="https://www.w3.org/TR/WebCryptoAPI/" target="_blank" rel="noopener noreferrer">Web Crypto <span aria-hidden="true">↗</span></a></h4>
+            <p>Hashes passwords with SHA-256 on your device. The plain-text password is not sent to the API.</p>
+            <ul class="tech-links">
               <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/digest" target="_blank" rel="noopener noreferrer">SHA-256</a></li>
             </ul>
           </article>
         </div>
-      </section>
+      </div>
 
-      <section class="layer-group" aria-labelledby="layer-interface">
-        <div class="layer-intro">
-          <strong id="layer-interface">03 · What you touch</strong>
-          <span>The interface, and the tools used to build it.</span>
+      <div class="layer">
+        <div class="layer-heading">
+          <span class="layer-number">03</span>
+          <div><h3>What you touch</h3><p>The interface, and the tools used to build it.</p></div>
         </div>
-        <div class="layer-cards layer-cards--three">
-          <article class="layer-card layer-card--react">
-            <h3><a href="https://react.dev/" target="_blank" rel="noopener noreferrer">React <span aria-hidden="true">↗</span></a></h3>
+        <div class="tech-grid">
+          <article class="tech-card">
+            <h4><a href="https://react.dev/" target="_blank" rel="noopener noreferrer">React <span aria-hidden="true">↗</span></a></h4>
             <p>Builds the app interface from reusable components.</p>
-            <ul>
+            <ul class="tech-links">
               <li><a href="https://react.dev/" target="_blank" rel="noopener noreferrer">React 18</a></li>
               <li><a href="https://react.dev/reference/react/hooks" target="_blank" rel="noopener noreferrer">Hooks</a></li>
             </ul>
           </article>
-          <article class="layer-card layer-card--vite">
-            <h3><a href="https://vite.dev/" target="_blank" rel="noopener noreferrer">Vite <span aria-hidden="true">↗</span></a></h3>
-            <p>Builds the web apps for development and release.</p>
-            <ul>
-              <li><a href="https://vite.dev/" target="_blank" rel="noopener noreferrer">Vite 5 · Split Task</a></li>
-              <li><a href="https://vite.dev/" target="_blank" rel="noopener noreferrer">Vite 8 · Syllable</a></li>
-            </ul>
-          </article>
-          <article class="layer-card layer-card--modules">
-            <h3><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules" target="_blank" rel="noopener noreferrer">ES Modules <span aria-hidden="true">↗</span></a></h3>
-            <p>JavaScript’s built-in import and export system keeps code organized into modules.</p>
-            <ul>
-              <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules" target="_blank" rel="noopener noreferrer">JavaScript modules</a></li>
+          <article class="tech-card">
+            <h4><a href="https://vite.dev/" target="_blank" rel="noopener noreferrer">Vite <span aria-hidden="true">↗</span></a></h4>
+            <p>Builds the web app for development and release.</p>
+            <ul class="tech-links">
+              <li><a href="https://vite.dev/" target="_blank" rel="noopener noreferrer">Vite 5</a></li>
+              <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules" target="_blank" rel="noopener noreferrer">ES Modules</a></li>
             </ul>
           </article>
         </div>
-      </section>
-    </section>
-
-    <section class="apps-heading-wrap" id="apps">
-      <p class="section-eyebrow">Two apps, one simple promise: your data stays yours.</p>
-      <h2 class="apps-heading">Made for the moments<br>that make up a day.</h2>
-    </section>
-
-    <section class="app-band app-band--split" id="split-task" aria-labelledby="split-title">
-      <div class="app-copy">
-        <div class="app-header">
-          <div class="app-emblem app-emblem--split" aria-hidden="true">
-            <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 13 10 18 19 7"></polyline></svg>
-          </div>
-          <h3 class="app-name" id="split-title">Split Task</h3>
-        </div>
-        <p class="app-desc">A calendar and to-do list in one workspace. Bring tasks, appointments, notes, and the week ahead together.</p>
-        <div class="app-actions">
-          <a href="/products/split-task/" class="pill-btn">Explore Split Task <span aria-hidden="true">→</span></a>
-          <a href="/products/split-task/app/" class="app-text-link">Open the web app</a>
-        </div>
-        <p class="app-note">Free · No ads · Offline mode on Android</p>
       </div>
-      <figure class="split-visual">
-        <img src="/screenshots/split-task.svg" alt="Split Task calendar showing a Thursday plan with tasks and scheduled events" loading="lazy">
-      </figure>
     </section>
 
-    <section class="app-band app-band--syllable" id="syllable" aria-labelledby="syllable-title">
-      <div class="app-copy">
-        <div class="app-header">
-          <div class="app-emblem app-emblem--syllable" aria-hidden="true">
-            <svg width="38" height="38" viewBox="0 0 24 24" fill="#ffffff"><rect x="9" y="4" width="6" height="4" rx="1"></rect><rect x="5" y="9" width="5" height="11" rx="1"></rect><rect x="14" y="9" width="5" height="11" rx="1"></rect><rect x="9" y="13" width="6" height="3" rx="0.5"></rect></svg>
-          </div>
-          <h3 class="app-name" id="syllable-title">Syllable</h3>
-        </div>
-        <p class="app-desc">A daily vocabulary practice with pronunciation, examples, adaptive quizzes, and progress tracking.</p>
-        <div class="app-actions">
-          <a href="/products/syllable/" class="pill-btn">Explore Syllable <span aria-hidden="true">→</span></a>
-          <a href="/products/syllable/app/" class="app-text-link">Open the web app</a>
-        </div>
-        <p class="app-note">Free · No ads · Account sync is optional</p>
+    <section class="apps-section section-width" id="split-task" aria-labelledby="apps-title">
+      <div class="apps-heading">
+        <div><p class="section-index">The app</p><h2 id="apps-title">Make room in your day.</h2></div>
+        <a class="inline-link" href="/products/split-task/">Explore Split Task <span aria-hidden="true">↗</span></a>
       </div>
-      <figure class="syllable-visual">
-        <img src="/screenshots/syllable.svg" alt="Syllable lesson featuring the word compassion, pronunciation, meaning, and practice" loading="lazy">
-      </figure>
+      <div class="split-feature">
+        <figure class="split-detail">
+          <img src="/screenshots/split-notes.svg" alt="Split Task notes view with Thursday plans and a short reminder" width="480" height="960" loading="lazy">
+          <figcaption>Keep a note beside the day’s plan</figcaption>
+        </figure>
+        <div class="split-copy">
+          <h3>Tasks, events, and notes together.</h3>
+          <p>Plan days and weeks in one place. Split Task works offline on Android; the web app works in your browser.</p>
+          <div class="feature-links">
+            <a href="/products/split-task/app/">Open the web app <span aria-hidden="true">↗</span></a>
+            <a href="/products/split-task/">Product details and Android download <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <section class="studio-cards-section" id="about" aria-label="About and privacy">
-      <article class="studio-card studio-card--left">
-        <img src="https://images.tryjuice.ai/assets/gen_lgJQN8Bdms_G-DcGX90wGP1k/2.jpg" alt="" class="studio-card-bg" loading="lazy">
-        <div class="studio-card-scrim"></div>
-        <div class="studio-card-content">
-          <p class="card-kicker">Independent by design</p>
-          <h3 class="studio-card-title">Made with care,<br>by one person.</h3>
-          <p class="studio-card-copy">I’m Cedric, an independent developer building clear, dependable software for everyday life.</p>
+    <section class="teaser-section section-width" aria-label="Another app in development">
+      <article class="teaser-card">
+        <div class="teaser-copy">
+          <p>In development</p>
+          <h2>Syllable</h2>
+          <span>A daily vocabulary practice is taking shape. More soon.</span>
         </div>
       </article>
-      <article class="studio-card studio-card--right">
-        <img src="https://images.tryjuice.ai/assets/gen_lgJQN8Bdms_G-DcGX90wGP1k/3.jpg" alt="" class="studio-card-bg" loading="lazy">
-        <div class="studio-card-scrim"></div>
-        <div class="studio-card-content">
-          <h3 class="studio-card-title">Want the details?</h3>
-          <p class="studio-card-copy">See what stays on your device, what syncs to the backend, and how to remove your account data.</p>
-        </div>
-        <a href="/data/" class="studio-card-btn">Explore your data <span aria-hidden="true">↗</span></a>
-      </article>
+    </section>
+
+    <section class="about-section section-width" id="about">
+      <div><p class="section-index">About Manumit</p><h2>Independent software, made with care.</h2></div>
+      <p>I’m Cedric, an independent developer building clear, dependable tools for everyday life.</p>
     </section>
 
     <section class="contact-section" id="contact">
-      <div class="contact-inner">
-        <p class="contact-kicker">Contact</p>
-        <h2 class="contact-heading">Questions, ideas, or a bug to report?</h2>
-        <p class="contact-copy">I’ll read and respond to every email.</p>
-        <div class="contact-actions">
-          <a href="mailto:hello@manumit.studio" class="contact-btn">hello@manumit.studio <span aria-hidden="true">→</span></a>
-          <a href="/help/" class="contact-secondary">Get support</a>
+      <div class="section-width contact-inner">
+        <div><p class="section-index">Get in touch</p><h2>Questions, ideas, or a bug to report?</h2></div>
+        <div class="contact-links">
+          <a class="button button-primary" href="mailto:hello@manumit.studio">Email Cedric <span aria-hidden="true">→</span></a>
+          <a class="button button-secondary" href="/help/">Get support</a>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="footer">
-    <div class="footer-brand-block">
-      <a href="#top" class="footer-brand" aria-label="Manumit home"><img src="/docs/icons/icon.png" alt="" width="34" height="34"><span>Manumit</span></a>
-      <p class="footer-blurb">Independent software. Quality, private, and free.</p>
-    </div>
-    <nav class="footer-info" aria-label="Footer">
-      <div>
-        <h2 class="footer-group-label">Apps</h2>
-        <div class="footer-links">
-          <a href="/products/split-task/" class="footer-link">Split Task</a>
-          <a href="/products/split-task/app/" class="footer-link">Open Split Task</a>
-          <a href="/products/syllable/" class="footer-link">Syllable</a>
-          <a href="/products/syllable/app/" class="footer-link">Open Syllable</a>
-        </div>
+  <footer class="site-footer">
+    <div class="section-width footer-inner">
+      <div class="footer-brand">
+        <a class="home-brand" href="/"><img src="/docs/icons/icon.png" alt="" width="28" height="28"><span>Manumit</span></a>
+        <p>Independent development. Quality, private, and free.</p>
       </div>
-      <div>
-        <h2 class="footer-group-label">Transparency</h2>
-        <div class="footer-links">
-          <a href="#stack" class="footer-link">How it works</a>
-          <a href="/data/" class="footer-link">Data &amp; deletion</a>
-          <a href="/policies/privacy/" class="footer-link">Privacy policy</a>
-          <a href="/policies/eula/" class="footer-link">EULA</a>
-        </div>
-      </div>
-      <div>
-        <h2 class="footer-group-label">Support</h2>
-        <div class="footer-links">
-          <a href="/help/" class="footer-link">Help center</a>
-          <a href="mailto:hello@manumit.studio" class="footer-link">Email Cedric</a>
-        </div>
-      </div>
-    </nav>
-    <div class="footer-proof">
-      <span id="proof" aria-live="polite">Checking this page’s connections…</span>
-      <small>© 2026 Manumit Studio</small>
+      <div class="footer-group"><h2>Split Task</h2><a href="/products/split-task/">Product details</a><a href="/products/split-task/app/">Open web app</a></div>
+      <div class="footer-group"><h2>Your data</h2><a href="/data/">Data and account deletion</a><a href="/policies/privacy/">Privacy policy</a><a href="/policies/eula/">EULA</a></div>
+      <div class="footer-group"><h2>Support</h2><a href="/help/">Help center</a><a href="mailto:hello@manumit.studio">hello@manumit.studio</a></div>
+      <div class="footer-bottom"><span id="proof" aria-live="polite">Checking this page’s connections…</span><span>© 2026 Manumit Studio</span></div>
     </div>
   </footer>
   <script defer src="/home-proof.js"></script>

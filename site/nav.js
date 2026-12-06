@@ -96,7 +96,6 @@ function bindToggleList(rootSel) {
     var productMenu = productDrop && productDrop.querySelector('.drop-menu');
     if (productMenu) {
       ensureMenuLink(productMenu, '/products/split-task', 'Split Task');
-      ensureMenuLink(productMenu, '/products/syllable', 'Syllable');
     }
 
     var dataLinks = Array.prototype.slice.call(siteNav.querySelectorAll('a')).filter(function (link) {
@@ -125,22 +124,6 @@ function bindToggleList(rootSel) {
       else siteNav.appendChild(dataLink);
     }
   }
-
-  document.querySelectorAll('.site-footer .col').forEach(function (column) {
-    var heading = column.querySelector('h2');
-    if (!heading || heading.textContent.trim() !== 'Products') return;
-    var productLinks = Array.prototype.slice.call(column.querySelectorAll('a')).filter(function (link) {
-      return linkPath(link) === '/products/syllable';
-    });
-    var syllableLink = productLinks.shift();
-    if (!syllableLink) {
-      syllableLink = document.createElement('a');
-      syllableLink.href = '/products/syllable/';
-      syllableLink.textContent = 'Syllable';
-      column.appendChild(syllableLink);
-    }
-    productLinks.forEach(function (duplicate) { duplicate.remove(); });
-  });
 
   bindToggleList('.nav-drop');
 })();

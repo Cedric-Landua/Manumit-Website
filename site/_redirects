@@ -43,3 +43,8 @@
 
 # There is deliberately NO broader catch-all beyond the app mount — the shell
 # owns /products/, /help/, /policies/ and everything else at the site level.
+
+# Syllable is paused; old routes return to the homepage teaser.
+/products/syllable / 302
+/products/syllable/ / 302
+/products/syllable/* / 302

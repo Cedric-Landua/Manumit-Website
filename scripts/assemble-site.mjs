@@ -20,7 +20,6 @@ const dist = path.join(websiteRoot, 'dist');
 // maintained in a sibling repository need a committed deploy fallback.
 const APPS = [
   { folder: 'Split Task', product: 'split-task', mount: 'products/split-task/app', fallback: 'site/split-task-app' },
-  { folder: 'Vocabulary Expander', product: 'syllable', mount: 'products/syllable/app', fallback: 'site/syllable-app' },
   // { folder: 'Study app', product: 'study', mount: 'products/study/app' },   <- add once Study ships
 ];
 
