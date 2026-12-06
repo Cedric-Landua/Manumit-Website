@@ -2,8 +2,17 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">`n  <meta name="description" content="Small, well-made apps that keep your data on your device and cost nothing.">`n  <meta name="theme-color" content="#070707">`n  <link rel="canonical" href="https://manumit.studio/">`n  <meta property="og:title" content="Manumit Studio — Private, thoughtful software">`n  <meta property="og:description" content="Small, well-made apps that keep your data on your device and cost nothing.">`n  <meta property="og:image" content="https://manumit.studio/og-home-preview.jpg">`n  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <title>Manumit Studio — Private, thoughtful software</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Small, well-made apps that keep your data on your device and cost nothing.">
+  <meta name="theme-color" content="#070707">
+  <link rel="canonical" href="https://manumit.studio/">
+  <meta property="og:title" content="Manumit — Quality. Private. Free.">
+  <meta property="og:description" content="Small, well-made apps that keep your data on your device and cost nothing.">
+  <meta property="og:image" content="https://manumit.studio/og-home-preview.jpg">
+  <meta property="og:url" content="https://manumit.studio/">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <title>Manumit — Quality. Private. Free.</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
@@ -1036,185 +1045,525 @@
     }
 
 
-  </style>
-</head>
-<body>
+  /* Refined glass system and homepage layout */
+    :root {
+      --glass-fill: rgba(255,255,255,.075);
+      --glass-edge: rgba(255,255,255,.2);
+      --glass-shadow: 0 18px 56px rgba(0,0,0,.24), inset 0 1px 0 rgba(255,255,255,.16);
+    }
+    .nav-capsule,
+    .hero-glass-note,
+    .principle-card,
+    .stack-card,
+    .split-visual,
+    .syllable-visual,
+    .studio-card,
+    .footer-proof {
+      background: var(--glass-fill);
+      border: 1px solid var(--glass-edge);
+      box-shadow: var(--glass-shadow);
+      backdrop-filter: blur(20px) saturate(135%);
+      -webkit-backdrop-filter: blur(20px) saturate(135%);
+    }
+    .hero-bg-wrap::after { background: linear-gradient(90deg,rgba(0,0,0,.72),rgba(0,0,0,.18) 76%),linear-gradient(0deg,rgba(0,0,0,.48),transparent 42%); }
+    .nav-capsule { top:18px; left:clamp(16px,4vw,58px); right:clamp(16px,4vw,58px); height:58px; padding:0 22px; border-radius:18px; background:rgba(18,20,27,.46); border-color:rgba(255,255,255,.22); }
+    .nav-link--home { font-size:14px; letter-spacing:.03em; }
+    .nav-link--home img { width:26px; height:26px; border-radius:7px; }
+    .nav-right { gap:clamp(14px,2.5vw,34px); }
+    .nav-right .nav-link { color:rgba(255,255,255,.84); }
+    .nav-right .nav-link:hover { color:#fff; }
+    .hero-title-wrap { left:clamp(24px,8vw,128px); width:min(820px,calc(100% - 48px)); }
+    .hero-title { font-size:clamp(62px,10vw,128px); line-height:.91; letter-spacing:-.075em; }
+    .hero-title span { color:#f4b544; }
+    .hero-subtitle { margin-top:28px; max-width:34ch; color:rgba(255,255,255,.8); font-size:clamp(16px,1.8vw,20px); }
+    .hero-cta { border:1px solid rgba(255,255,255,.28); border-radius:14px; padding:13px 18px; margin-top:24px; background:rgba(255,255,255,.09); backdrop-filter:blur(14px); }
+    .hero-glass-note { position:absolute; z-index:4; right:clamp(24px,7vw,100px); bottom:54px; display:flex; align-items:center; gap:14px; padding:16px 20px; border-radius:16px; color:#c8c8c8; font-size:12px; line-height:1.45; }
+    .hero-glass-note b { color:#fff; font-weight:500; }
+    .glass-spark { display:block; width:10px; height:10px; border-radius:50%; background:#f4b544; box-shadow:0 0 22px #f4b544; }
+    .hero-chevron { right:clamp(20px,4vw,58px); bottom:52px; font-size:18px; opacity:.8; }
+    .intro { padding:clamp(100px,15vw,200px) 24px clamp(80px,10vw,132px); }
+    .intro-text { width:min(840px,90vw); font-size:clamp(25px,4.2vw,52px); line-height:1.17; letter-spacing:-.045em; color:#ededed; }
+    .principles { padding:0 clamp(18px,7vw,110px); gap:10px; }
+    .principle-card { border-radius:16px; min-height:226px; padding:clamp(22px,3.2vw,38px); }
+    .principle-title { font-size:clamp(22px,2.6vw,31px); letter-spacing:-.04em; }
+    .principle-desc { color:#c1c1c1; max-width:34ch; font-size:15px; line-height:1.6; }
+    .statement-section { padding:clamp(110px,14vw,190px) clamp(24px,8vw,128px); }
+    .statement-text { max-width:1000px; font-size:clamp(31px,5.6vw,68px); line-height:1.1; letter-spacing:-.055em; color:#f3f3f3; }
+    .stack-section { padding:32px clamp(18px,7vw,110px) clamp(100px,14vw,180px); }
+    .stack-heading { max-width:850px; display:flex; align-items:end; justify-content:space-between; gap:32px; margin:0 0 36px; }
+    .stack-heading h2 { max-width:15ch; font-size:clamp(34px,5vw,62px); font-weight:400; line-height:1.04; letter-spacing:-.055em; }
+    .stack-heading p { max-width:34ch; color:#aaa; font-size:15px; line-height:1.6; }
+    .stack-flow { display:grid; grid-template-columns:minmax(0,1fr) 30px minmax(0,1fr) 30px minmax(0,1fr); align-items:stretch; gap:12px; }
+    .stack-card { padding:clamp(22px,3vw,36px); border-radius:16px; min-height:230px; display:flex; flex-direction:column; }
+    .stack-step { color:#f4b544; font:11px 'Courier New',monospace; margin-bottom:auto; }
+    .stack-card h3 { font-size:clamp(19px,2.3vw,27px); font-weight:500; letter-spacing:-.035em; margin:24px 0 10px; }
+    .stack-card p { color:#bbb; font-size:14px; line-height:1.55; max-width:35ch; }
+    .stack-tag { margin-top:20px; color:#f4b544; font:10px 'Courier New',monospace; letter-spacing:.1em; }
+    .stack-connector { align-self:center; justify-self:center; color:#f4b544; font-size:20px; }
+    .stack-foot { margin-top:18px; display:flex; align-items:center; flex-wrap:wrap; gap:12px 26px; color:#909090; font:11px 'Courier New',monospace; }
+    .stack-foot a { color:#e5e5e5; border-bottom:1px solid rgba(255,255,255,.3); padding-bottom:3px; }
+    .stack-foot a span { color:#f4b544; }
+    .apps-heading-wrap { padding:12px clamp(24px,7vw,110px) 50px; }
+    .section-eyebrow { color:#b7b7b7; font:14px/1.5 Inter,sans-serif; letter-spacing:0; text-transform:none; margin-bottom:20px; }
+    .apps-heading { font-size:clamp(38px,6.5vw,74px); line-height:1; letter-spacing:-.065em; }
+    .app-band { height:auto; min-height:580px; display:grid; grid-template-columns:minmax(0,1fr) minmax(300px,.9fr); align-items:center; gap:clamp(18px,5vw,70px); padding:clamp(24px,4vw,58px); margin:0 clamp(10px,2vw,28px) 14px; border:1px solid rgba(255,255,255,.12); border-radius:22px; overflow:hidden; }
+    .app-band--split { background:radial-gradient(ellipse at 84% 60%,rgba(75,101,255,.28),transparent 50%),#11131b; }
+    .app-band--syllable { background:radial-gradient(ellipse at 82% 54%,rgba(230,145,30,.25),transparent 50%),#17140f; }
+    .app-copy { max-width:620px; padding:clamp(8px,2vw,24px); }
+    .app-header { gap:16px; }
+    .app-emblem { width:54px; height:54px; border-radius:15px; background:rgba(255,255,255,.11); border:1px solid rgba(255,255,255,.22); }
+    .app-emblem--split,.app-emblem--syllable { background:rgba(255,255,255,.1); }
+    .app-name { white-space:normal; font-size:clamp(44px,6.5vw,76px); line-height:1; letter-spacing:-.065em; }
+    .app-desc { max-width:37ch; margin:24px 0 0; color:#c8c8c8; font-size:17px; line-height:1.6; }
+    .app-actions { display:flex; align-items:center; flex-wrap:wrap; gap:18px; margin-top:24px; }
+    .pill-btn { margin:0; padding:13px 18px; border:1px solid rgba(255,255,255,.22); border-radius:12px; background:rgba(255,255,255,.12); backdrop-filter:blur(15px); }
+    .pill-btn span { margin-left:9px; color:#f4b544; }
+    .app-text-link { color:#ddd; font-size:13px; border-bottom:1px solid rgba(255,255,255,.32); padding:6px 0; }
+    .app-note { margin-top:18px; font:11px/1.5 'Courier New',monospace; color:#aaa; }
+    .split-visual,.syllable-visual { position:relative; inset:auto; width:100%; height:auto; margin:0; padding:12px; border-radius:18px; background:rgba(255,255,255,.075); border-color:rgba(255,255,255,.22); }
+    .split-visual img { display:block; width:100%; height:auto; max-height:none; object-fit:contain; border-radius:10px; box-shadow:none; }
+    .syllable-visual { justify-self:center; width:min(78%,340px); }
+    .syllable-visual img { display:block; width:100%; height:auto; max-height:550px; object-fit:contain; border-radius:10px; box-shadow:none; }
+    .studio-cards-section { padding:clamp(80px,12vw,150px) clamp(18px,7vw,110px) 30px; gap:14px; }
+    .studio-card { height:440px; padding:30px; border-radius:18px; }
+    .studio-card--right { margin-top:82px; }
+    .studio-card-scrim { background:linear-gradient(180deg,rgba(5,6,8,.76),rgba(5,6,8,.20) 50%,rgba(5,6,8,.78)); }
+    .studio-card-title { font-size:clamp(26px,3.5vw,40px); line-height:1.08; letter-spacing:-.045em; }
+    .studio-card-copy { color:#ddd; font-size:15px; line-height:1.55; }
+    .card-kicker { color:#f4b544; font:11px 'Courier New',monospace; letter-spacing:.09em; text-transform:uppercase; margin-bottom:18px; }
+    .studio-card-btn { border:1px solid rgba(255,255,255,.26); background:rgba(255,255,255,.12); backdrop-filter:blur(12px); border-radius:12px; padding:12px 16px; }
+    .studio-card-btn span { color:#f4b544; margin-left:8px; }
+    .contact-section { padding:clamp(100px,14vw,180px) clamp(24px,8vw,128px); }
+    .contact-inner { max-width:760px; }
+    .contact-kicker { color:#f4b544; font:11px 'Courier New',monospace; text-transform:uppercase; letter-spacing:.12em; margin-bottom:18px; }
+    .contact-heading { margin:0; font-size:clamp(34px,5vw,58px); font-weight:400; line-height:1.08; letter-spacing:-.05em; }
+    .contact-copy { color:#aaa; margin-top:15px; font-size:15px; }
+    .contact-actions { display:flex; align-items:center; flex-wrap:wrap; gap:24px; margin-top:26px; }
+    .contact-btn { border:1px solid rgba(255,255,255,.26); border-radius:12px; background:rgba(255,255,255,.1); padding:13px 16px; }
+    .contact-btn span { color:#f4b544; margin-left:10px; }
+    .contact-secondary { color:#ccc; font-size:13px; border-bottom:1px solid #555; padding:7px 0; }
+    .footer { min-height:0; padding:44px clamp(20px,7vw,110px) 24px; display:grid; grid-template-columns:minmax(190px,.8fr) minmax(0,2fr); gap:32px; align-items:start; border-top:1px solid rgba(255,255,255,.13); }
+    .footer-brand-block { padding-top:4px; }
+    .footer-brand { display:inline-flex; align-items:center; gap:11px; font-size:19px; font-weight:500; }
+    .footer-brand img { width:34px; height:34px; object-fit:cover; border-radius:8px; }
+    .footer-blurb { margin-top:14px; max-width:24ch; color:#929292; font-size:13px; line-height:1.55; }
+    .footer-info { width:auto; padding:4px 0 0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px; }
+    .footer-group-label { color:#f4b544; font:11px 'Courier New',monospace; text-transform:uppercase; letter-spacing:.1em; margin-bottom:14px; }
+    .footer-links { gap:9px; }
+    .footer-link { font-size:13px; line-height:1.4; color:#c7c7c7; }
+    .footer-proof { grid-column:1/-1; display:flex; justify-content:space-between; align-items:center; gap:16px; padding:13px 16px; border-radius:12px; color:#888; font:10px 'Courier New',monospace; background:rgba(255,255,255,.045); }
+    .footer-proof small { font:inherit; }
+    @media(max-width:900px) {
+      .stack-heading { display:block; }
+      .stack-heading p { margin-top:18px; }
+      .stack-flow { grid-template-columns:1fr; }
+      .stack-connector { transform:rotate(90deg); }
+      .app-band { grid-template-columns:minmax(0,1fr) minmax(240px,.8fr); min-height:500px; }
+      .studio-card--right { margin-top:40px; }
+      .footer { grid-template-columns:1fr; }
+      .footer-info { grid-template-columns:repeat(3,minmax(0,1fr)); }
+    }
+    @media(max-width:600px) {
+      .nav-capsule { top:10px; left:10px; right:10px; height:52px; padding:0 12px; border-radius:14px; }
+      .nav-link { gap:6px; font-size:10px; }
+      .nav-link--home { font-size:12px; }
+      .nav-link--home img { width:20px; height:20px; }
+      .nav-right { gap:11px; }
+      .hero { height:760px; }
+      .hero-title-wrap { left:22px; width:calc(100% - 44px); }
+      .hero-title { font-size:clamp(56px,14vw,82px); }
+      .hero-subtitle { margin-top:21px; font-size:16px; }
+      .hero-glass-note { left:22px; right:auto; bottom:30px; }
+      .hero-chevron { right:24px; bottom:45px; }
+      .principles { grid-template-columns:1fr; padding-inline:15px; }
+      .principle-card { min-height:164px; }
+      .stack-section { padding-inline:16px; }
+      .stack-heading h2 { font-size:37px; }
+      .stack-flow { gap:7px; }
+      .stack-connector { line-height:1; }
+      .stack-foot { align-items:flex-start; flex-direction:column; }
+      .apps-heading-wrap { padding-inline:20px; }
+      .app-band { grid-template-columns:1fr; min-height:0; padding:18px; margin:0 10px 12px; gap:24px; }
+      .app-copy { padding:8px 6px; }
+      .app-name { font-size:46px; }
+      .app-desc { margin-top:18px; font-size:15px; }
+      .split-visual { width:100%; }
+      .syllable-visual { width:min(72%,280px); }
+      .studio-cards-section { grid-template-columns:1fr; padding-inline:14px; }
+      .studio-card,.studio-card--right { height:350px; margin-top:0; }
+      .contact-section { padding-inline:24px; }
+      .contact-actions { align-items:flex-start; flex-direction:column; gap:15px; }
+      .footer-info { grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px 16px; }
+      .footer-proof { align-items:flex-start; flex-direction:column; }
+    }
+    @media(prefers-reduced-motion:reduce) {
+      .hero-bg { opacity:1; transform:none; animation:none; }
+    }
+
+/* Refined glass system and homepage layout */
+    :root {
+      --glass-fill: rgba(255,255,255,.075);
+      --glass-edge: rgba(255,255,255,.2);
+      --glass-shadow: 0 18px 56px rgba(0,0,0,.24), inset 0 1px 0 rgba(255,255,255,.16);
+    }
+    .nav-capsule,
+    .hero-glass-note,
+    .principle-card,
+    .stack-card,
+    .split-visual,
+    .syllable-visual,
+    .studio-card,
+    .footer-proof {
+      background: var(--glass-fill);
+      border: 1px solid var(--glass-edge);
+      box-shadow: var(--glass-shadow);
+      backdrop-filter: blur(20px) saturate(135%);
+      -webkit-backdrop-filter: blur(20px) saturate(135%);
+    }
+    .hero-bg-wrap::after { background: linear-gradient(90deg,rgba(0,0,0,.72),rgba(0,0,0,.18) 76%),linear-gradient(0deg,rgba(0,0,0,.48),transparent 42%); }
+    .nav-capsule { top:18px; left:clamp(16px,4vw,58px); right:clamp(16px,4vw,58px); height:58px; padding:0 22px; border-radius:18px; background:rgba(18,20,27,.46); border-color:rgba(255,255,255,.22); }
+    .nav-link--home { font-size:14px; letter-spacing:.03em; }
+    .nav-link--home img { width:26px; height:26px; border-radius:7px; }
+    .nav-right { gap:clamp(14px,2.5vw,34px); }
+    .nav-right .nav-link { color:rgba(255,255,255,.84); }
+    .nav-right .nav-link:hover { color:#fff; }
+    .hero-title-wrap { left:clamp(24px,8vw,128px); width:min(820px,calc(100% - 48px)); }
+    .hero-title { font-size:clamp(62px,10vw,128px); line-height:.91; letter-spacing:-.075em; }
+    .hero-title span { color:#f4b544; }
+    .hero-subtitle { margin-top:28px; max-width:34ch; color:rgba(255,255,255,.8); font-size:clamp(16px,1.8vw,20px); }
+    .hero-cta { border:1px solid rgba(255,255,255,.28); border-radius:14px; padding:13px 18px; margin-top:24px; background:rgba(255,255,255,.09); backdrop-filter:blur(14px); }
+    .hero-glass-note { position:absolute; z-index:4; right:clamp(24px,7vw,100px); bottom:54px; display:flex; align-items:center; gap:14px; padding:16px 20px; border-radius:16px; color:#c8c8c8; font-size:12px; line-height:1.45; }
+    .hero-glass-note b { color:#fff; font-weight:500; }
+    .glass-spark { display:block; width:10px; height:10px; border-radius:50%; background:#f4b544; box-shadow:0 0 22px #f4b544; }
+    .hero-chevron { right:clamp(20px,4vw,58px); bottom:52px; font-size:18px; opacity:.8; }
+    .intro { padding:clamp(100px,15vw,200px) 24px clamp(80px,10vw,132px); }
+    .intro-text { width:min(840px,90vw); font-size:clamp(25px,4.2vw,52px); line-height:1.17; letter-spacing:-.045em; color:#ededed; }
+    .principles { padding:0 clamp(18px,7vw,110px); gap:10px; }
+    .principle-card { border-radius:16px; min-height:226px; padding:clamp(22px,3.2vw,38px); }
+    .principle-title { font-size:clamp(22px,2.6vw,31px); letter-spacing:-.04em; }
+    .principle-desc { color:#c1c1c1; max-width:34ch; font-size:15px; line-height:1.6; }
+    .statement-section { padding:clamp(110px,14vw,190px) clamp(24px,8vw,128px); }
+    .statement-text { max-width:1000px; font-size:clamp(31px,5.6vw,68px); line-height:1.1; letter-spacing:-.055em; color:#f3f3f3; }
+    .stack-section { padding:32px clamp(18px,7vw,110px) clamp(100px,14vw,180px); }
+    .stack-heading { max-width:850px; display:flex; align-items:end; justify-content:space-between; gap:32px; margin:0 0 36px; }
+    .stack-heading h2 { max-width:15ch; font-size:clamp(34px,5vw,62px); font-weight:400; line-height:1.04; letter-spacing:-.055em; }
+    .stack-heading p { max-width:34ch; color:#aaa; font-size:15px; line-height:1.6; }
+    .stack-flow { display:grid; grid-template-columns:minmax(0,1fr) 30px minmax(0,1fr) 30px minmax(0,1fr); align-items:stretch; gap:12px; }
+    .stack-card { padding:clamp(22px,3vw,36px); border-radius:16px; min-height:230px; display:flex; flex-direction:column; }
+    .stack-step { color:#f4b544; font:11px 'Courier New',monospace; margin-bottom:auto; }
+    .stack-card h3 { font-size:clamp(19px,2.3vw,27px); font-weight:500; letter-spacing:-.035em; margin:24px 0 10px; }
+    .stack-card p { color:#bbb; font-size:14px; line-height:1.55; max-width:35ch; }
+    .stack-tag { margin-top:20px; color:#f4b544; font:10px 'Courier New',monospace; letter-spacing:.1em; }
+    .stack-connector { align-self:center; justify-self:center; color:#f4b544; font-size:20px; }
+    .stack-foot { margin-top:18px; display:flex; align-items:center; flex-wrap:wrap; gap:12px 26px; color:#909090; font:11px 'Courier New',monospace; }
+    .stack-foot a { color:#e5e5e5; border-bottom:1px solid rgba(255,255,255,.3); padding-bottom:3px; }
+    .stack-foot a span { color:#f4b544; }
+    .apps-heading-wrap { padding:12px clamp(24px,7vw,110px) 50px; }
+    .section-eyebrow { color:#b7b7b7; font:14px/1.5 Inter,sans-serif; letter-spacing:0; text-transform:none; margin-bottom:20px; }
+    .apps-heading { font-size:clamp(38px,6.5vw,74px); line-height:1; letter-spacing:-.065em; }
+    .app-band { height:auto; min-height:580px; display:grid; grid-template-columns:minmax(0,1fr) minmax(300px,.9fr); align-items:center; gap:clamp(18px,5vw,70px); padding:clamp(24px,4vw,58px); margin:0 clamp(10px,2vw,28px) 14px; border:1px solid rgba(255,255,255,.12); border-radius:22px; overflow:hidden; }
+    .app-band--split { background:radial-gradient(ellipse at 84% 60%,rgba(75,101,255,.28),transparent 50%),#11131b; }
+    .app-band--syllable { background:radial-gradient(ellipse at 82% 54%,rgba(230,145,30,.25),transparent 50%),#17140f; }
+    .app-copy { max-width:620px; padding:clamp(8px,2vw,24px); }
+    .app-header { gap:16px; }
+    .app-emblem { width:54px; height:54px; border-radius:15px; background:rgba(255,255,255,.11); border:1px solid rgba(255,255,255,.22); }
+    .app-emblem--split,.app-emblem--syllable { background:rgba(255,255,255,.1); }
+    .app-name { white-space:normal; font-size:clamp(44px,6.5vw,76px); line-height:1; letter-spacing:-.065em; }
+    .app-desc { max-width:37ch; margin:24px 0 0; color:#c8c8c8; font-size:17px; line-height:1.6; }
+    .app-actions { display:flex; align-items:center; flex-wrap:wrap; gap:18px; margin-top:24px; }
+    .pill-btn { margin:0; padding:13px 18px; border:1px solid rgba(255,255,255,.22); border-radius:12px; background:rgba(255,255,255,.12); backdrop-filter:blur(15px); }
+    .pill-btn span { margin-left:9px; color:#f4b544; }
+    .app-text-link { color:#ddd; font-size:13px; border-bottom:1px solid rgba(255,255,255,.32); padding:6px 0; }
+    .app-note { margin-top:18px; font:11px/1.5 'Courier New',monospace; color:#aaa; }
+    .split-visual,.syllable-visual { position:relative; inset:auto; width:100%; height:auto; margin:0; padding:12px; border-radius:18px; background:rgba(255,255,255,.075); border-color:rgba(255,255,255,.22); }
+    .split-visual img { display:block; width:100%; height:auto; max-height:none; object-fit:contain; border-radius:10px; box-shadow:none; }
+    .syllable-visual { justify-self:center; width:min(78%,340px); }
+    .syllable-visual img { display:block; width:100%; height:auto; max-height:550px; object-fit:contain; border-radius:10px; box-shadow:none; }
+    .studio-cards-section { padding:clamp(80px,12vw,150px) clamp(18px,7vw,110px) 30px; gap:14px; }
+    .studio-card { height:440px; padding:30px; border-radius:18px; }
+    .studio-card--right { margin-top:82px; }
+    .studio-card-scrim { background:linear-gradient(180deg,rgba(5,6,8,.76),rgba(5,6,8,.20) 50%,rgba(5,6,8,.78)); }
+    .studio-card-title { font-size:clamp(26px,3.5vw,40px); line-height:1.08; letter-spacing:-.045em; }
+    .studio-card-copy { color:#ddd; font-size:15px; line-height:1.55; }
+    .card-kicker { color:#f4b544; font:11px 'Courier New',monospace; letter-spacing:.09em; text-transform:uppercase; margin-bottom:18px; }
+    .studio-card-btn { border:1px solid rgba(255,255,255,.26); background:rgba(255,255,255,.12); backdrop-filter:blur(12px); border-radius:12px; padding:12px 16px; }
+    .studio-card-btn span { color:#f4b544; margin-left:8px; }
+    .contact-section { padding:clamp(100px,14vw,180px) clamp(24px,8vw,128px); }
+    .contact-inner { max-width:760px; }
+    .contact-kicker { color:#f4b544; font:11px 'Courier New',monospace; text-transform:uppercase; letter-spacing:.12em; margin-bottom:18px; }
+    .contact-heading { margin:0; font-size:clamp(34px,5vw,58px); font-weight:400; line-height:1.08; letter-spacing:-.05em; }
+    .contact-copy { color:#aaa; margin-top:15px; font-size:15px; }
+    .contact-actions { display:flex; align-items:center; flex-wrap:wrap; gap:24px; margin-top:26px; }
+    .contact-btn { border:1px solid rgba(255,255,255,.26); border-radius:12px; background:rgba(255,255,255,.1); padding:13px 16px; }
+    .contact-btn span { color:#f4b544; margin-left:10px; }
+    .contact-secondary { color:#ccc; font-size:13px; border-bottom:1px solid #555; padding:7px 0; }
+    .footer { min-height:0; padding:44px clamp(20px,7vw,110px) 24px; display:grid; grid-template-columns:minmax(190px,.8fr) minmax(0,2fr); gap:32px; align-items:start; border-top:1px solid rgba(255,255,255,.13); }
+    .footer-brand-block { padding-top:4px; }
+    .footer-brand { display:inline-flex; align-items:center; gap:11px; font-size:19px; font-weight:500; }
+    .footer-brand img { width:34px; height:34px; object-fit:cover; border-radius:8px; }
+    .footer-blurb { margin-top:14px; max-width:24ch; color:#929292; font-size:13px; line-height:1.55; }
+    .footer-info { width:auto; padding:4px 0 0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px; }
+    .footer-group-label { color:#f4b544; font:11px 'Courier New',monospace; text-transform:uppercase; letter-spacing:.1em; margin-bottom:14px; }
+    .footer-links { gap:9px; }
+    .footer-link { font-size:13px; line-height:1.4; color:#c7c7c7; }
+    .footer-proof { grid-column:1/-1; display:flex; justify-content:space-between; align-items:center; gap:16px; padding:13px 16px; border-radius:12px; color:#888; font:10px 'Courier New',monospace; background:rgba(255,255,255,.045); }
+    .footer-proof small { font:inherit; }
+    @media(max-width:900px) {
+      .stack-heading { display:block; }
+      .stack-heading p { margin-top:18px; }
+      .stack-flow { grid-template-columns:1fr; }
+      .stack-connector { transform:rotate(90deg); }
+      .app-band { grid-template-columns:minmax(0,1fr) minmax(240px,.8fr); min-height:500px; }
+      .studio-card--right { margin-top:40px; }
+      .footer { grid-template-columns:1fr; }
+      .footer-info { grid-template-columns:repeat(3,minmax(0,1fr)); }
+    }
+    @media(max-width:600px) {
+      .nav-capsule { top:10px; left:10px; right:10px; height:52px; padding:0 12px; border-radius:14px; }
+      .nav-link { gap:6px; font-size:10px; }
+      .nav-link--home { font-size:12px; }
+      .nav-link--home img { width:20px; height:20px; }
+      .nav-right { gap:11px; }
+      .hero { height:760px; }
+      .hero-title-wrap { left:22px; width:calc(100% - 44px); }
+      .hero-title { font-size:clamp(56px,14vw,82px); }
+      .hero-subtitle { margin-top:21px; font-size:16px; }
+      .hero-glass-note { left:22px; right:auto; bottom:30px; }
+      .hero-chevron { right:24px; bottom:45px; }
+      .principles { grid-template-columns:1fr; padding-inline:15px; }
+      .principle-card { min-height:164px; }
+      .stack-section { padding-inline:16px; }
+      .stack-heading h2 { font-size:37px; }
+      .stack-flow { gap:7px; }
+      .stack-connector { line-height:1; }
+      .stack-foot { align-items:flex-start; flex-direction:column; }
+      .apps-heading-wrap { padding-inline:20px; }
+      .app-band { grid-template-columns:1fr; min-height:0; padding:18px; margin:0 10px 12px; gap:24px; }
+      .app-copy { padding:8px 6px; }
+      .app-name { font-size:46px; }
+      .app-desc { margin-top:18px; font-size:15px; }
+      .split-visual { width:100%; }
+      .syllable-visual { width:min(72%,280px); }
+      .studio-cards-section { grid-template-columns:1fr; padding-inline:14px; }
+      .studio-card,.studio-card--right { height:350px; margin-top:0; }
+      .contact-section { padding-inline:24px; }
+      .contact-actions { align-items:flex-start; flex-direction:column; gap:15px; }
+      .footer-info { grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px 16px; }
+      .footer-proof { align-items:flex-start; flex-direction:column; }
+    }
+    @media(prefers-reduced-motion:reduce) {
+      .hero-bg { opacity:1; transform:none; animation:none; }
+    }
+    .principle-card,.statement-text { opacity:1; transform:none; transition:none; }
+    .studio-card-content { padding:20px; border:1px solid rgba(255,255,255,.17); border-radius:14px; background:rgba(14,15,19,.38); backdrop-filter:blur(15px) saturate(125%); -webkit-backdrop-filter:blur(15px) saturate(125%); box-shadow:inset 0 1px 0 rgba(255,255,255,.12); }
+    .studio-card-btn { align-self:flex-start; }
+
+
+</style>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"Manumit","url":"https://manumit.studio/","description":"Local-first software for everyday work."},{"@type":"Organization","name":"Manumit","url":"https://manumit.studio/","email":"hello@manumit.studio","makesOffer":[{"@type":"Offer","name":"Split Task","price":"0","priceCurrency":"USD","url":"https://manumit.studio/products/split-task/"},{"@type":"Offer","name":"Syllable","price":"0","priceCurrency":"USD","url":"https://manumit.studio/products/syllable/"}]}]}
+  </script></head>
+<body class="manumit-home-page">
   <header class="hero" id="top">
     <div class="hero-bg-wrap">
-      <img src="https://images.tryjuice.ai/assets/gen_lgJQN8Bdms_G-DcGX90wGP1k/0.jpg" alt="A vast, dark architectural passage opening toward light" class="hero-bg">
+      <img src="https://images.tryjuice.ai/assets/gen_lgJQN8Bdms_G-DcGX90wGP1k/0.jpg" alt="A vast, contemporary passage opening toward a distant light" class="hero-bg">
     </div>
     <nav class="nav-capsule" aria-label="Main navigation">
-      <a href="/" class="nav-link nav-link--home"><img src="/docs/icons/icon.png" alt="" width="20" height="20"><span>Manumit</span></a>
+      <a href="/" class="nav-link nav-link--home"><img src="/docs/icons/icon.png" alt="" width="22" height="22"><span>Manumit</span></a>
       <div class="nav-right">
-        <a href="#apps" class="nav-link">The apps</a>
-        <a href="#privacy" class="nav-link">Privacy</a>
-        <a href="#about" class="nav-link">About</a>
+        <a href="#apps" class="nav-link">Apps</a>
+        <a href="#stack" class="nav-link">How it works</a>
+        <a href="/data/" class="nav-link">Your data</a>
         <a href="#contact" class="nav-link">Contact</a>
       </div>
     </nav>
     <div class="hero-title-wrap">
-      <p class="hero-kicker">Independent software studio</p>
-      <h1 class="hero-title">Made to make<br>room for life.</h1>
-      <p class="hero-subtitle">Small, thoughtful apps. Your data stays yours.</p>
-      <a href="#apps" class="hero-cta">Explore the apps <span aria-hidden="true">↓</span></a>
+      <h1 class="hero-title">Quality.<br>Private.<br><span>Free.</span></h1>
+      <p class="hero-subtitle">Thoughtful software for everyday life, made to respect your time and your data.</p>
+      <a href="#apps" class="hero-cta">Meet the apps <span aria-hidden="true">↓</span></a>
     </div>
+    <div class="hero-glass-note"><span class="glass-spark" aria-hidden="true"></span><span>Independent software<br><b>Built by one person</b></span></div>
     <a href="#intro" class="hero-chevron" aria-label="Scroll to introduction">&#8595;</a>
   </header>
 
   <main>
     <section class="intro" id="intro">
-      <p class="intro-text">Manumit makes useful software for everyday life: designed with care, made to work offline, and free to use.</p>
+      <p class="intro-text">Tools for getting your day in order and keeping your curiosity alive.</p>
     </section>
 
-    <section class="principles" id="privacy" aria-label="Privacy and studio principles">
+    <section class="principles" aria-label="How Manumit apps handle your data">
       <article class="principle-card">
-        <h2 class="principle-title">On your device</h2>
-        <p class="principle-desc">Both apps work fully offline. Your information lives on your device first.</p>
+        <h2 class="principle-title">Your device first</h2>
+        <p class="principle-desc">Use guest mode and your app content stays in local storage on your device or browser.</p>
       </article>
       <article class="principle-card">
-        <h2 class="principle-title">Your choice</h2>
-        <p class="principle-desc">Optional encrypted sync is available when you want it. You can delete your account and data in one step.</p>
+        <h2 class="principle-title">Sync is your choice</h2>
+        <p class="principle-desc">Sign in when you want account sync. Your password hash is created on your device; the plain-text password is never sent.</p>
       </article>
       <article class="principle-card">
-        <h2 class="principle-title">Free to use</h2>
-        <p class="principle-desc">No paywalls, ads, or selling your data.</p>
+        <h2 class="principle-title">Free, by design</h2>
+        <p class="principle-desc">No paywalls, ads, or selling your personal information or app content.</p>
       </article>
       <article class="principle-card">
-        <h2 class="principle-title">Independent</h2>
-        <p class="principle-desc">Made by Cedric, an independent developer building clear, dependable tools for everyday life.</p>
+        <h2 class="principle-title">No lock-in</h2>
+        <p class="principle-desc">Clear local storage on your device, or delete your account and synced data from the service.</p>
       </article>
     </section>
 
     <section class="statement-section">
-      <p class="statement-text">Good software should feel dependable and clear. It should respect your attention, work when you need it, and leave you in control.</p>
+      <p class="statement-text">Your information should be understandable, manageable, and yours to control.</p>
     </section>
 
-    <div class="apps-heading-wrap" id="apps">
-      <p class="section-eyebrow">Tools for your everyday</p>
-      <h2 class="apps-heading">Two ways to make space.</h2>
-    </div>
+    <section class="stack-section" id="stack" aria-labelledby="stack-title">
+      <div class="stack-heading">
+        <h2 id="stack-title">A clear view of what runs where.</h2>
+        <p>Local use stays local. If you choose account sync, here is the path your data takes.</p>
+      </div>
+      <div class="stack-flow" aria-label="Manumit service architecture">
+        <article class="stack-card stack-device">
+          <span class="stack-step">01</span>
+          <h3>Your device</h3>
+          <p>Guest app content lives in local storage on your device or browser.</p>
+          <span class="stack-tag">LOCAL STORAGE</span>
+        </article>
+        <span class="stack-connector" aria-hidden="true">→</span>
+        <article class="stack-card stack-api">
+          <span class="stack-step">02</span>
+          <h3>Cloudflare Workers</h3>
+          <p>The API handles account and sync requests over HTTPS/TLS.</p>
+          <span class="stack-tag">API</span>
+        </article>
+        <span class="stack-connector" aria-hidden="true">→</span>
+        <article class="stack-card stack-db">
+          <span class="stack-step">03</span>
+          <h3>Cloudflare D1</h3>
+          <p>Stores account information and app data you choose to sync. Support tickets are stored separately.</p>
+          <span class="stack-tag">DATABASE</span>
+        </article>
+      </div>
+      <div class="stack-foot">
+        <span>Website hosted on Cloudflare Pages</span>
+        <a href="/data/">Data storage &amp; account deletion <span aria-hidden="true">↗</span></a>
+        <a href="/policies/privacy/">Full privacy policy <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+
+    <section class="apps-heading-wrap" id="apps">
+      <p class="section-eyebrow">Two apps, one simple promise: your data stays yours.</p>
+      <h2 class="apps-heading">Made for the moments<br>that make up a day.</h2>
+    </section>
 
     <section class="app-band app-band--split" id="split-task" aria-labelledby="split-title">
       <div class="app-copy">
-        <p class="app-index">01 / Plan your day</p>
         <div class="app-header">
           <div class="app-emblem app-emblem--split" aria-hidden="true">
             <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 13 10 18 19 7"></polyline></svg>
           </div>
           <h3 class="app-name" id="split-title">Split Task</h3>
         </div>
-        <p class="app-desc">A calendar and to-do list in one calm workspace. Plan tasks, appointments, notes, and the week ahead.</p>
-        <a href="/products/split-task/" class="pill-btn">Discover Split Task <span aria-hidden="true">→</span></a>
-        <p class="app-note">Works offline · Free · No ads</p>
+        <p class="app-desc">A calendar and to-do list in one workspace. Bring tasks, appointments, notes, and the week ahead together.</p>
+        <div class="app-actions">
+          <a href="/products/split-task/" class="pill-btn">Explore Split Task <span aria-hidden="true">→</span></a>
+          <a href="/products/split-task/app/" class="app-text-link">Open the web app</a>
+        </div>
+        <p class="app-note">Free · No ads · Offline mode on Android</p>
       </div>
-      <div class="split-visual">
-        <img src="/screenshots/split-task.svg" alt="Split Task calendar showing a Thursday plan with tasks and scheduled events">
-      </div>
+      <figure class="split-visual">
+        <img src="/screenshots/split-task.svg" alt="Split Task calendar showing a Thursday plan with tasks and scheduled events" loading="lazy">
+      </figure>
     </section>
 
     <section class="app-band app-band--syllable" id="syllable" aria-labelledby="syllable-title">
       <div class="app-copy">
-        <p class="app-index">02 / Grow your words</p>
         <div class="app-header">
           <div class="app-emblem app-emblem--syllable" aria-hidden="true">
             <svg width="38" height="38" viewBox="0 0 24 24" fill="#ffffff"><rect x="9" y="4" width="6" height="4" rx="1"></rect><rect x="5" y="9" width="5" height="11" rx="1"></rect><rect x="14" y="9" width="5" height="11" rx="1"></rect><rect x="9" y="13" width="6" height="3" rx="0.5"></rect></svg>
           </div>
           <h3 class="app-name" id="syllable-title">Syllable</h3>
         </div>
-        <p class="app-desc">A small daily practice: discover one new word, hear it, and put it to use.</p>
-        <a href="/products/syllable/" class="pill-btn">Discover Syllable <span aria-hidden="true">→</span></a>
-        <p class="app-note">Works offline · Free · No ads</p>
+        <p class="app-desc">A daily vocabulary practice with pronunciation, examples, adaptive quizzes, and progress tracking.</p>
+        <div class="app-actions">
+          <a href="/products/syllable/" class="pill-btn">Explore Syllable <span aria-hidden="true">→</span></a>
+          <a href="/products/syllable/app/" class="app-text-link">Open the web app</a>
+        </div>
+        <p class="app-note">Free · No ads · Account sync is optional</p>
       </div>
       <figure class="syllable-visual">
-        <img src="/screenshots/syllable.svg" alt="Syllable lesson featuring the word compassion, with pronunciation, meaning, and practice">
+        <img src="/screenshots/syllable.svg" alt="Syllable lesson featuring the word compassion, pronunciation, meaning, and practice" loading="lazy">
       </figure>
     </section>
 
-    <section class="studio-cards-section" id="about" aria-label="About Manumit and privacy">
+    <section class="studio-cards-section" id="about" aria-label="About and privacy">
       <article class="studio-card studio-card--left">
         <img src="https://images.tryjuice.ai/assets/gen_lgJQN8Bdms_G-DcGX90wGP1k/2.jpg" alt="" class="studio-card-bg" loading="lazy">
         <div class="studio-card-scrim"></div>
         <div class="studio-card-content">
           <p class="card-kicker">Independent by design</p>
           <h3 class="studio-card-title">Made with care,<br>by one person.</h3>
-          <p class="studio-card-copy">I’m Cedric, an independent developer building useful software for everyday life.</p>
+          <p class="studio-card-copy">I’m Cedric, an independent developer building clear, dependable software for everyday life.</p>
         </div>
       </article>
-      <article class="studio-card studio-card--right" id="privacy-policy">
+      <article class="studio-card studio-card--right">
         <img src="https://images.tryjuice.ai/assets/gen_lgJQN8Bdms_G-DcGX90wGP1k/3.jpg" alt="" class="studio-card-bg" loading="lazy">
         <div class="studio-card-scrim"></div>
         <div class="studio-card-content">
-          <p class="card-kicker">Your information stays yours</p>
-          <h3 class="studio-card-title">Privacy is built in.</h3>
-          <p class="studio-card-copy">Learn how the apps handle your data, including optional encrypted sync and account deletion.</p>
+          <h3 class="studio-card-title">Want the details?</h3>
+          <p class="studio-card-copy">See what stays on your device, what syncs to the backend, and how to remove your account data.</p>
         </div>
-        <a href="/policies/privacy/" class="studio-card-btn">Read the privacy policy <span aria-hidden="true">→</span></a>
+        <a href="/data/" class="studio-card-btn">Explore your data <span aria-hidden="true">↗</span></a>
       </article>
     </section>
 
     <section class="contact-section" id="contact">
       <div class="contact-inner">
-        <p class="contact-kicker">A real person, on the other end</p>
-        <h2 class="contact-heading">Have a question? I’ll read and respond to every email.</h2>
-        <a href="mailto:hello@manumit.studio" class="contact-btn">hello@manumit.studio <span aria-hidden="true">→</span></a>
+        <p class="contact-kicker">Contact</p>
+        <h2 class="contact-heading">Questions, ideas, or a bug to report?</h2>
+        <p class="contact-copy">I’ll read and respond to every email.</p>
+        <div class="contact-actions">
+          <a href="mailto:hello@manumit.studio" class="contact-btn">hello@manumit.studio <span aria-hidden="true">→</span></a>
+          <a href="/help/" class="contact-secondary">Get support</a>
+        </div>
       </div>
     </section>
   </main>
 
   <footer class="footer">
-    <a href="#top" class="footer-wordmark" aria-label="Manumit home">M</a>
-    <div class="footer-info">
+    <div class="footer-brand-block">
+      <a href="#top" class="footer-brand" aria-label="Manumit home"><img src="/docs/icons/icon.png" alt="" width="34" height="34"><span>Manumit</span></a>
+      <p class="footer-blurb">Independent software. Quality, private, and free.</p>
+    </div>
+    <nav class="footer-info" aria-label="Footer">
       <div>
-        <div class="footer-group-label">Studio</div>
-        <div class="footer-links">
-          <a href="#about" class="footer-link">About</a>
-          <a href="#contact" class="footer-link">Contact</a>
-        </div>
-      </div>
-      <div>
-        <div class="footer-group-label">Apps</div>
+        <h2 class="footer-group-label">Apps</h2>
         <div class="footer-links">
           <a href="/products/split-task/" class="footer-link">Split Task</a>
+          <a href="/products/split-task/app/" class="footer-link">Open Split Task</a>
           <a href="/products/syllable/" class="footer-link">Syllable</a>
+          <a href="/products/syllable/app/" class="footer-link">Open Syllable</a>
         </div>
       </div>
       <div>
-        <div class="footer-group-label">Information</div>
+        <h2 class="footer-group-label">Transparency</h2>
         <div class="footer-links">
+          <a href="#stack" class="footer-link">How it works</a>
+          <a href="/data/" class="footer-link">Data &amp; deletion</a>
           <a href="/policies/privacy/" class="footer-link">Privacy policy</a>
           <a href="/policies/eula/" class="footer-link">EULA</a>
-          <a href="/help/" class="footer-link">Support</a>
         </div>
       </div>
-      <div class="footer-email"><a href="mailto:hello@manumit.studio" class="footer-link">hello@manumit.studio</a></div>
+      <div>
+        <h2 class="footer-group-label">Support</h2>
+        <div class="footer-links">
+          <a href="/help/" class="footer-link">Help center</a>
+          <a href="mailto:hello@manumit.studio" class="footer-link">Email Cedric</a>
+        </div>
+      </div>
+    </nav>
+    <div class="footer-proof">
+      <span id="proof" aria-live="polite">Checking this page’s connections…</span>
+      <small>© 2026 Manumit Studio</small>
     </div>
   </footer>
-  <div class="copyright-bar">&copy; 2026 Manumit Studio</div>
-  <script>
-    (function () {
-      var prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (prefersReduced) return;
-      try {
-        var cards = document.querySelectorAll('.principle-card');
-        var statement = document.querySelector('.statement-text');
-        var observer = new IntersectionObserver(function (entries) {
-          entries.forEach(function (entry) {
-            if (!entry.isIntersecting) return;
-            if (entry.target.classList.contains('principle-card')) {
-              var idx = Array.prototype.indexOf.call(cards, entry.target);
-              setTimeout(function () { entry.target.classList.add('is-visible'); }, idx * 100);
-            } else entry.target.classList.add('is-visible');
-            observer.unobserve(entry.target);
-          });
-        }, { threshold: 0.15 });
-        Array.prototype.forEach.call(cards, function (card) { observer.observe(card); });
-        if (statement) observer.observe(statement);
-      } catch (e) {
-        document.querySelectorAll('.principle-card, .statement-text').forEach(function (el) {
-          el.classList.add('is-visible');
-        });
-      }
-    })();
-  </script>
+  <script defer src="/home-proof.js"></script>
 </body>
 </html>
