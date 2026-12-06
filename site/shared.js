@@ -2,7 +2,7 @@
 // <script defer src="/shared.js"></script> → window.FE.
 (function () {
   var API_BASE = 'https://manumit-api.landua-cedric.workers.dev';
-  var CONTACT_EMAIL = 'freeerapps.dev@gmail.com';
+  var CONTACT_EMAIL = 'hello@manumit.studio';
   function sha256(str) {
     return crypto.subtle.digest('SHA-256', new TextEncoder().encode(str)).then(function (buf) {
       return Array.from(new Uint8Array(buf)).map(function (b) { return b.toString(16).padStart(2, '0'); }).join('');
