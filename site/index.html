@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Manumit — Local-first tools</title>
   <meta name="description" content="Thoughtful software for getting things done. Split Task and Syllable are free, private, and built to work offline." />
-  <meta name="theme-color" content="#08080a" />
+  <meta name="theme-color" content="#0B0E17" />
   <link rel="canonical" href="https://manumit.studio/" />
   <meta property="og:title" content="Manumit — Local-first tools" />
   <meta property="og:description" content="Split Task and Syllable. Useful tools, built to work on your device." />
@@ -21,13 +21,13 @@
 </head>
 <body class="manumit-home-page">
   <header class="home-nav">
-    <a class="home-brand" href="/" aria-label="Manumit home">MANUMIT<span>®</span></a>
+    <a class="home-brand" href="/" aria-label="Manumit home"><img src="/docs/icons/icon.png" alt="" width="28" height="28" /> <span>MANUMIT</span></a>
     <nav aria-label="Main navigation">
       <a href="#split-task">Split Task</a>
       <a href="#syllable">Syllable</a>
       <a href="#privacy">Privacy</a>
+      <a href="mailto:hello@manumit.studio">Contact</a>
     </nav>
-    <a class="home-nav-contact" href="mailto:hello@manumit.studio">Contact <span aria-hidden="true">↗</span></a>
   </header>
   <main class="home-main">
     <section class="chamber chamber-hero" id="top" aria-labelledby="hero-title">
@@ -38,21 +38,20 @@
         <h1 id="hero-title">SOFTWARE<br />WITHOUT<br /><span>LEVERAGE.</span></h1>
         <div class="hero-bottom">
           <p>Useful tools for real work.<br />Your device first. Your data stays yours.</p>
-          <a class="action-link" href="#split-task">Explore products <span aria-hidden="true">↓</span></a>
+          <a class="action-link action-link--primary" href="#split-task">Explore products <span aria-hidden="true">↓</span></a>
         </div>
       </div>
       <div class="hero-preview" aria-label="Live Split Task application preview">
         <div class="preview-frame">
           <div class="preview-topline"><span><i></i> SPLIT TASK / LIVE PREVIEW</span><a href="/products/split-task/app/" target="_blank" rel="noopener">OPEN APP ↗</a></div>
-          <iframe src="/products/split-task/app/" title="Split Task live app preview" loading="eager" allow="clipboard-read; clipboard-write" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-downloads"></iframe>
+          <iframe src="/products/split-task/app/?demo=true" title="Split Task live app preview" loading="eager" allow="clipboard-read; clipboard-write" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-downloads"></iframe>
         </div>
         <span class="preview-index">01 — DAILY PLANNER</span>
       </div>
-      <a class="scroll-cue" href="#split-task" aria-label="Scroll to products"><span></span> SCROLL TO EXPLORE</a>
     </section>
 
     <section class="chamber product-chamber split-chamber" id="split-task" aria-labelledby="split-title">
-      <div class="product-rail"><span>01 / PRODUCT</span><span>PLANNING SYSTEM</span></div>
+      <div class="product-rail"><span>01 / SPLIT TASK</span><span>PLANNING SYSTEM</span></div>
       <div class="product-layout">
         <div class="product-copy">
           <p class="eyebrow"><span class="eyebrow-rule"></span>Make the next step clear</p>
@@ -62,7 +61,7 @@
         </div>
         <div class="device-stage device-stage--split">
           <div class="device-glow"></div>
-          <div class="device-shell device-shell--desktop"><div class="device-window"><div class="window-bar"><span></span><span></span><span></span><b>split task</b></div><iframe src="/products/split-task/app/" title="Split Task desktop app preview" loading="lazy" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-downloads"></iframe></div></div>
+          <div class="device-shell device-shell--desktop"><div class="device-window"><div class="window-bar"><span></span><span></span><span></span><b>split task</b></div><iframe src="/products/split-task/app/?demo=true" title="Split Task desktop app preview" loading="lazy" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-downloads"></iframe></div></div>
           <span class="device-caption">YOUR DAY, IN VIEW</span>
         </div>
       </div>
@@ -70,11 +69,11 @@
     </section>
 
     <section class="chamber product-chamber syllable-chamber" id="syllable" aria-labelledby="syllable-title">
-      <div class="product-rail"><span>02 / PRODUCT</span><span>LANGUAGE PRACTICE</span></div>
+      <div class="product-rail"><span>02 / SYLLABLE</span><span>LANGUAGE PRACTICE</span></div>
       <div class="product-layout product-layout--reverse">
         <div class="device-stage device-stage--syllable">
           <div class="device-glow"></div>
-          <div class="device-shell device-shell--phone"><div class="phone-speaker"></div><div class="phone-screen"><iframe src="/products/syllable/app/" title="Syllable app preview" loading="lazy" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-downloads"></iframe></div></div>
+          <div class="device-shell device-shell--phone"><div class="phone-speaker"></div><div class="phone-screen"><iframe src="/products/syllable/app/?demo=true" title="Syllable app preview" loading="lazy" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-downloads"></iframe></div></div>
           <span class="device-caption">ONE WORD. EVERY DAY.</span>
         </div>
         <div class="product-copy">
@@ -88,21 +87,23 @@
     </section>
 
     <section class="chamber privacy-chamber" id="privacy" aria-labelledby="privacy-title">
-      <div class="privacy-head"><p class="eyebrow"><span class="eyebrow-rule"></span>Privacy &amp; architecture</p><h2 id="privacy-title">Built to work<br />without <em>permission.</em></h2><p class="privacy-lede">Your tools should answer to you. That principle shapes where they run, how data moves, and how they’re funded.</p></div>
+      <div class="privacy-head"><p class="eyebrow"><span class="eyebrow-rule"></span>Privacy &amp; architecture</p><h2 id="privacy-title">Built to work<br /><em>without permission.</em></h2><p class="privacy-lede">Your tools should answer to you. That principle shapes where they run, how data moves, and how they’re funded.</p></div>
       <div class="ledger" role="list">
         <article class="ledger-row" role="listitem"><span class="ledger-index">01</span><h3>Execution</h3><p>Local-first on your device. Offline reads and writes happen in <strong>0 ms</strong>.</p><span class="ledger-mark">DEVICE →</span></article>
         <article class="ledger-row" role="listitem"><span class="ledger-index">02</span><h3>Custody</h3><p>Encrypted sync when enabled. Delete your account and data permanently, in one step.</p><span class="ledger-mark">YOURS →</span></article>
-        <article class="ledger-row" role="listitem"><span class="ledger-index">03</span><h3>Business model</h3><p><strong>$0 forever.</strong> No paywalls, ads, or data brokerage.</p><span class="ledger-mark">NO CATCH →</span></article>
+        <article class="ledger-row" role="listitem"><span class="ledger-index">03</span><h3>Funding</h3><p><strong>$0 forever.</strong> No paywalls, ads, or data brokerage.</p><span class="ledger-mark">NO CATCH →</span></article>
       </div>
       <a class="privacy-link" href="/policies/privacy/">Read the privacy policy <span aria-hidden="true">↗</span></a>
     </section>
   </main>
   <footer class="studio-footer">
-    <a class="footer-email" href="mailto:hello@manumit.studio">hello@manumit.studio <span aria-hidden="true">↗</span></a>
+    <div class="footer-contact"><img src="/docs/icons/icon.png" alt="" width="22" height="22" /><a class="footer-email" href="mailto:hello@manumit.studio">hello@manumit.studio</a></div>
     <nav aria-label="Footer navigation"><a href="/products/split-task/">Split Task</a><a href="/products/syllable/">Syllable</a><a href="/policies/privacy/">Privacy</a><a href="/policies/eula/">EULA</a><a href="/help/">Support</a></nav>
   </footer>
 </body>
 </html>
+
+
 
 
 
